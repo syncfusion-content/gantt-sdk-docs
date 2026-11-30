@@ -17,7 +17,7 @@ Aggregate columns enable to summarize task data by calculating values from child
 
 Aggregate values can be displayed in summary rows and are automatically calculated based on the configured aggregation type. This helps provide quick insights into project data at both the project and task hierarchy levels.
 
-## Configure aggregate columns
+## Enable aggregate columns
 
 To enable aggregate functionality in the Gantt Chart, inject the `Aggregate` module.
 Aggregate columns are configured through the `aggregates` collection, where one or more aggregate columns can be defined to calculate summary values for task data.

@@ -289,7 +289,7 @@ The following example uses `dataBound` to switch auto-scheduled tasks to manual 
 
 {% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/typescript/gantt-chart/scheduling-events" %}
 
-## Inactive Tasks
+## Inactive tasks
 
 The inactive task feature allows specific tasks to be excluded from project scheduling calculations while remaining visible in the Gantt chart. This is useful for representing tasks that are temporarily paused, postponed, inactive, or not yet ready for execution without removing them from the project plan.
 
@@ -299,7 +299,7 @@ When mark a task as inactive:
 * The task is excluded from predecessor scheduling, parent date and work roll-up, and critical path calculation.
 * Links attached to the task are kept in the data source. They are not deleted when the task becomes inactive.
 
-### Configuring Inactive Tasks
+### Enable inactive tasks
 
 To enable inactive task support, inject the `InactiveTask` module and map a boolean field from the data source to the `inActiveState` field in `taskFields`.
 
@@ -344,7 +344,7 @@ gantt.updateInActiveTaskStateByID([
 
 After the update, the Gantt Chart recalculates the affected schedule and redraws the tasks that changed. The state change is recorded as a single action, so can undo it with the undo redo feature and the checkbox returns to its previous value.
 
-**Parent Task Behavior**
+**Parent task behavior**
 
 Inactive task status is propagated throughout the task hierarchy to ensure scheduling consistency.
 
