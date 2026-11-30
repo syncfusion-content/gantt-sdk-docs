@@ -33,7 +33,7 @@ Set the Gantt `Height` in pixels to define the viewport and control how many rec
 
 ## Configure dom virtualization
 
-Domvirtualization improves scrolling performance when a Gantt Chart contains many tasks. Rather than keeping every task row in the dom at once, it renders the rows in the viewport along with a buffer of nearby rows. Limiting the number of rendered row elements reduces dom workload and helps scrolling remain smooth.
+Dom virtualization improves scrolling performance when a Gantt Chart contains many tasks. Rather than keeping every task row in the dom at once, it renders the rows in the viewport along with a buffer of nearby rows. Limiting the number of rendered row elements reduces dom workload and helps scrolling remain smooth.
 
 ### Enable dom virtualization
 

@@ -1,7 +1,7 @@
-import { Gantt, Selection, VirtualScroll } from '@syncfusion/ej2-gantt';
+import { Gantt, Selection, DomVirtualization} from '@syncfusion/ej2-gantt';
 import { virtualData } from './datasource.ts';
 
-Gantt.Inject(Selection, VirtualScroll);
+Gantt.Inject(Selection, DomVirtualization);
 
 let ganttChart: Gantt = new Gantt({
     dataSource: virtualData,
@@ -9,7 +9,10 @@ let ganttChart: Gantt = new Gantt({
     treeColumnIndex: 1,
     allowSelection: true,
     highlightWeekends: true,
-    enableVirtualization: true,
+    enableDomVirtualization: true,
+    domVirtualizationSettings: {
+        rowBuffer: 20
+    },
     splitterSettings: {
         columnIndex: 2
     },
