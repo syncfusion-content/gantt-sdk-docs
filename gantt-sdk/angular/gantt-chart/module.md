@@ -97,6 +97,7 @@ export class AppModule { }
 - `CriticalPathService` - Critical path visualization with `enableCriticalPath`
 - `ProgressLineService` - Progress line visualization with `progressLine`
 - `UndoRedoService` - Undo/redo operations with `enableUndoRedo`
+- `DomVirtualizationService` - Dom virtualization with `enableDomVirtualization`
 
 **Export:**
 - `ExcelExportService` - Excel export with `allowExcelExport`
