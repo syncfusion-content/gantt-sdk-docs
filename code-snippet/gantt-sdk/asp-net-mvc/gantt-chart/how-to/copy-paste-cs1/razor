@@ -1,0 +1,11 @@
+@Html.EJS().Gantt("Gantt")
+    .DataSource((IEnumerable<object>)ViewBag.DataSource)
+    .Height("450px")
+    .AllowTaskCopyPaste(true)
+    .AllowSelection(true)
+    .TaskFields(task => task.Id("TaskID").Name("TaskName").StartDate("StartDate").Duration("Duration").Progress("Progress"))
+    .SelectionSettings(selection => selection
+        .Mode(Syncfusion.EJ2.Grids.SelectionMode.Row)
+        .Type(Syncfusion.EJ2.Grids.SelectionType.Multiple))
+    .EditSettings(edit => edit.AllowAdding(true))
+    .Render()
