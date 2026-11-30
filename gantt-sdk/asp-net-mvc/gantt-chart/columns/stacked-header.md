@@ -34,9 +34,10 @@ The following example demonstrates grouping task-related columns under common st
 
 ## Behavior of stacked header columns
 
-Child columns retain their individual configurations and functionality, including sorting, filtering, resizing, reordering, editing, formatting, and visibility settings. Changes to a child column affect only that column and do not impact other columns within the same stacked header group. Stacked headers can contain multiple levels of nested columns to create complex column hierarchies.
+The child columns retain their individual configurations and functionality, including sorting, filtering, resizing, reordering, editing, formatting, and visibility settings. Changes to a child column affect only that column and do not impact other columns within the same stacked header group.
+Stacked headers can contain multiple levels of nested columns, allowing complex column hierarchies to be created when organizing related task information
 
-The following example demonstrates nested stacked headers and individual child-column settings.
+The following example demonstrates behavior of stacked header columns.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
