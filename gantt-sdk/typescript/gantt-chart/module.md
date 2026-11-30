@@ -32,8 +32,10 @@ The modules that are available in Gantt are as follows.
 | [ColumnMenu](https://ej2.syncfusion.com/documentation/api/gantt/columnMenu)             | Inject this module to use column menu feature.       |
 | [VirtualScroll](https://ej2.syncfusion.com/documentation/api/gantt#virtualscrollmodule) | Inject this module to use virtual scroll feature.    |
 | [CriticalPath](https://ej2.syncfusion.com/documentation/api/gantt#criticalpathmodule)   | Inject this module to use critical path feature.     |
+| [SCurve](https://ej2.syncfusion.com/documentation/api/gantt#scurvemodule)               | Inject this module to display cumulative progress and duration curves. |
 | [ProgressLine](https://ej2.syncfusion.com/documentation/api/gantt#progresslinemodule)   | Inject this module to use progress line feature.     |
 | [UndoRedo](https://ej2.syncfusion.com/documentation/api/gantt#undoredomodule)           | Inject this module to use undo / redo feature.       |
 | [Freeze](https://ej2.syncfusion.com/documentation/api/gantt#freezemodule)                | Inject this module to use frozen columns feature.    |
+| [DomVirtualization](https://ej2.syncfusion.com/documentation/api/gantt#domVirtualizationModule)           | Inject this module to use dom virtualization feature.       |
 
 These modules should be injected into the Gantt using the **Gantt.Inject** method.
