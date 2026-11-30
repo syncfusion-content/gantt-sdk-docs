@@ -1,0 +1,13 @@
+<ejs-gantt id="ganttRollup" dataSource="@Model.GanttDataSourceCollection" height="450px" load="configureRollups">
+    <e-gantt-taskfields id="TaskId" name="TaskName" startDate="StartDate" endDate="EndDate"
+        duration="Duration" progress="Progress" parentID="ParentId">
+    </e-gantt-taskfields>
+    <e-gantt-editsettings allowEditing="true" allowTaskbarEditing="true">
+    </e-gantt-editsettings>
+</ejs-gantt>
+<script>
+    function configureRollups() {
+        this.taskFields.isRollup = 'IsRollup';
+        this.showRollups = true;
+    }
+</script>
