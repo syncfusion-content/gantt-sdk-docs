@@ -50,7 +50,9 @@ The following example demonstrates how to display both Progress and Duration S-C
 
 Hovering over an S-Curve data point displays information associated with the selected dataset and timeline date.
 
-Customize the tooltip using the [`tooltipSettings.sCurve`](https://ej2.syncfusion.com/documentation/api/gantt/tooltipSettings#scurve) property. The template supports the following fields:
+The S-Curve tooltip supports template customization through the [`tooltipSettings.sCurve`](https://ej2.syncfusion.com/documentation/api/gantt/tooltipSettings#scurve) property. This template provides context-specific information for the selected S-Curve data point, enabling custom display of cumulative progress and duration values.
+
+The tooltip template supports the following fields:
 
 | Field | Description |
 |---------|-------------|
@@ -60,11 +62,20 @@ Customize the tooltip using the [`tooltipSettings.sCurve`](https://ej2.syncfusio
 | `percentage` | Cumulative percentage calculated for the specified date. |
 | `value` | Cumulative duration value. Available only for the Duration dataset. |
 
-Set the tooltip template in the same `load` event handler used to configure `sCurveSettings`:
+The following example demonstrates how to customize the S-Curve tooltip in ASP.NET MVC. Set the tooltip template in the Gantt Chart `load` event handler along with the S-Curve datasets:
 
 ```javascript
-var gantt = document.getElementById('Gantt').ej2_instances[0];
-gantt.tooltipSettings.sCurve = '<div>${field}<br/>Date: ${this.getFormatedDate(date)}<br/>Percentage: ${percentage}%</div>';
+function onGanttLoad() {
+    var gantt = document.getElementById('Gantt').ej2_instances[0];
+    gantt.sCurveSettings = {
+        visible: true,
+        dataSet: [
+            { field: 'Progress', color: '#4CAF50' },
+            { field: 'Duration', color: '#2196F3' }
+        ]
+    };
+    gantt.tooltipSettings.sCurve = '<div>${field}<br/>Date: ${this.getFormatedDate(date)}<br/>Percentage: ${percentage}%</div>';
+}
 ```
 
 ## Limitations
