@@ -15,7 +15,7 @@ appliesto: UI Component Suite, Gantt SDK/overview
 
 Rollup tasks provide a compact way to visualize selected child tasks directly on their parent taskbar. They offer a summarized view of important child task schedules, making it easier to track project progress without expanding the entire task hierarchy. This helps improve schedule visibility while reducing visual clutter in projects with multiple levels of tasks.
 
-### Enable rollup tasks
+## Enable rollup tasks
 
 To render child tasks as rollups, map the data source field that identifies rollup tasks using `taskFields.isRollup` and enable rollup rendering by setting `showRollups` to **true**. In the ASP.NET Core example, these client-side Gantt options are configured in the `load` event before the chart renders. Child tasks with the mapped field value set to **true** are displayed as rollups on the parent taskbar, while other child tasks continue to be rendered normally.
 
