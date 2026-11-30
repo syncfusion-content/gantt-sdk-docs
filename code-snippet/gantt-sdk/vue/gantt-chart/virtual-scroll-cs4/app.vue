@@ -75,7 +75,7 @@
           taskLabel: "Progress",
         },
         domVirtualizationSettings: {
-            rowBuffer: true
+            rowBuffer: 20
          },
         splitterSettings: {
           columnIndex: 2,

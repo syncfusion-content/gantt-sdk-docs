@@ -26,7 +26,7 @@ function App() {
         showDeleteConfirmDialog: true
     };
     const domVirtualizationSettings: DomVirtualizationSettingsModel = {
-        rowBuffer: true
+        rowBuffer: 20
     }
     const toolbar: Toolbar[] = ['Add', 'Edit', 'Update', 'Delete', 'Cancel', 'ExpandAll', 'CollapseAll', 'Indent', 'Outdent'];
     const projectStartDate: Date = new Date('04/01/2019');

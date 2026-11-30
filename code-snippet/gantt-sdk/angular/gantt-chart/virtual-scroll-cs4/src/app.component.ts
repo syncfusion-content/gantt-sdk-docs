@@ -3,20 +3,20 @@ import { BrowserModule } from '@angular/platform-browser'
 import { GanttModule } from '@syncfusion/ej2-angular-gantt'
 import { Component, ViewEncapsulation, OnInit } from '@angular/core';
 import { Gantt } from '@syncfusion/ej2-gantt';
-import { GanttComponent, VirtualScrollService } from '@syncfusion/ej2-angular-gantt';
+import { GanttComponent, DomVirtualizationService } from '@syncfusion/ej2-angular-gantt';
 
 @Component({
 imports: [
          GanttModule
     ],
 
-providers: [VirtualScrollService],
+providers: [DomVirtualizationService],
 standalone: true,
     selector: 'app-root',
     template:
        `<ejs-gantt id="ganttDefault" height="450px" [dataSource]="data" [taskFields]="taskSettings" [treeColumnIndex]="1"
         [splitterSettings]="splitterSettings" [columns]="columns" [labelSettings]="labelSettings"
-        [allowSelection]="true" [enableVirtualization]="true" [highlightWeekends]="true"></ejs-gantt>`,
+        [allowSelection]="true" [enableDomVirtualization]="true" [domVirtualizationSettings]="domVirtualizationSettings" [highlightWeekends]="true"></ejs-gantt>`,
     encapsulation: ViewEncapsulation.None
 })
 export class AppComponent{
@@ -26,6 +26,7 @@ export class AppComponent{
     public splitterSettings?: object;
     public columns?: object[];
     public labelSettings?: object;
+    public domVirtualizationSettings?: object;
     public ngOnInit(): void {
         let tempData: any[] = [
     {
@@ -235,6 +236,9 @@ this.labelSettings = {
     leftLabel: 'TaskName',
     taskLabel: 'Progress'
 };
+this.domVirtualizationSettings = {
+      rowBuffer: 20
+}
 }
 }
 

@@ -4,7 +4,10 @@ var ganttChart = new ej.gantt.Gantt({
     treeColumnIndex: 1,
     allowSelection: true,
     highlightWeekends: true,
-    enableVirtualization: true,
+    enableDomVirtualization: true,
+    domVirtualizationSettings: {
+        rowBuffer: 20
+    },
     splitterSettings: {
         columnIndex: 2
     },

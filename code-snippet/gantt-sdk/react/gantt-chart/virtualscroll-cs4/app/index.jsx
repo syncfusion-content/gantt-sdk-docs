@@ -203,7 +203,7 @@ const labelSettings = {
     taskLabel: 'Progress'
   };
   const domVirtualizationSettings = {
-    rowBuffer: '20'
+    rowBuffer: 20
   }
   const editSettings = {
     allowAdding: true,
