@@ -13,13 +13,13 @@ appliesto: UI Component Suite, Gantt SDK
 
 # Rollup Tasks in TypeScript Gantt Chart
 
-Rollup tasks provide a compact way to show selected child tasks on their parent taskbar. Set the `IsRollup` field to identify which child tasks should appear as rollups, and enable the feature globally with [showRollups](https://ej2.syncfusion.com/documentation/api/gantt#showrollups).
+Rollup tasks provide a compact way to visualize selected child tasks directly on their parent taskbar. They offer a summarized view of important child task schedules, making it easier to track project progress without expanding the entire task hierarchy. This helps improve schedule visibility while reducing visual clutter in projects with multiple levels of tasks.
 
-## Configure rollup tasks
+### Enable rollup tasks
 
-Map the data source field that identifies rollup tasks by setting [taskFields.isRollup](https://ej2.syncfusion.com/documentation/api/gantt/taskFields#isrollup) to the field name. Set [showRollups](https://ej2.syncfusion.com/documentation/api/gantt#showrollups) to **true** to enable rollup rendering. In the example below, child tasks with `IsRollup: true` appear as rollups on the parent taskbar, while child tasks with `IsRollup: false` are rendered normally.
+To render child tasks as rollups, map the data source field that identifies rollup tasks using [taskFields.isRollup](https://ej2.syncfusion.com/documentation/api/gantt/taskFields#isrollup) and enable rollup rendering by setting [showRollups](https://ej2.syncfusion.com/documentation/api/gantt#showrollups) to **true**. Child tasks with the mapped field value set to **true** are displayed as rollups on the parent taskbar, while other child tasks continue to be rendered normally.
 
-The sample uses a self-referencing data source, where `ParentID` associates each child task with its parent. Taskbar editing is enabled so you can edit or drag a child task and see its rollup reflect the updated schedule.
+The following example demonstrates a self-referencing data source where the `ParentID` field defines the parent-child relationship. Taskbar editing is enabled, allowing schedule changes made to child tasks to be reflected immediately in their corresponding rollups.
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
@@ -37,19 +37,11 @@ The sample uses a self-referencing data source, where `ParentID` associates each
 
 ## Rollup rendering behavior
 
-- Rollups are rendered on the parent taskbar to provide a compact view of the selected child task schedules.
-- A child task with `IsRollup: true` is rendered as a rollup; a child task with `IsRollup: false` is displayed as a regular task.
-- Rollups reflect changes to their child task. When a child task is edited or dragged to a new schedule, its rollup updates accordingly.
+When `showRollups` is enabled, eligible child tasks are rendered on the parent taskbar as rollups, providing a summarized view of their schedules. Child tasks with `IsRollup: true` are displayed as rollups, while tasks with `IsRollup: false` continue to appear only in their respective task rows. Any schedule changes made to a rollup-enabled child task, including taskbar editing and drag-and-drop operations, are automatically reflected in the corresponding rollup.
 
-## Expand or collapse a parent task
+Rollups remain visible on the parent taskbar regardless of whether the parent record is expanded or collapsed, allowing users to view important child task schedules without expanding the task hierarchy.
 
-Rollups remain visible on the parent taskbar when the parent record is expanded or collapsed. This lets you view the selected child task schedules without keeping the child rows expanded.
-
-When a parent task is a MultiTaskbar parent and is collapsed, its rollups are not rendered. Expand the parent to view its child tasks and rollups.
-
-## Important note
-
-Rollup rendering requires both the `taskFields.isRollup` mapping and `showRollups: true`. Set the mapped field to a Boolean value for each child task. Rollups are not displayed for a collapsed MultiTaskbar parent.
+> **Note:** When a parent task is rendered as a MultiTaskbar parent and the parent record is collapsed, rollups are not displayed. Expand the parent record to view the associated child tasks and their rollups.
 
 ## See also
 
