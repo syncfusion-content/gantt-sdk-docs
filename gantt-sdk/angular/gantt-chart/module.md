@@ -95,6 +95,7 @@ export class AppModule { }
 - `DayMarkersService` - Event markers and holidays
 - `VirtualScrollService` - Virtual scrolling with `enableVirtualization`
 - `CriticalPathService` - Critical path visualization with `enableCriticalPath`
+- `ProgressLineService` - Progress line visualization with `progressLine`
 - `UndoRedoService` - Undo/redo operations with `enableUndoRedo`
 
 **Export:**
@@ -105,7 +106,7 @@ export class AppModule { }
 
 ## Bundle optimization
 
-Modern Angular build tools (Angular CLI with Webpack/esbuild) automatically tree-shake unused code when using ES module imports. To maximize bundle size reduction, follow these practices:
+Modern Angular build tools (Angular CLI with Webpack) automatically tree-shake unused code when using ES module imports. To maximize bundle size reduction, follow these practices:
 
 **Import only what you need:**
 
