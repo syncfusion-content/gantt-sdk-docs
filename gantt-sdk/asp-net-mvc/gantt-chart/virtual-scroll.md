@@ -34,6 +34,27 @@ This mode can be enable by setting the `EnableVirtualization` property to `true`
 
 ![Alt text](./images/virtual-scroll.png)
 
+## Configure dom virtualization
+
+Dom virtualization improves scrolling performance when a Gantt chart contains many tasks. Rather than keeping every task row in the dom at once, it renders the rows in the viewport along with a buffer of nearby rows. Limiting the number of rendered row elements reduces dom workload and helps scrolling remain smooth.
+
+### Enable dom virtualization
+
+Set [EnableDomVirtualization](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.Gantt.Gantt.html#Syncfusion_EJ2_Gantt_Gantt_EnableDomVirtualization) to `true` in the Gantt configuration to enable dom virtualization. Use `DomVirtualizationSettings.RowBuffer` to configure the number of additional rows rendered around the visible rows. The default `RowBuffer` value is `20`.
+
+The following example enables dom virtualization for a large dataset:
+
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
+{% include code-snippet/gantt-sdk/asp-net-mvc/gantt-chart/virtual-scroll-cs3/razor %}
+{% endhighlight %}
+{% highlight c# tabtitle="Dom-scroll.cs" %}
+{% include code-snippet/gantt-sdk/asp-net-mvc/gantt-chart/virtual-scroll-cs3/virtual-scroll.cs %}
+{% endhighlight %}
+{% endtabs %}
+
+![Dom Virtualization](./images/virtual-scroll.png)
+
 ## Timeline virtualization
 
 Timeline virtualization allows you to load a data source having large timespan with high performance. Initially, it renders the timeline with thrice the width of the gantt element, while other timeline cells render on-demand during horizontal scrolling.
