@@ -1,0 +1,24 @@
+@Html.EJS().Gantt("Gantt")
+    .DataSource((IEnumerable<object>)ViewBag.DataSource)
+    .Height("450px")
+    .Load("onGanttLoad")
+    .ProjectStartDate("12/28/2025")
+    .ProjectEndDate("02/15/2026")
+    .TaskFields(fields => fields.Id("TaskID").Name("TaskName").StartDate("StartDate").Duration("Duration").Progress("Progress").ParentID("ParentID"))
+    .TimelineSettings(timeline => timeline
+        .TopTier(top => top.Unit(Syncfusion.EJ2.Gantt.TimelineViewMode.Week))
+        .BottomTier(bottom => bottom.Unit(Syncfusion.EJ2.Gantt.TimelineViewMode.Day)))
+    .Render()
+
+<script>
+    function onGanttLoad() {
+        var gantt = document.getElementById('Gantt').ej2_instances[0];
+        gantt.sCurveSettings = {
+            visible: true,
+            dataSet: [
+                { field: 'Progress', color: '#4CAF50' },
+                { field: 'Duration', color: '#2196F3' }
+            ]
+        };
+    }
+</script>

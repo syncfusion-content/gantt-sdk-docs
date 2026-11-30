@@ -1,0 +1,23 @@
+@page
+@model CoreSamples.Pages.IndexModel
+
+<ejs-gantt id="Gantt" dataSource="@Model.GanttData" height="450px" load="onGanttLoad" projectStartDate="12/28/2025" projectEndDate="02/15/2026">
+    <e-gantt-taskfields id="TaskID" name="TaskName" startDate="StartDate" duration="Duration" progress="Progress" parentID="ParentID"></e-gantt-taskfields>
+    <e-gantt-timelinesettings>
+        <e-timelinesettings-toptier unit="Week"></e-timelinesettings-toptier>
+        <e-timelinesettings-bottomtier unit="Day"></e-timelinesettings-bottomtier>
+    </e-gantt-timelinesettings>
+</ejs-gantt>
+
+<script>
+    function onGanttLoad() {
+        var gantt = document.getElementById('Gantt').ej2_instances[0];
+        gantt.sCurveSettings = {
+            visible: true,
+            dataSet: [
+                { field: 'Progress', color: '#4CAF50' },
+                { field: 'Duration', color: '#2196F3' }
+            ]
+        };
+    }
+</script>
