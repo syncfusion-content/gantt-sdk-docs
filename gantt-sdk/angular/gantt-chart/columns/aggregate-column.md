@@ -11,7 +11,7 @@ domainurl: https://help.syncfusion.com/gantt-sdk
 appliesto: UI Component Suite, Gantt SDK
 ---
 
-# Aggregate columns in React Gantt Chart
+# Aggregate columns in Angular Gantt Chart
 
 Aggregate columns enable to summarize task data by calculating values from child task records and displaying the results within the Gantt Chart. They provide a concise view of project metrics such as work, cost, duration, progress, and resource allocation without requiring users to manually analyze individual task records.
 
