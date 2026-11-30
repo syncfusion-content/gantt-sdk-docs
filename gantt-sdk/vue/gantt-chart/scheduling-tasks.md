@@ -168,7 +168,7 @@ Non-working days/weekend are used to represent the non-productive days in a proj
 
 ## Inactive Tasks
 
-The inactive task feature allows specific tasks to be excluded from project scheduling calculations while remaining visible in the Gantt chart. This is useful for representing tasks that are temporarily paused, postponed, cancelled, or not yet ready for execution without removing them from the project plan.
+The inactive task feature allows specific tasks to be excluded from project scheduling calculations while remaining visible in the Gantt chart. This is useful for representing tasks that are temporarily paused, postponed, inactive, or not yet ready for execution without removing them from the project plan.
 
 When mark a task as inactive:
 
@@ -244,7 +244,7 @@ The scheduling behavior varies depending on the state of the predecessor and suc
 
 While a task is inactive, its own dates are the ones that count. Dragging, resizing, cell editing, and dialog editing an inactive task change only that task's own dates. They do not move any other task.
 
-Inactive tasks are also left out of critical path calculation, so a paused or cancelled task never appears on the critical path and its end date does not push out the critical reference date for the project.
+Inactive tasks are also excluded from critical path calculations. Therefore, a paused or inactive task never appears on the critical path, and its end date does not affect the project's critical reference date.
 
 > By default, Saturdays and Sundays are considered as non-working days/weekend in a project.
 > To show or hide weekend in timeline, use [timelineSettings.showWeekend](https://ej2.syncfusion.com/vue/documentation/api/gantt/timelineSettings#showweekend) property in `timelineSettings`. To know more about `showWeekend`, refer [here](https://ej2.syncfusion.com/vue/documentation/gantt/time-line/time-line#showhide-weekends).
