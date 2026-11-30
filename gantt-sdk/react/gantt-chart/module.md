@@ -80,6 +80,7 @@ Each module enables specific features. For example, `Sort` enables column sortin
 - `CriticalPath` - Critical path visualization with `enableCriticalPath`
 - `ProgressLine` - Progress line visualization with `progressLine`
 - `UndoRedo` - Undo/redo operations with `enableUndoRedo`
+- `DomVirtualization` - Virtual scrolling with `enableDomVirtualization`
 
 **Export:**
 - `ExcelExport` - Excel export with `allowExcelExport`
