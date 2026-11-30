@@ -62,7 +62,9 @@ Modify the task details through the edit dialog by setting the edit [mode](https
 
 ### Sections or tabs in dialog
 
-In the Gantt dialog, you can define the required tabs or editing sections using the [addDialogFields](https://ej2.syncfusion.com/documentation/api/gantt#adddialogfields) and [editDialogFields](https://ej2.syncfusion.com/documentation/api/gantt#editdialogfields) properties. Every tab is defined using the [type](https://ej2.syncfusion.com/documentation/api/gantt/dialogFieldType) property.
+In the Gantt dialog, you can define the required tabs or editing sections using the [addDialogFields](https://ej2.syncfusion.com/documentation/api/gantt#adddialogfields) and [editDialogFields](https://ej2.syncfusion.com/documentation/api/gantt#editdialogfields) properties. Every tab is defined using the [type](https://ej2.syncfusion.com/documentation/api/gantt/dialogFieldType) property. 
+
+The notes tab is not rendered by default. To show it, map [taskFields.notes](https://ej2.syncfusion.com/documentation/api/gantt/taskFields#notes), inject the `NotesEditor` module. To show a toolbar in the Notes tab, define the notes column and set [disableHtmlEncode](https://ej2.syncfusion.com/documentation/api/gantt/column#disablehtmlencode) to **true**.
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
