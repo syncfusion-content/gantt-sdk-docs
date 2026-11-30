@@ -41,7 +41,7 @@ Dom virtualization improves scrolling performance when a Gantt chart contains ma
 
 ### Enable dom virtualization
 
-Dom virtualization is enabled by setting [enableDomVirtualization](https://ej2.syncfusion.com/react/documentation/api/gantt#enabledomvirtualization) to **true**. Import `DomVirtualization` from `@syncfusion/ej2-react-gantt` and add it to the `Inject` component's services to enable the feature.
+Dom virtualization is enabled by setting [enableDomVirtualization](https://ej2.syncfusion.com/react/documentation/api/gantt#enabledomvirtualization) to **true**. Inject [DomVirtualization](https://ej2.syncfusion.com/react/documentation/api/gantt#domVirtualizationModule) in the component's providers to enable this feature.
 
 Use the [domVirtualizationSettings](https://ej2.syncfusion.com/react/documentation/api/gantt/domVirtualizationSettings) property to configure the number of buffer rows. The `rowBuffer` property specifies the number of additional rows rendered around the visible rows and defaults to `20`.
 

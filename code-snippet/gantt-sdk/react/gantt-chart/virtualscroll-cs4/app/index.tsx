@@ -1,6 +1,6 @@
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
-import { GanttComponent, ColumnsDirective, ColumnDirective, Inject, Edit, Selection, Toolbar, DomVirtualization, SplitterSettingsModel, TaskFieldsModel, LabelSettingsModel, EditSettingsModel } from '@syncfusion/ej2-react-gantt';
+import { GanttComponent, ColumnsDirective, ColumnDirective, Inject, Edit, Selection, Toolbar, DomVirtualization, DomVirtualizationSettingsModel, SplitterSettingsModel, TaskFieldsModel, LabelSettingsModel, EditSettingsModel } from '@syncfusion/ej2-react-gantt';
 import { virtualData } from './datasource';
 function App() {
     const taskFields: TaskFieldsModel = {
@@ -25,7 +25,7 @@ function App() {
         allowTaskbarEditing: true,
         showDeleteConfirmDialog: true
     };
-    const domVirtualizationSettings = {
+    const domVirtualizationSettings: DomVirtualizationSettingsModel = {
         rowBuffer: true
     }
     const toolbar: Toolbar[] = ['Add', 'Edit', 'Update', 'Delete', 'Cancel', 'ExpandAll', 'CollapseAll', 'Indent', 'Outdent'];
