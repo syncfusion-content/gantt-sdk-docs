@@ -63,6 +63,7 @@ ASP.NET Core exposes Gantt functionality through component properties rather tha
 - Event markers and holidays - `EventMarkers` and `Holidays`
 - Virtual scrolling - `EnableVirtualization`
 - Critical path visualization - `EnableCriticalPath`
+- Progress line - `ProgressLine`
 - Undo and redo - `EnableUndoRedo`
 - Dom virtualization - `EnableDomVirtualization`
 
