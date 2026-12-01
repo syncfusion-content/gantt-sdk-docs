@@ -37,7 +37,8 @@ import {
   Edit,
   Filter,
   Sort,
-  ContextMenu
+  ContextMenu,
+  NotesEditor
 } from '@syncfusion/ej2-vue-gantt';
 import { constraintData } from './data-source';
 
@@ -126,7 +127,7 @@ export default {
     }
   },
   provide: {
-    gantt: [Selection, Toolbar, DayMarkers, Edit, Filter, Sort, ContextMenu]
+    gantt: [Selection, Toolbar, DayMarkers, Edit, Filter, Sort, ContextMenu, NotesEditor]
   }
 };
 </script>

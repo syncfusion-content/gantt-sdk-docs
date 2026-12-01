@@ -1,4 +1,4 @@
-  @Html.EJS().Gantt("Gantt").DataSource((IEnumerable<object>)ViewBag.DataSource).Height("450px").TaskFields(ts => ts.Id("TaskId").Name(
+  @Html.EJS().Gantt("Gantt").DataSource((IEnumerable<object>)ViewBag.DataSource).Height("450px").TreeColumnIndex(1).TaskFields(ts => ts.Id("TaskId").Name(
     "TaskName").StartDate("StartDate").EndDate("EndDate").Duration("Duration").Progress("Progress").Child("SubTasks").ResourceInfo(
       "ResourceId").Notes("info").Dependency("Dependency")).Toolbar(new List<string>() { "Add"}).EditSettings(es=>es.AllowEditing(
         true).AllowAdding(true).Mode(Syncfusion.EJ2.Gantt.EditMode.Dialog)).Resources((IEnumerable<object>)ViewBag.projectResources).EditDialogFields(edf =>
@@ -11,4 +11,12 @@
     .AddDialogFields(adf=> {
         adf.Type(Syncfusion.EJ2.Gantt.DialogFieldType.General).HeaderText("General Tab").Add();
         adf.Type(Syncfusion.EJ2.Gantt.DialogFieldType.Dependency).Add();
+    }).Columns(col => {
+        col.Field("TaskId").Visible(false).Add();
+        col.Field("TaskName").HeaderText("Task Name").Width(250).Add();
+        col.Field("StartDate").Add();
+        col.Field("EndDate").Add();
+        col.Field("Duration").Add();
+        col.Field("Progress").Add();
+        col.Field("info").HeaderText("Notes").DisableHtmlEncode(true).Add();
     }).Render()

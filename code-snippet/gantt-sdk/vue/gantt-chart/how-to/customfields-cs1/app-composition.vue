@@ -17,7 +17,7 @@
 
 <script setup>
 import { provide } from "vue";
-import { GanttComponent as EjsGantt, ColumnDirective as EColumn, ColumnsDirective as EColumns, Edit, Toolbar, Selection } from "@syncfusion/ej2-vue-gantt";
+import { GanttComponent as EjsGantt, ColumnDirective as EColumn, ColumnsDirective as EColumns, Edit, Toolbar, Selection, NotesEditor } from "@syncfusion/ej2-vue-gantt";
 import { CheckBox } from "@syncfusion/ej2-buttons";
 import { TextBox, NumericTextBox, MaskedTextBox } from "@syncfusion/ej2-inputs";
 import { DatePicker, DateTimePicker } from "@syncfusion/ej2-calendars";
@@ -97,5 +97,5 @@ const actionComplete = function(args) {
     generalTab.appendChild(divElement);
   }
 };
-provide('gantt', [Edit, Toolbar, Selection]);
+provide('gantt', [Edit, Toolbar, Selection, NotesEditor ]);
 </script>

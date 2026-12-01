@@ -1,6 +1,6 @@
 
 import Vue from "vue";
-import { GanttPlugin, Edit, Toolbar } from "@syncfusion/ej2-vue-gantt";
+import { GanttPlugin, Edit, Toolbar, NotesEditor } from "@syncfusion/ej2-vue-gantt";
 import { editingResources } from './data-source.js';
 Vue.use(GanttPlugin);
 ;
@@ -80,7 +80,7 @@ new Vue({
       };
   },
   provide: {
-      gantt: [ Edit, Toolbar ]
+      gantt: [ Edit, Toolbar, NotesEditor ]
   }
 
 });

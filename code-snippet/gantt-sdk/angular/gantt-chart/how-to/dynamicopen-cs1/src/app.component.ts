@@ -1,11 +1,11 @@
 import { Component, ViewEncapsulation, OnInit, ViewChild } from '@angular/core';
-import { GanttModule, GanttComponent, EditSettingsModel, EditService, SelectionService } from '@syncfusion/ej2-angular-gantt';
+import { GanttModule, GanttComponent, EditSettingsModel, EditService, SelectionService, NotesEditorService } from '@syncfusion/ej2-angular-gantt';
 import { ButtonModule } from '@syncfusion/ej2-angular-buttons';
 import { editingData, editingResources } from './data';
 
 @Component({
     imports: [GanttModule, ButtonModule],
-    providers: [EditService, SelectionService],
+    providers: [EditService, SelectionService, NotesEditorService],
     standalone: true,
     selector: 'app-root',
     template:
@@ -46,7 +46,7 @@ export class AppComponent implements OnInit {
             { type: 'General', headerText: 'General' },
             { type: 'Dependency' },
             { type: 'Resources' },
-            { type: 'Notes' }
+            { type: 'Notes', disableHtmlEncode: true }
         ];
         this.resourceNameMapping = 'resourceName';
         this.resourceIdMapping = 'resourceId';
