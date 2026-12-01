@@ -30,10 +30,10 @@
 
 <script setup>
 import { provide } from 'vue';
-import { GanttComponent as EjsGantt, Selection, Toolbar, DayMarkers, Edit, Filter, Sort, ContextMenu } from '@syncfusion/ej2-vue-gantt';
+import { GanttComponent as EjsGantt, Selection, Toolbar, DayMarkers, Edit, Filter, Sort, ContextMenu, NotesEditor } from '@syncfusion/ej2-vue-gantt';
 import { constraintData } from './data-source';
 
-provide('gantt', [Selection, Toolbar, DayMarkers, Edit, Filter, Sort, ContextMenu]);
+provide('gantt', [Selection, Toolbar, DayMarkers, Edit, Filter, Sort, ContextMenu, NotesEditor]);
 
 const data = constraintData;
 const dateFormat = 'MMM dd, y';
