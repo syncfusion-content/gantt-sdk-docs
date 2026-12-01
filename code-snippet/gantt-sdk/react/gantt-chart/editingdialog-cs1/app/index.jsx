@@ -1,7 +1,7 @@
 
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
-import { GanttComponent, Inject, Edit, Toolbar } from '@syncfusion/ej2-react-gantt';
+import { GanttComponent, Inject, Edit, Toolbar, NotesEditor } from '@syncfusion/ej2-react-gantt';
 import { data, editingResources } from './datasource';
 
 function App() {
@@ -52,7 +52,7 @@ function App() {
 
     return (
         <GanttComponent id="gantt" height="430px" dataSource={data} taskFields={taskSettings} editSettings={editSettings} editDialogFields={editDialogFields} addDialogFields={addDialogFields} resourceFields={resourceFields} resources={resources} toolbar={toolbar} labelSettings={labelSettings} projectStartDate={projectStartDate} projectEndDate={projectEndDate} actionComplete={actionComplete}>
-            <Inject services={[Edit, Toolbar]} />
+            <Inject services={[Edit, Toolbar, NotesEditor]} />
         </GanttComponent>
     );
 }

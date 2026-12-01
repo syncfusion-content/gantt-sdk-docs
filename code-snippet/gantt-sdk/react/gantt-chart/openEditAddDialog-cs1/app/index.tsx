@@ -8,7 +8,7 @@ import {
     Edit,
     Selection,
     TaskFieldsModel,
-    EditDialogFieldsModel
+    EditDialogFieldsModel, NotesEditor
 } from '@syncfusion/ej2-react-gantt';
 
 import { ButtonComponent } from '@syncfusion/ej2-react-buttons';
@@ -73,7 +73,7 @@ function App() {
                 resources={resources}
                 ref={(g) => { ganttInstance = g; }}
             >
-                <Inject services={[Edit, Selection, Toolbar]} />
+                <Inject services={[Edit, Selection, Toolbar, NotesEditor]} />
             </GanttComponent>
         </div>
     );

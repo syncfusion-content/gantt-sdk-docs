@@ -1,11 +1,11 @@
-import { Gantt, Edit, Selection, Toolbar, ActionBeginArgs, ActionCompleteArgs } from '@syncfusion/ej2-gantt';
+import { Gantt, Edit, Selection, Toolbar, ActionBeginArgs, ActionCompleteArgs, NotesEditor } from '@syncfusion/ej2-gantt';
 import { CheckBox } from '@syncfusion/ej2-buttons';
 import { TextBox, NumericTextBox, MaskedTextBox } from '@syncfusion/ej2-inputs';
 import { DatePicker, DateTimePicker } from '@syncfusion/ej2-calendars';
 import { DropDownList } from '@syncfusion/ej2-dropdowns';
 import { GanttData } from './datasource.ts';
 
-Gantt.Inject(Edit, Selection, Toolbar);
+Gantt.Inject(Edit, Selection, Toolbar, NotesEditor);
 
 let inputs: { [key: string]: any } = {
   booleanedit: CheckBox,

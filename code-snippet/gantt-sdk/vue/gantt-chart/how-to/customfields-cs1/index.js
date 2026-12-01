@@ -1,6 +1,6 @@
 
 import Vue from "vue";
-import { GanttPlugin, Edit, Toolbar, Selection } from "@syncfusion/ej2-vue-gantt";
+import { GanttPlugin, Edit, Toolbar, Selection, NotesEditor } from "@syncfusion/ej2-vue-gantt";
 import { CheckBox } from "@syncfusion/ej2-buttons";
 import { TextBox, NumericTextBox, MaskedTextBox } from "@syncfusion/ej2-inputs";
 import { DatePicker, DateTimePicker } from "@syncfusion/ej2-calendars";
@@ -107,7 +107,7 @@ new Vue({
     };
   },
   provide: {
-    gantt: [Edit, Toolbar, Selection]
+    gantt: [Edit, Toolbar, Selection, NotesEditor ]
   },
   methods: {}
 

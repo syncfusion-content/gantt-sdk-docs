@@ -8,7 +8,7 @@
     </div>
 </template>
 <script>
-import { GanttComponent, Edit, Selection } from "@syncfusion/ej2-vue-gantt";
+import { GanttComponent, Edit, Selection, NotesEditor } from "@syncfusion/ej2-vue-gantt";
 import { ButtonComponent } from "@syncfusion/ej2-vue-buttons";
 import { editingData , editingResources } from './data-source.js';
 export default {
@@ -49,7 +49,7 @@ components: {
       };
   },
   provide: {
-      gantt: [ Edit,Selection ]
+      gantt: [ Edit,Selection, NotesEditor ]
   },
   methods: {
       edit: function(e){

@@ -59,6 +59,8 @@ Enable dialog editing by setting [editSettings.allowEditing](https://ej2.syncfus
 
 Customize the edit dialog by defining tabs with [addDialogFields](https://ej2.syncfusion.com/react/documentation/api/gantt#adddialogfields) and [editDialogFields](https://ej2.syncfusion.com/react/documentation/api/gantt#editdialogfields), using the [type](https://ej2.syncfusion.com/react/documentation/api/gantt/dialogFieldType) property (e.g., General, Dependency). This organizes fields into tabs for focused editing, such as task details or dependencies, with `Edit` required.
 
+The notes tab is not rendered by default. To show it, map [taskFields.notes](https://ej2.syncfusion.com/react/documentation/api/gantt/taskFields#notes) to a data source field and inject the `NotesEditor` module. Inject `NotesEditor` with the `Inject` component. To show a toolbar in the notes tab, define the notes column and set [disableHtmlEncode](https://ej2.syncfusion.com/react/documentation/api/gantt/column#disablehtmlencode) to **true**.
+
 The following sample demonstrates customization using properties and the [actionComplete](https://ej2.syncfusion.com/react/documentation/gantt/events#actioncomplete) event.
 
 {% tabs %}
