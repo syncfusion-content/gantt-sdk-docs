@@ -1,3 +1,4 @@
+ej.gantt.Gantt.Inject(ej.gantt.NotesEditor);
 var ganttChart = new ej.gantt.Gantt({
     dataSource: data,
     height: '430px',

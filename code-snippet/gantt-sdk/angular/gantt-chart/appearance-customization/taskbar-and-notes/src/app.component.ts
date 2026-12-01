@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { GanttModule, IQueryTaskbarInfoEventArgs, QueryCellInfoEventArgs, Column } from '@syncfusion/ej2-angular-gantt';
+import { GanttModule, IQueryTaskbarInfoEventArgs, QueryCellInfoEventArgs, Column, NotesEditorService } from '@syncfusion/ej2-angular-gantt';
 
 interface GanttTask {
   TaskId: number;
@@ -17,6 +17,7 @@ interface GanttTask {
   selector: 'app-root',
   standalone: true,
   imports: [GanttModule],
+  providers: [NotesEditorService],
   template: `
     <ejs-gantt height="430px" [dataSource]="data" [taskFields]="taskFields" (queryTaskbarInfo)="queryTaskbarInfo($event)" (queryCellInfo)="queryCellInfo($event)">
     </ejs-gantt>`

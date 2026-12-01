@@ -1,6 +1,6 @@
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
-import { GanttComponent, ColumnsDirective, ColumnDirective } from '@syncfusion/ej2-react-gantt';
+import { GanttComponent, Inject, ColumnsDirective, ColumnDirective, NotesEditor } from '@syncfusion/ej2-react-gantt';
 import { data } from './datasource';
 
 function App() {
@@ -47,6 +47,7 @@ function App() {
                 <ColumnDirective field="Progress" />
                 <ColumnDirective field="Info" headerText="Notes" />
             </ColumnsDirective>
+            <Inject services={[NotesEditor]} />
         </GanttComponent>
     );
 }

@@ -39,11 +39,12 @@ import {
   Edit,
   Filter,
   Sort,
-  ContextMenu
+  ContextMenu,
+  NotesEditor
 } from '@syncfusion/ej2-vue-gantt';
 import { constraintData } from './data-source';
 
-provide('gantt', [Selection, Toolbar, DayMarkers, Edit, Filter, Sort, ContextMenu]);
+provide('gantt', [Selection, Toolbar, DayMarkers, Edit, Filter, Sort, ContextMenu, NotesEditor]);
 
 const data = constraintData;
 const dateFormat = 'MMM dd, y';

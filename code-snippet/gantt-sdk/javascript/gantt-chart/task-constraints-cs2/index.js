@@ -1,7 +1,8 @@
 ej.gantt.Gantt.Inject(ej.gantt.Selection,
     ej.gantt.Toolbar,
     ej.gantt.DayMarkers,
-    ej.gantt.Edit);
+    ej.gantt.Edit,
+    ej.gantt.NotesEditor);
 var ganttChart = new ej.gantt.Gantt({
     dataSource: constraintData,
     taskFields: {

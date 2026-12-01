@@ -67,7 +67,11 @@ N> In dialog editing mode, the edit dialog appears when performing double-click 
 
 In the Gantt dialog, you can define the required tabs or editing sections using the [`AddDialogFields`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Gantt.Gantt.html#Syncfusion_EJ2_Gantt_Gantt_AddDialogFields) and [`EditDialogFields`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Gantt.Gantt.html#Syncfusion_EJ2_Gantt_Gantt_EditDialogFields) properties. Every tab is defined using the [`Type`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Gantt.DialogFieldType.html) property.
 
-The notes tab is not rendered by default. To show it, map the `notes` property of the task fields (`e-gantt-taskfields`) to a data source field. To show a toolbar in the notes tab, define the notes column and set `disableHtmlEncode` to **true**.
+The notes tab is not displayed by default when the component is initially loaded. To enable the tab, map the `notes` property in `<e-gantt-taskfields>` to the corresponding data source field.
+
+To display an editor toolbar inside the notes tab, define the notes column explicitly and set `disableHtmlEncode` to **true**. This allows the formatted note content to be rendered correctly and enables toolbar support within the editor.
+
+This configuration ensures that the notes tab is available and that note content can be viewed and edited with text formatting capabilities.
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}

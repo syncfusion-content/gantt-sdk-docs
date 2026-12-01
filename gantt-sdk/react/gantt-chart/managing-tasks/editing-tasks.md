@@ -55,11 +55,15 @@ Enable dialog editing by setting [editSettings.allowEditing](https://ej2.syncfus
 
 {% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/react/gantt-chart/dialogedit-cs2" %}
 
-## Customize dialog tabs
+### Sections or tabs in dialog
 
 Customize the edit dialog by defining tabs with [addDialogFields](https://ej2.syncfusion.com/react/documentation/api/gantt#adddialogfields) and [editDialogFields](https://ej2.syncfusion.com/react/documentation/api/gantt#editdialogfields), using the [type](https://ej2.syncfusion.com/react/documentation/api/gantt/dialogFieldType) property (e.g., General, Dependency). This organizes fields into tabs for focused editing, such as task details or dependencies, with `Edit` required.
 
-The notes tab is not rendered by default. To show it, map [taskFields.notes](https://ej2.syncfusion.com/react/documentation/api/gantt/taskFields#notes) to a data source field and inject the `NotesEditor` module. Inject `NotesEditor` with the `Inject` component. To show a toolbar in the notes tab, define the notes column and set [disableHtmlEncode](https://ej2.syncfusion.com/react/documentation/api/gantt/column#disablehtmlencode) to **true**.
+The notes tab is not displayed by default when the component is initially loaded. To enable the tab, map [taskFields.notes](https://ej2.syncfusion.com/react/documentation/api/gantt/taskFields#notes) to the corresponding data source field. In React, inject the `NotesEditor` module using the `Inject` component to provide note-editing functionality within the Gantt component.
+
+To display an editor toolbar inside the notes tab, define the notes column explicitly and set the [disableHtmlEncode](https://ej2.syncfusion.com/react/documentation/api/gantt/column#disablehtmlencode) property to **true**. This allows the formatted note content to be rendered correctly and enables toolbar support within the editor.
+
+This configuration ensures that the notes tab is available and that note content can be viewed and edited with text formatting capabilities.
 
 The following sample demonstrates customization using properties and the [actionComplete](https://ej2.syncfusion.com/react/documentation/gantt/events#actioncomplete) event.
 
