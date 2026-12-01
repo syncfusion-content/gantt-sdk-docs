@@ -8,7 +8,8 @@ import {
   Selection,
   Toolbar,
   DayMarkers,
-  Edit
+  Edit,
+  NotesEditor
 } from '@syncfusion/ej2-react-gantt';
 import { data } from './datasource';
 
@@ -113,7 +114,7 @@ function App() {
           <ColumnDirective field="Predecessor" />
           <ColumnDirective field="Progress" />
         </ColumnsDirective>
-        <Inject services={[Edit, Selection, Toolbar, DayMarkers]} />
+        <Inject services={[Edit, Selection, Toolbar, DayMarkers, NotesEditor]} />
       </GanttComponent>
     </div>
   );
