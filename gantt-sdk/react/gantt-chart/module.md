@@ -40,8 +40,8 @@ export default function App() {
   };
 
   return (
-    <GanttComponent 
-      dataSource={taskData} 
+    <GanttComponent
+      dataSource={taskData}
       taskFields={taskFields}
       allowSorting={true}
       allowFiltering={true}
@@ -79,6 +79,7 @@ Each module enables specific features. For example, `Sort` enables column sortin
 - `VirtualScroll` - Virtual scrolling with `enableVirtualization`
 - `CriticalPath` - Critical path visualization with `enableCriticalPath`
 - `ProgressLine` - Progress line visualization with `progressLine`
+- `SCurve` - Cumulative progress and duration curves
 - `UndoRedo` - Undo/redo operations with `enableUndoRedo`
 - `DomVirtualization` - Virtual scrolling with `enableDomVirtualization`
 
