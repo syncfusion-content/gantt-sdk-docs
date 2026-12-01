@@ -105,11 +105,11 @@ When scheduling changes conflict with applied constraints, the Gantt component s
 - StartNoLaterThan
 - FinishNoLaterThan
 
-#### Programmatic conflict management
+### Programmatic conflict management
 
 You can intercept constraint violations using the `ActionBegin` event. When the event’s `RequestType` is `"ValidateTaskViolation"`, set specific flags in `args.ValidateMode` to determine how conflicts are handled.
 
-##### Supported flags
+#### Supported flags
 
 | Flag                     | Description                                               |
 | ------------------------ | --------------------------------------------------------- |
