@@ -1,0 +1,39 @@
+@(Html.EJS().Gantt("Gantt").DataSource((IEnumerable<object>)ViewBag.DataSource).Height("450px")
+    .TaskFields(ts => ts.Id("TaskId").Name("TaskName").StartDate("StartDate")
+        .Duration("Duration").Progress("Progress"))
+    .Created("onGanttCreated")
+    .Render())
+<script>
+    function onGanttCreated() {
+        var gantt = document.getElementById('Gantt').ej2_instances[0];
+        gantt.columns = [
+            {
+                headerText: 'Task Information',
+                columns: [
+                    { field: 'TaskName', headerText: 'Task Name', width: 220, allowEditing: true },
+                    {
+                        headerText: 'Progress Details',
+                        columns: [
+                            { field: 'Progress', headerText: 'Progress', width: 120, type: 'number', format: 'N0' },
+                            { field: 'Effort', headerText: 'Effort (hours)', width: 130, type: 'number', format: 'N0', visible: false }
+                        ]
+                    }
+                ]
+            },
+            {
+                headerText: 'Schedule',
+                columns: [
+                    {
+                        headerText: 'Timeline',
+                        columns: [
+                            { field: 'StartDate', headerText: 'Start Date', width: 140, format: 'yMd' },
+                            { field: 'Duration', headerText: 'Duration', width: 110, type: 'number', format: 'N0' }
+                        ]
+                    }
+                ]
+            },
+            { field: 'Budget', headerText: 'Budget', width: 130, type: 'number', format: 'C2' }
+        ];
+        gantt.dataBind();
+    }
+</script>
