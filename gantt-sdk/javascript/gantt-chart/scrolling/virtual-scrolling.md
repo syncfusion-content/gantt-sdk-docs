@@ -55,6 +55,7 @@ The following example enables dom virtualization for a large dataset:
 
 {% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/javascript/gantt-chart/virtual-scroll-cs6" %}
 
+
 ## Configure timeline virtualization
 
 Timeline virtualization, enabled by setting [enableTimelineVirtualization](https://ej2.syncfusion.com/javascript/documentation/api/gantt#enabletimelinevirtualization) to **true**, renders three times the Gantt's width initially, loading additional timeline cells during horizontal scrolling. This optimizes performance for wide timelines, such as multi-year projects, by rendering only visible segments. It depends on [timelineSettings](https://ej2.syncfusion.com/javascript/documentation/api/gantt/timelineSettings) for scale (e.g., monthly or daily tiers). Inject [VirtualScroll](https://ej2.syncfusion.com/javascript/documentation/api/gantt#virtualscrollmodule) to enable this feature.

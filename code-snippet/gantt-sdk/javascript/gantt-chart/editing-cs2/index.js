@@ -1,4 +1,4 @@
-ej.gantt.Gantt.Inject(ej.gantt.Edit,ej.gantt.Toolbar);
+ej.gantt.Gantt.Inject(ej.gantt.Edit,ej.gantt.Toolbar, ej.gantt.NotesEditor);
 
 var ganttChart = new ej.gantt.Gantt({
         dataSource: GanttData,

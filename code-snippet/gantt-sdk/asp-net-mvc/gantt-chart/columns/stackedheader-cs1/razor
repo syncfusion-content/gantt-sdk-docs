@@ -1,0 +1,30 @@
+@(Html.EJS().Gantt("Gantt").DataSource((IEnumerable<object>)ViewBag.DataSource).Height("450px")
+    .TaskFields(ts => ts.Id("TaskId").Name("TaskName").StartDate("StartDate")
+        .Duration("Duration").Progress("Progress"))
+    .Created("onGanttCreated")
+    .Render())
+<script>
+    function onGanttCreated() {
+        var gantt = document.getElementById('Gantt').ej2_instances[0];
+        gantt.columns = [
+            { field: 'TaskId', headerText: 'Task ID', width: 90 },
+            {
+                headerText: 'Task Information',
+                textAlign: 'Center',
+                columns: [
+                    { field: 'TaskName', headerText: 'Task Name', width: 200 },
+                    { field: 'Progress', headerText: 'Progress', width: 120 }
+                ]
+            },
+            {
+                headerText: 'Schedule',
+                textAlign: 'Center',
+                columns: [
+                    { field: 'StartDate', headerText: 'Start Date', width: 130 },
+                    { field: 'Duration', headerText: 'Duration', width: 110 }
+                ]
+            }
+        ];
+        gantt.dataBind();
+    }
+</script>

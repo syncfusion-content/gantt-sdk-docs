@@ -1,0 +1,27 @@
+#loader {
+  color: #008cff;
+  font-family: 'Helvetica Neue', 'calibiri';
+  font-size: 14px;
+  height: 40px;
+  left: 45%;
+  position: absolute;
+  top: 45%;
+  width: 30%;
+}
+
+.controls,
+.baseline-visibility,
+.baseline-clear {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.controls {
+  margin-bottom: 12px;
+}
+
+#Gantt {
+  height: 450px;
+}
