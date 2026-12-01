@@ -1,3 +1,5 @@
+ej.gantt.Gantt.Inject(ej.gantt.Edit, ej.gantt.Selection, ej.gantt.NotesEditor);
+
 var gantt = new ej.gantt.Gantt({
     dataSource: editingData,
     height: '430px',
@@ -17,7 +19,7 @@ var gantt = new ej.gantt.Gantt({
         { type: 'General', headerText: 'General' },
         { type: 'Dependency' },
         { type: 'Resources' },
-        { type: 'Notes' }
+        { type: 'Notes', disableHtmlEncode: true }
     ],
     resourceNameMapping: 'resourceName',
     resourceIDMapping: 'resourceId',

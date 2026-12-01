@@ -5,7 +5,7 @@
 </template>
 <script setup>
 import { provide } from "vue";
-import { GanttComponent as EjsGantt, Edit, Toolbar } from "@syncfusion/ej2-vue-gantt";
+import { GanttComponent as EjsGantt, Edit, Toolbar, NotesEditor } from "@syncfusion/ej2-vue-gantt";
 import { editingResources } from './data-source.js';
 
 const data = [
@@ -71,5 +71,5 @@ const labelSettings = {
     leftLabel: 'TaskName',
     rightLabel: 'resources'
 };
-provide('gantt',  [ Edit, Toolbar ]);
+provide('gantt',  [ Edit, Toolbar, NotesEditor ]);
 </script>
