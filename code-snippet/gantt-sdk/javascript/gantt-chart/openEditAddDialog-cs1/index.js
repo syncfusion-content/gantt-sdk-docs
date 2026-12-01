@@ -1,3 +1,5 @@
+ej.gantt.Gantt.Inject(ej.gantt.Edit, ej.gantt.Selection, ej.gantt.NotesEditor);
+
 var gantt = new ej.gantt.Gantt({
     dataSource: editingData,
     height: '430px',

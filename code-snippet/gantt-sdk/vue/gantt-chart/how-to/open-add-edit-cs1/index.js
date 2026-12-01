@@ -1,6 +1,6 @@
 
 import Vue from "vue";
-import { GanttPlugin, Edit, Selection } from "@syncfusion/ej2-vue-gantt";
+import { GanttPlugin, Edit, Selection, NotesEditor } from "@syncfusion/ej2-vue-gantt";
 import { ButtonPlugin } from "@syncfusion/ej2-vue-buttons";
 import { editingData , editingResources } from './data-source.js';
 Vue.use(GanttPlugin);
@@ -50,7 +50,7 @@ new Vue({
       };
   },
   provide: {
-      gantt: [ Edit,Selection ]
+      gantt: [ Edit,Selection, NotesEditor ]
   },
   methods: {
       edit: function(e){

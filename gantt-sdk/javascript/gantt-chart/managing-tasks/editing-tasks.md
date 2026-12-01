@@ -64,11 +64,7 @@ Modify the task details through the edit dialog by setting the edit [mode](https
 
 In the Gantt dialog, you can define the required tabs or editing sections using the [addDialogFields](https://ej2.syncfusion.com/javascript/documentation/api/gantt#adddialogfields) and [editDialogFields](https://ej2.syncfusion.com/javascript/documentation/api/gantt#editdialogfields) properties. Every tab is defined using the [type](https://ej2.syncfusion.com/javascript/documentation/api/gantt/dialogFieldType) property.
 
-The notes tab is not displayed by default when the component is initially loaded. To enable the tab, map [taskFields.notes](https://ej2.syncfusion.com/javascript/documentation/api/gantt/taskFields#notes) to the corresponding data source field. In addition, inject the `NotesEditor` module by calling `Gantt.Inject(NotesEditor)` to provide note-editing functionality within the Gantt component.
-
-To display an editor toolbar inside the notes tab, define the notes column explicitly and set the [disableHtmlEncode](https://ej2.syncfusion.com/javascript/documentation/api/gantt/column#disablehtmlencode) property to **true**. This allows the formatted note content to be rendered correctly and enables toolbar support within the editor.
-
-This configuration ensures that the notes tab is available and that note content can be viewed and edited with text formatting capabilities.
+The notes tab is not rendered by default. To show it, map [taskFields.notes](https://ej2.syncfusion.com/javascript/documentation/api/gantt/taskFields#notes) to a data source field and inject the `NotesEditor` module. Call `Gantt.Inject` with `NotesEditor`. To show a toolbar in the notes tab, define the notes column and set [disableHtmlEncode](https://ej2.syncfusion.com/javascript/documentation/api/gantt/column#disablehtmlencode) to **true**.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}

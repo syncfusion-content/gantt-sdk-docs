@@ -47,15 +47,11 @@ Enable dialog editing by setting [editSettings.allowEditing](https://ej2.syncfus
 
 {% previewsample "https://help.syncfusion.com/samples/gantt-sdk/angular/gantt-chart/managing-tasks/dialogedit-cs1" %}
 
-### Sections or tabs in dialog
+## Customize dialog tabs
 
 Customize the edit dialog by defining tabs with [addDialogFields](https://ej2.syncfusion.com/angular/documentation/api/gantt#adddialogfields) and [editDialogFields](https://ej2.syncfusion.com/angular/documentation/api/gantt#editdialogfields), using the [type](https://ej2.syncfusion.com/angular/documentation/api/gantt/dialogFieldType) property (e.g., General, Dependency). This organizes fields into tabs for focused editing, such as task details or dependencies, with `EditService` required.
 
-The notes tab is not displayed by default when the component is initially loaded. To enable the tab, map [taskFields.notes](https://ej2.syncfusion.com/angular/documentation/api/gantt/taskFields#notes) to the corresponding data source field. In Angular, add `NotesEditorService` to the component's `providers` array to provide note-editing functionality within the Gantt component.
-
-To display an editor toolbar inside the notes tab, define the notes column explicitly and set the [disableHtmlEncode](https://ej2.syncfusion.com/angular/documentation/api/gantt/column#disablehtmlencode) property to **true**. This allows the formatted note content to be rendered correctly and enables toolbar support within the editor.
-
-This configuration ensures that the notes tab is available and that note content can be viewed and edited with text formatting capabilities.
+The notes tab is not rendered by default. To show it, map [taskFields.notes](https://ej2.syncfusion.com/angular/documentation/api/gantt/taskFields#notes) to a data source field and inject the `NotesEditorService` module. Add `NotesEditorService` to the component's `providers` array. To show a toolbar in the notes tab, define the notes column and set [disableHtmlEncode](https://ej2.syncfusion.com/angular/documentation/api/gantt/column#disablehtmlencode) to **true**.
 
 The following sample demonstrates customization using properties and the [actionComplete](https://ej2.syncfusion.com/angular/documentation/gantt/events#actioncomplete) event.
 
