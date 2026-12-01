@@ -65,6 +65,7 @@ ASP.NET Core exposes Gantt functionality through component properties rather tha
 - Critical path visualization - `EnableCriticalPath`
 - Progress line - `ProgressLine`
 - Undo and redo - `EnableUndoRedo`
+- Dom virtualization - `EnableDomVirtualization`
 
 **Export:**
 

@@ -1,0 +1,91 @@
+@Html.EJS().Gantt("GanttContainer")
+    .DataSource((IEnumerable<object>)ViewBag.DataSource)
+    .Height("640px")
+    .TreeColumnIndex(1)
+    .AllowPdfExport(true)
+    .AllowSorting(true)
+    .AllowFiltering(true)
+    .ProjectStartDate("12/30/2025")
+    .ProjectEndDate("05/30/2026")
+    .Toolbar(new List<string>()
+    {
+        "Add", "Edit", "Update", "Cancel", "PdfExport"
+    })
+    .ToolbarClick("toolbarClick")
+    .TaskFields(ts => ts
+        .Id("TaskID")
+        .Name("TaskName")
+        .ParentID("ParentID")
+        .StartDate("StartDate")
+        .Duration("Duration")
+        .Progress("Progress")
+        .Dependency("Predecessor"))
+    .LabelSettings(ls => ls
+        .RightLabel("TaskName")
+        .TaskLabel("Progress"))
+    .Aggregates(aggregates =>
+    {
+        aggregates.Columns(column =>
+        {
+            column.Field("Cost")
+                .ColumnName("Cost")
+                .Type("Sum")
+                .Format("C0")
+                .FooterTemplate("Phase Cost: ${Sum}");
+        })
+        .ShowChildSummary(true);
+    })
+    .SplitterSettings(sp => sp.ColumnIndex(3))
+    .EditSettings(es => es
+        .AllowAdding(true)
+        .AllowEditing(true)
+        .AllowDeleting(true)
+        .AllowTaskbarEditing(true)
+        .ShowDeleteConfirmDialog(true))
+    .Columns(col =>
+    {
+        col.Field("TaskID")
+            .HeaderText("Task ID")
+            .Width("90")
+            .Add();
+
+        col.Field("TaskName")
+            .HeaderText("Task Name")
+            .Width("240")
+            .Add();
+
+        col.Field("Cost")
+            .Type("number")
+            .Width("170")
+            .Add();
+
+        col.Field("StartDate")
+            .HeaderText("Start Date")
+            .Format("yMd")
+            .TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right)
+            .Width("120")
+            .Add();
+
+        col.Field("Duration")
+            .HeaderText("Duration")
+            .TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right)
+            .Width("90")
+            .Add();
+
+        col.Field("Progress")
+            .HeaderText("Progress")
+            .TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right)
+            .Width("120")
+            .Add();
+    })
+    .Render()
+
+<script>
+    function toolbarClick(args) {
+        var gantt = document.getElementById('GanttContainer').ej2_instances[0];
+
+        if (args.item.id === 'GanttContainer_pdfexport') {
+            gantt.pdfExport();
+        }
+    }
+</script>
