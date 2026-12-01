@@ -46,7 +46,7 @@ export class AppComponent implements OnInit {
             { type: 'General', headerText: 'General' },
             { type: 'Dependency' },
             { type: 'Resources' },
-            { type: 'Notes' }
+            { type: 'Notes', disableHtmlEncode: true }
         ];
         this.resourceNameMapping = 'resourceName';
         this.resourceIdMapping = 'resourceId';
