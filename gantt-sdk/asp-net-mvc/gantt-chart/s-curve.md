@@ -24,16 +24,16 @@ The Gantt Chart supports the following S-Curve types:
 
 ## Configure S-Curve rendering
 
-Configure S-Curve rendering by setting the client-side [`sCurveSettings`](https://ej2.syncfusion.com/documentation/api/gantt#scurvesettings) property in the Gantt Chart `load` event. The `load` event runs before the initial render, so the S-Curve is displayed when the chart first appears.
+Configure S-Curve rendering using the `SCurveSettings` property.
 
 The following properties are available for configuring S-Curve rendering.
 
 | Property | Description |
 |-----------|-------------|
-| `visible` | Enables or disables S-Curve rendering. |
-| `dataSet` | Defines one or more S-Curve datasets for rendering. |
-| `dataSet.field` | Specifies the dataset type. Supported values are `Progress` and `Duration`. |
-| `dataSet.color` | Specifies the line and marker color of the dataset. |
+| `Visible` | Enables or disables S-Curve rendering. |
+| `DataSet` | Defines one or more S-Curve datasets for rendering. |
+| `DataSet.Field` | Specifies the dataset type. Supported values are `Progress` and `Duration`. |
+| `DataSet.Color` | Specifies the line and marker color of the dataset. |
 
 The following example demonstrates how to display both Progress and Duration S-Curves.
 
@@ -50,9 +50,7 @@ The following example demonstrates how to display both Progress and Duration S-C
 
 Hovering over an S-Curve data point displays information associated with the selected dataset and timeline date.
 
-The S-Curve tooltip supports template customization through the [`tooltipSettings.sCurve`](https://ej2.syncfusion.com/documentation/api/gantt/tooltipSettings#scurve) property. This template provides context-specific information for the selected S-Curve data point, enabling custom display of cumulative progress and duration values.
-
-The tooltip template supports the following fields:
+The S-Curve tooltip supports template customization through the `TooltipSettings.SCurve` property. The tooltip template can use `field`, `name`, `date`, `percentage`, and `value` fields.
 
 | Field | Description |
 |---------|-------------|
@@ -62,21 +60,65 @@ The tooltip template supports the following fields:
 | `percentage` | Cumulative percentage calculated for the specified date. |
 | `value` | Cumulative duration value. Available only for the Duration dataset. |
 
-The following example demonstrates how to customize the S-Curve tooltip in ASP.NET MVC. Set the tooltip template in the Gantt Chart `load` event handler along with the S-Curve datasets:
+The following example demonstrates how to customize the S-Curve tooltip using the same task data as the React example.
 
-```javascript
-function onGanttLoad() {
-    var gantt = document.getElementById('Gantt').ej2_instances[0];
-    gantt.sCurveSettings = {
-        visible: true,
-        dataSet: [
-            { field: 'Progress', color: '#4CAF50' },
-            { field: 'Duration', color: '#2196F3' }
-        ]
-    };
-    gantt.tooltipSettings.sCurve = '<div>${field}<br/>Date: ${this.getFormatedDate(date)}<br/>Percentage: ${percentage}%</div>';
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
+@Html.EJS().Gantt("Gantt")
+    .DataSource((IEnumerable<object>)ViewBag.DataSource)
+    .Height("450px")
+    .TaskFields(ts => ts.Id("TaskID").Name("TaskName").StartDate("StartDate")
+        .Duration("Duration").Progress("Progress"))
+    .SCurveSettings(sCurve => sCurve.Visible(true).DataSet(dataSet =>
+    {
+        dataSet.Field("Progress").Color("#4CAF50").Add();
+        dataSet.Field("Duration").Color("#2196F3").Add();
+    }))
+    .TooltipSettings(t => t.ShowTooltip(true).SCurve(
+        "<div>${field}<br/>Date: ${this.getFormatedDate(date)}<br/>Percentage: ${percentage}%</div>"))
+    .Render()
+{% endhighlight %}
+{% highlight c# tabtitle="SCurveController.cs" %}
+using System;
+using System.Collections.Generic;
+using System.Web.Mvc;
+
+public class SCurveController : Controller
+{
+    public ActionResult Index()
+    {
+        ViewBag.DataSource = new List<GanttDataSource>
+        {
+            new GanttDataSource { TaskID = 1, TaskName = "Project Planning", StartDate = new DateTime(2026, 4, 1), Duration = 5, Progress = 40 },
+            new GanttDataSource { TaskID = 2, TaskName = "Requirements Analysis", StartDate = new DateTime(2026, 4, 2), Duration = 4, Progress = 60 },
+            new GanttDataSource { TaskID = 3, TaskName = "Solution Design", StartDate = new DateTime(2026, 4, 6), Duration = 6, Progress = 30 },
+            new GanttDataSource { TaskID = 4, TaskName = "Software Development", StartDate = new DateTime(2026, 4, 12), Duration = 8, Progress = 20 },
+            new GanttDataSource { TaskID = 5, TaskName = "System Testing", StartDate = new DateTime(2026, 4, 20), Duration = 5, Progress = 0 },
+            new GanttDataSource { TaskID = 6, TaskName = "Production Release", StartDate = new DateTime(2026, 4, 25), Duration = 2, Progress = 0 }
+        };
+        ViewBag.SCurveSettings = new
+        {
+            visible = true,
+            dataSet = new[]
+            {
+                new { field = "Progress", color = "#4CAF50" },
+                new { field = "Duration", color = "#2196F3" }
+            }
+        };
+        return View();
+    }
 }
-```
+
+public class GanttDataSource
+{
+    public int TaskID { get; set; }
+    public string TaskName { get; set; }
+    public DateTime StartDate { get; set; }
+    public int Duration { get; set; }
+    public int Progress { get; set; }
+}
+{% endhighlight %}
+{% endtabs %}
 
 ## Limitations
 

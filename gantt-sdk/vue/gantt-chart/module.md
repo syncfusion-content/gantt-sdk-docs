@@ -34,5 +34,6 @@ The modules that are available in Gantt are as follows.
 | `CriticalPath` | Inject this module to use critical path feature.|
 | `DomVirtualization`| Inject this module to use dom virtualization feature.|
 | `ProgressLine` | Inject this module to use progress line feature.|
+| `SCurve` | Inject this module to display cumulative progress and duration curves.|
 
 These modules should be injected into the Gantt using the **Gantt.Inject** method.

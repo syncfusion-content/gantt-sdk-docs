@@ -1,23 +1,29 @@
 @page
-@model CoreSamples.Pages.IndexModel
+@model IndexModel
 
-<ejs-gantt id="Gantt" dataSource="@Model.GanttData" height="450px" load="onGanttLoad" projectStartDate="12/28/2025" projectEndDate="02/15/2026">
-    <e-gantt-taskfields id="TaskID" name="TaskName" startDate="StartDate" duration="Duration" progress="Progress" parentID="ParentID"></e-gantt-taskfields>
+<ejs-gantt id="Gantt" dataSource="@Model.GanttDataSourceCollection" height="450px"
+    treeColumnIndex="1" projectStartDate="12/28/2025" projectEndDate="02/15/2026"
+    toolbar="@(new List<string>() { "Add", "Edit", "Delete", "Update", "Cancel" })">
+    <e-gantt-scurvesettings visible="true">
+        <e-scurvesettings-dataset field="Progress" color="#4CAF50"></e-scurvesettings-dataset>
+        <e-scurvesettings-dataset field="Duration" color="#2196F3"></e-scurvesettings-dataset>
+    </e-gantt-scurvesettings>
+    <e-gantt-taskfields id="TaskId" name="TaskName" startDate="StartDate" duration="Duration"
+        progress="Progress" parentId="ParentId">
+    </e-gantt-taskfields>
+    <e-gantt-editsettings allowAdding="true" allowEditing="true" allowDeleting="true"
+        allowTaskbarEditing="true" showDeleteConfirmDialog="true">
+    </e-gantt-editsettings>
     <e-gantt-timelinesettings>
         <e-timelinesettings-toptier unit="Week"></e-timelinesettings-toptier>
         <e-timelinesettings-bottomtier unit="Day"></e-timelinesettings-bottomtier>
     </e-gantt-timelinesettings>
+    <e-gantt-columns>
+        <e-gantt-column field="TaskId" headerText="ID" width="70"></e-gantt-column>
+        <e-gantt-column field="TaskName" headerText="Task Name" width="220"></e-gantt-column>
+        <e-gantt-column field="StartDate" headerText="Start Date" width="130" format="yMd"></e-gantt-column>
+        <e-gantt-column field="Duration" headerText="Duration" width="100"></e-gantt-column>
+        <e-gantt-column field="Progress" headerText="Progress (%)" width="120"></e-gantt-column>
+    </e-gantt-columns>
+    <e-gantt-splittersettings columnIndex="2"></e-gantt-splittersettings>
 </ejs-gantt>
-
-<script>
-    function onGanttLoad() {
-        var gantt = document.getElementById('Gantt').ej2_instances[0];
-        gantt.sCurveSettings = {
-            visible: true,
-            dataSet: [
-                { field: 'Progress', color: '#4CAF50' },
-                { field: 'Duration', color: '#2196F3' }
-            ]
-        };
-    }
-</script>
