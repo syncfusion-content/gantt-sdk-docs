@@ -36,7 +36,7 @@ components: {
                 { type: 'General', headerText: 'General' },
                 { type: 'Dependency' },
                 { type: 'Resources' },
-                { type: 'Notes' }
+                { type: 'Notes', disableHtmlEncode: true }
             ],
             height: '450px',
             resourceNameMapping: 'resourceName',
