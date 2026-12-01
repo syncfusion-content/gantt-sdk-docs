@@ -35,7 +35,7 @@ function App() {
         { type: 'General', headerText: 'General' },
         { type: 'Dependency' },
         { type: 'Resources' },
-        { type: 'Notes' }
+        { type: 'Notes', disableHtmlEncode: true }
     ];
 
     const resourceNameMapping: string = 'resourceName';
