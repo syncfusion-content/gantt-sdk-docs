@@ -1,0 +1,10 @@
+<ejs-gantt id="Gantt" dataSource="@ViewBag.DataSource" height="450px" projectStartDate="04/05/2026"
+    projectEndDate="04/30/2026">
+    <e-gantt-taskfields id="TaskID" name="TaskName" startDate="StartDate" duration="Duration" progress="Progress"
+        parentID="ParentID">
+    </e-gantt-taskfields>
+    <e-gantt-editsettings allowAdding="true" allowEditing="true" allowTaskbarEditing="true">
+    </e-gantt-editsettings>
+    <e-gantt-progressline statusDate="04/07/2026" lineColor="#e3165b" lineWidth="2">
+    </e-gantt-progressline>
+</ejs-gantt>
