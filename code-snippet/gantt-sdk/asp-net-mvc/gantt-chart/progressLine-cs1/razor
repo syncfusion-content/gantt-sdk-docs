@@ -1,0 +1,6 @@
+@Html.EJS().Gantt("Gantt").DataSource((IEnumerable<object>)ViewBag.DataSource).Height("450px")
+    .ProjectStartDate("04/05/2026").ProjectEndDate("04/30/2026")
+    .TaskFields(ts => ts.Id("TaskID").Name("TaskName").StartDate("StartDate").Duration("Duration")
+        .Progress("Progress").ParentID("ParentID"))
+    .EditSettings(es => es.AllowAdding(true).AllowEditing(true).AllowTaskbarEditing(true))
+    .ProgressLine(pl => pl.StatusDate("04/07/2026").LineColor("#e3165b").LineWidth(2)).Render()
