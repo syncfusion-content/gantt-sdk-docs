@@ -106,7 +106,7 @@ export class AppModule { }
 
 ## Bundle optimization
 
-Modern Angular build tools (Angular CLI with Webpack/esbuild) automatically tree-shake unused code when using ES module imports. To maximize bundle size reduction, follow these practices:
+Modern Angular build tools (Angular CLI with Webpack) automatically tree-shake unused code when using ES module imports. To maximize bundle size reduction, follow these practices:
 
 **Import only what you need:**
 
