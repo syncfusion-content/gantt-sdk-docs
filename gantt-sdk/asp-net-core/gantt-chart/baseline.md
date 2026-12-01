@@ -13,7 +13,7 @@ appliesto: UI Component Suite, Gantt SDK/overview
 
 # Baseline for Schedule Comparison in ASP.NET Core Gantt Chart
 
-The baseline feature in the Gantt component enables comparison between original planned schedules and actual task execution timelines. This visualization provides clear insights into schedule deviations, helping assess project performance and identify areas requiring attention. Baseline functionality displays both the original planned timeline and current progress side-by-side for comprehensive project tracking.
+The baseline feature in the Gantt Chart control enables comparison between original planned schedules and actual task execution timelines. This visualization provides clear insights into schedule deviations, helping assess project performance and identify areas requiring attention. Baseline functionality displays both the original planned timeline and current progress side-by-side for comprehensive project tracking.
 
 Before implementing baseline functionality, ensure the data source includes baseline date fields and configure the [taskFields](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Gantt.Gantt.html#Syncfusion_EJ2_Gantt_Gantt_TaskFields) object with appropriate field mappings. The baseline feature requires proper field mapping to display planned versus actual timelines effectively.
 
@@ -25,7 +25,7 @@ Before implementing baseline functionality, ensure the data source includes base
 
 ## Implement baseline
 
-To enable baseline, configure the Gantt component by setting [renderBaseline](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Gantt.Gantt.html#Syncfusion_EJ2_Gantt_Gantt_RenderBaseline) to `true`, mapping `baselineStartDate`, `baselineEndDate`, and optionally `baselineDuration` in `taskFields`. To customize appearance set the [baselineColor](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Gantt.Gantt.html#Syncfusion_EJ2_Gantt_Gantt_BaselineColor) property or the `e-baseline-bar` CSS class for advanced styling.
+To enable baseline, configure the Gantt control by setting [renderBaseline](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Gantt.Gantt.html#Syncfusion_EJ2_Gantt_Gantt_RenderBaseline) to `true`, mapping `baselineStartDate`, `baselineEndDate`, and optionally `baselineDuration` in `taskFields`. To customize appearance set the [baselineColor](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Gantt.Gantt.html#Syncfusion_EJ2_Gantt_Gantt_BaselineColor) property or the `e-baseline-bar` CSS class for advanced styling.
 
 ```csharp
 List<GanttDataSource> data = new List<GanttDataSource>
@@ -81,14 +81,34 @@ The following example demonstrates complete baseline configuration with proper f
 {% highlight cshtml tabtitle="CSHTML" %}
 {% include code-snippet/gantt-sdk/asp-net-core/gantt-chart/baseline/baseline/tagHelper %}
 {% endhighlight %}
-{% highlight c# tabtitle="Baseline.cs" %}
+{% highlight razor tabtitle="baseline.cshtml" %}
+{% include code-snippet/gantt-sdk/asp-net-core/gantt-chart/baseline/baseline/razor %}
+{% endhighlight %}
+{% highlight c# tabtitle="baseline.cs" %}
 {% include code-snippet/gantt-sdk/asp-net-core/gantt-chart/baseline/baseline/baseline.cs %}
 {% endhighlight %}
 {% endtabs %}
 
+{% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/asp-net-core/gantt-chart/baseline/baseline" %}
+
+> For a comprehensive demonstration of baseline functionality, explore the [interactive sample](https://ej2.syncfusion.com/aspnetcore/Gantt/Baseline#/tailwind3).
+
 The following screenshot shows the baseline in Gantt control.
 
 ![Baseline in Gantt Component](./images/baseline.png)
+
+## Customize baseline using event
+
+You can customize the baseline bar in the Gantt chart using the [queryTaskbarInfo](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Gantt.Gantt.html#Syncfusion_EJ2_Gantt_Gantt_QueryTaskbarInfo) event.
+
+```js
+function queryTaskbarInfo(args) {
+  var element = args.rowElement.querySelector(".e-baseline-bar");
+  if (element) {
+    element.style.background = "linear-gradient(red, yellow)";
+  }
+}
+```
 
 ## Customize baseline templates
 
@@ -112,10 +132,15 @@ The following example demonstrates how to render multiple baselines using `basel
 {% highlight cshtml tabtitle="CSHTML" %}
 {% include code-snippet/gantt-sdk/asp-net-core/gantt-chart/baseline/baselineTemplate/tagHelper %}
 {% endhighlight %}
-{% highlight c# tabtitle="BaselineTemplate.cs" %}
+{% highlight razor tabtitle="baselineTemplate.cshtml" %}
+{% include code-snippet/gantt-sdk/asp-net-core/gantt-chart/baseline/baselineTemplate/razor %}
+{% endhighlight %}
+{% highlight c# tabtitle="baselineTemplate.cs" %}
 {% include code-snippet/gantt-sdk/asp-net-core/gantt-chart/baseline/baselineTemplate/baselineTemplate.cs %}
 {% endhighlight %}
 {% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/asp-net-core/gantt-chart/baseline/baselineTemplate" %}
 
 ![Baseline Template](./images/multiple-baseline-template.png)
 
@@ -141,6 +166,8 @@ The following example demonstrates how to configure the primary baseline along w
 {% endhighlight %}
 {% endtabs %}
 
+{% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/asp-net-core/gantt-chart/baseline/multipleBaseline" %}
+
 ### Manage baselines using set baseline
 
 The `setBaseline` method captures the current task schedule and stores it in the specified baseline. For each task, the current start date, end date, and duration values are synchronized with the corresponding baseline fields, preserving the current schedule for future comparison. This method is useful for preserving project plans before schedule revisions, scope changes, project planning updates, or other schedule adjustments.
@@ -160,6 +187,8 @@ The following example demonstrates how to capture the current schedule in the se
 {% include code-snippet/gantt-sdk/asp-net-core/gantt-chart/baseline/setBaseline/setBaseline.cs %}
 {% endhighlight %}
 {% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/asp-net-core/gantt-chart/baseline/setBaseline" %}
 
 ### Show or clear baselines
 
@@ -182,3 +211,5 @@ The following example demonstrates how to manage baseline visibility and remove 
 {% include code-snippet/gantt-sdk/asp-net-core/gantt-chart/baseline/showClearBaseline/showClearBaseline.cs %}
 {% endhighlight %}
 {% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/asp-net-core/gantt-chart/baseline/showClearBaseline" %}

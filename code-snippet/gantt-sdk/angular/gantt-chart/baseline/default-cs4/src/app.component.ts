@@ -1,19 +1,15 @@
 import { Component, ViewChild } from '@angular/core';
 import { GanttComponent, GanttModule, TaskFieldsModel } from '@syncfusion/ej2-angular-gantt';
+import { DropDownButtonModule, MenuEventArgs } from '@syncfusion/ej2-angular-splitbuttons';
 import { baselineData } from './data';
 
 @Component({
-  imports: [GanttModule],
+  imports: [GanttModule, DropDownButtonModule],
   standalone: true,
   selector: 'app-root',
   template: `
     <div class="controls">
-      <button (click)="setBaseline(0)">Set baseline 0</button>
-      <button (click)="setBaseline(1)">Set baseline 1</button>
-      <button (click)="setBaseline(2)">Set baseline 2</button>
-      <button (click)="setBaseline(3)">Set baseline 3</button>
-      <button (click)="setBaseline(4)">Set baseline 4</button>
-      <button (click)="setBaseline(5)">Set baseline 5</button>
+      <ejs-dropdownbutton content="Set Baseline" [items]="items" (select)="onSelect($event)"></ejs-dropdownbutton>
     </div>
     <ejs-gantt #gantt [dataSource]="data" [taskFields]="taskFields" [renderBaseline]="true"
       height="450px"></ejs-gantt>
@@ -22,6 +18,14 @@ import { baselineData } from './data';
 export class AppComponent {
   @ViewChild('gantt') public gantt!: GanttComponent;
   public data = baselineData;
+  public items = [
+    { text: 'Set baseline 0', id: 'set-baseline-0' },
+    { text: 'Set baseline 1', id: 'set-baseline-1' },
+    { text: 'Set baseline 2', id: 'set-baseline-2' },
+    { text: 'Set baseline 3', id: 'set-baseline-3' },
+    { text: 'Set baseline 4', id: 'set-baseline-4' },
+    { text: 'Set baseline 5', id: 'set-baseline-5' }
+  ];
   public taskFields: TaskFieldsModel = {
     id: 'TaskID', name: 'TaskName', startDate: 'StartDate', duration: 'Duration', progress: 'Progress', parentID: 'ParentID',
     baselineStartDate: 'BaselineStartDate', baselineEndDate: 'BaselineEndDate', baselineDuration: 'BaselineDuration',
@@ -32,7 +36,7 @@ export class AppComponent {
     baselineStartDate5: 'BaselineStartDate5', baselineEndDate5: 'BaselineEndDate5', baselineDuration5: 'BaselineDuration5'
   };
 
-  public setBaseline(index: number): void {
-    this.gantt.setBaseline(index);
+  public onSelect(args: MenuEventArgs): void {
+    this.gantt.setBaseline(parseInt(args.item.id!.replace('set-baseline-', ''), 10));
   }
 }

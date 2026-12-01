@@ -90,34 +90,7 @@ The following screenshot shows the baseline in Gantt control.
 
 ![Baseline in Gantt Component](./images/baseline.png)
 
-## Customize baseline templates
-
-The `baselineTemplate` property allows customization of baseline rendering by replacing the default baseline UI with a custom HTML structure. This enables advanced scenarios such as rendering additional baseline elements, visual indicators, or multiple baselines using task-specific data.
-
-Set the `baselineTemplate` property with a template string or function. The template receives the task data object, which can be used to dynamically generate baseline elements.
-
-### Multiple baseline rendering using template
-
-By default, the Gantt component supports a single baseline per task. However, using the `baselineTemplate`, you can extend this behavior to render multiple baselines by maintaining additional baseline data within a custom field in your data source.
-
-This enables rich visualization scenarios such as:
-
-- Comparing original vs revised schedules.
-- Visualizing multiple planning phases.
-- Highlighting deviations across timeline checkpoints.
-
-The following example demonstrates how to render multiple baselines using `baselineTemplate`.
-
-{% tabs %}
-{% highlight razor tabtitle="CSHTML" %}
-{% include code-snippet/gantt-sdk/asp-net-mvc/gantt-chart/baseline/baselineTemplate/razor %}
-{% endhighlight %}
-{% highlight c# tabtitle="Contextmenu.cs" %}
-{% include code-snippet/gantt-sdk/asp-net-mvc/gantt-chart/baseline/baselineTemplate/baselineTemplate.cs %}
-{% endhighlight %}
-{% endtabs %}
-
-![Baseline Template](./images/multiple-baseline-template.png)
+> For a comprehensive demonstration of baseline functionality, explore the [interactive sample](https://ej2.syncfusion.com/aspnetmvc/Gantt/Baseline#/tailwind3).
 
 ## Implement multiple baselines
 
@@ -182,3 +155,53 @@ The following example demonstrates how to manage baseline visibility and remove 
 {% include code-snippet/gantt-sdk/asp-net-mvc/gantt-chart/baseline/showClearBaseline/showClearBaseline.cs %}
 {% endhighlight %}
 {% endtabs %}
+
+## Customize baseline using event
+
+You can customize the baseline bar in the Gantt chart using the [QueryTaskbarInfo](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.Gantt.Gantt.html#Syncfusion_EJ2_Gantt_Gantt_QueryTaskbarInfo) event.
+
+```cs
+@Html.EJS().Gantt("Gantt")
+    .DataSource((IEnumerable<object>)ViewBag.DataSource)
+    .RenderBaseline(true)
+    .QueryTaskbarInfo("queryTaskbarInfo")
+    .Render()
+
+<script>
+    function queryTaskbarInfo(args) {
+        var element = args.rowElement.querySelector(".e-baseline-bar");
+        if (element) {
+            element.style.background = "linear-gradient(red, yellow)";
+        }
+    }
+</script>
+```
+
+## Customize baseline templates
+
+The `baselineTemplate` property allows customization of baseline rendering by replacing the default baseline UI with a custom HTML structure. This enables advanced scenarios such as rendering additional baseline elements, visual indicators, or multiple baselines using task-specific data.
+
+Set the `baselineTemplate` property with a template string or function. The template receives the task data object, which can be used to dynamically generate baseline elements.
+
+### Multiple baseline rendering using template
+
+By default, the Gantt component supports a single baseline per task. However, using the `baselineTemplate`, you can extend this behavior to render multiple baselines by maintaining additional baseline data within a custom field in your data source.
+
+This enables rich visualization scenarios such as:
+
+- Comparing original vs revised schedules.
+- Visualizing multiple planning phases.
+- Highlighting deviations across timeline checkpoints.
+
+The following example demonstrates how to render multiple baselines using `baselineTemplate`.
+
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
+{% include code-snippet/gantt-sdk/asp-net-mvc/gantt-chart/baseline/baselineTemplate/razor %}
+{% endhighlight %}
+{% highlight c# tabtitle="Contextmenu.cs" %}
+{% include code-snippet/gantt-sdk/asp-net-mvc/gantt-chart/baseline/baselineTemplate/baselineTemplate.cs %}
+{% endhighlight %}
+{% endtabs %}
+
+![Baseline Template](./images/multiple-baseline-template.png)
