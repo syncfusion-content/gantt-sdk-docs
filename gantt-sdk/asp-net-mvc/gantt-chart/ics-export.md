@@ -13,31 +13,13 @@ appliesto: UI Component Suite, Gantt SDK
 
 # ICS Export in ASP.NET MVC Gantt Chart
 
-The Gantt Chart supports exporting task schedule information to an iCalendar (`.ics`) file using the client-side `icsExport` method. The exported file can be imported into applications that support the iCalendar standard, such as Microsoft Outlook, Google Calendar, and Apple Calendar.
+The Gantt Chart supports exporting task schedule information to an iCalendar (`.ics`) file using the [icsExport](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.Gantt.Gantt.html) method. The exported file can be imported into applications that support the iCalendar standard, such as Microsoft Outlook, Google Calendar, and Apple Calendar.
 
-Configure the Gantt component with the `IcsExport` toolbar item and `AllowIcsExport`, then invoke `icsExport` from the client-side [toolbarClick](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.Gantt.Gantt.html) event. Export options customize the file name, task types included in the export, and the time zone used when serializing task dates. See the [ASP.NET MVC Gantt API reference](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.Gantt.Gantt.html) for the platform component API.
-
-The following example demonstrates the Razor configuration and client-side handler:
-
-```razor
-@Html.EJS().Gantt("Gantt")
-    .DataSource((IEnumerable<object>)ViewBag.DataSource)
-    .AllowIcsExport(true)
-    .Toolbar(new List<object> { "IcsExport" })
-    .ToolbarClick("toolbarClick")
-    .Render()
-
-<script>
-    function toolbarClick(args) {
-        if (args.item.id === "Gantt_icsexport") {
-            document.getElementById("Gantt").ej2_instances[0]
-                .icsExport({ fileName: "project-calendar", timezone: "UTC" });
-        }
-    }
-</script>
-```
+To enable ICS export, add `IcsExport` to the [Toolbar](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.Gantt.Gantt.html#Syncfusion_EJ2_Gantt_Gantt_Toolbar), set `AllowIcsExport` to `true`, and invoke the `icsExport` method in the client-side [toolbarClick](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.Gantt.Gantt.html) event. Export options allow customization of the generated file name, selection of task types to include in the export, and configuration of the time zone used when serializing task dates.
 
 ## ICS export settings
+
+The following properties are available to customize the exported iCalendar file:
 
 | Property | Type | Description |
 | --- | --- | --- |
@@ -47,28 +29,79 @@ The following example demonstrates the Razor configuration and client-side handl
 | `includeUnscheduledTasks` | `boolean` | Specifies whether unscheduled tasks are included in the exported calendar. |
 | `timezone` | `string` | Specifies the source time zone used when serializing task dates during export. |
 
+The following example demonstrates how to add an ICS export command to the toolbar and export Gantt task data using the default export settings.
+
+{% tabs %}
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/gantt-sdk/asp-net-mvc/gantt-chart/icsExport/default/tagHelper %}
+{% endhighlight %}
+{% highlight razor tabtitle="default.cshtml" %}
+{% include code-snippet/gantt-sdk/asp-net-mvc/gantt-chart/icsExport/default/razor %}
+{% endhighlight %}
+{% highlight c# tabtitle="default.cs" %}
+{% include code-snippet/gantt-sdk/asp-net-mvc/gantt-chart/icsExport/default/default.cs %}
+{% endhighlight %}
+{% endtabs %}
+
+
 ## Include summary tasks
 
-Summary tasks represent parent tasks that aggregate the schedule information of their child tasks. By default, summary tasks are not included. Set `includeSummaryTasks` to `true` to include them:
+Summary tasks represent parent tasks that aggregate the schedule information of their child tasks. By default, summary tasks are not included in the exported calendar.
 
-```js
-document.getElementById("Gantt").ej2_instances[0].icsExport({ includeSummaryTasks: true });
-```
+Set the `includeSummaryTasks` property to `true` to include summary tasks in the generated iCalendar file.
+
+The following example demonstrates exporting summary tasks:
+
+{% tabs %}
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/gantt-sdk/asp-net-mvc/gantt-chart/icsExport/includeSummaryTasks/tagHelper %}
+{% endhighlight %}
+{% highlight razor tabtitle="includeSummaryTasks.cshtml" %}
+{% include code-snippet/gantt-sdk/asp-net-mvc/gantt-chart/icsExport/includeSummaryTasks/razor %}
+{% endhighlight %}
+{% highlight c# tabtitle="includeSummaryTasks.cs" %}
+{% include code-snippet/gantt-sdk/asp-net-mvc/gantt-chart/icsExport/includeSummaryTasks/includeSummaryTasks.cs %}
+{% endhighlight %}
+{% endtabs %}
+
 
 ## Include milestones
 
-Milestones represent significant project checkpoints and are displayed as zero-duration tasks. By default, milestone tasks are not included. Set `includeMilestones` to `true` to include them:
+Milestones represent significant project checkpoints and are displayed as zero-duration tasks in the Gantt Chart. By default, milestone tasks are not included in the exported calendar.
 
-```js
-document.getElementById("Gantt").ej2_instances[0].icsExport({ includeMilestones: true });
-```
+Set the `includeMilestones` property to `true` to include milestone tasks in the generated iCalendar file.
+
+The following example demonstrates exporting milestone tasks:
+
+{% tabs %}
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/gantt-sdk/asp-net-mvc/gantt-chart/icsExport/includeMilestones/tagHelper %}
+{% endhighlight %}
+{% highlight razor tabtitle="includeMilestones.cshtml" %}
+{% include code-snippet/gantt-sdk/asp-net-mvc/gantt-chart/icsExport/includeMilestones/razor %}
+{% endhighlight %}
+{% highlight c# tabtitle="includeMilestones.cs" %}
+{% include code-snippet/gantt-sdk/asp-net-mvc/gantt-chart/icsExport/includeMilestones/includeMilestones.cs %}
+{% endhighlight %}
+{% endtabs %}
+
 
 ## Include unscheduled tasks
 
-Unscheduled tasks do not contain complete scheduling information, such as a start date, end date, or duration. By default, they are not included. Set `includeUnscheduledTasks` to `true` to include them:
+Unscheduled tasks are tasks that do not contain complete scheduling information, such as a start date, end date, or duration. By default, unscheduled tasks are not included in the exported calendar.
 
-```js
-document.getElementById("Gantt").ej2_instances[0].icsExport({ includeUnscheduledTasks: true });
-```
+Set the `includeUnscheduledTasks` property to `true` to include unscheduled tasks in the generated iCalendar file.
 
-> Screenshot placeholder: Add an ASP.NET MVC Gantt Chart screenshot showing the ICS Export toolbar item and export result when available.
+The following example demonstrates exporting unscheduled tasks:
+
+{% tabs %}
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/gantt-sdk/asp-net-mvc/gantt-chart/icsExport/includeUnscheduledTasks/tagHelper %}
+{% endhighlight %}
+{% highlight razor tabtitle="includeUnscheduledTasks.cshtml" %}
+{% include code-snippet/gantt-sdk/asp-net-mvc/gantt-chart/icsExport/includeUnscheduledTasks/razor %}
+{% endhighlight %}
+{% highlight c# tabtitle="includeUnscheduledTasks.cs" %}
+{% include code-snippet/gantt-sdk/asp-net-mvc/gantt-chart/icsExport/includeUnscheduledTasks/includeUnscheduledTasks.cs %}
+{% endhighlight %}
+{% endtabs %}

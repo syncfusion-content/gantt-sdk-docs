@@ -21,3 +21,11 @@
 #container #Gantt{
 	height:450px;
 }
+
+.controls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}

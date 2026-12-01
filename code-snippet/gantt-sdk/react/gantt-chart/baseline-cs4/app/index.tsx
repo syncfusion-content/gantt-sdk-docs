@@ -1,7 +1,8 @@
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
 import { GanttComponent, TaskFieldsModel } from '@syncfusion/ej2-react-gantt';
-import { baselineData } from './datasource';
+import { DropDownButtonComponent, MenuEventArgs } from '@syncfusion/ej2-react-splitbuttons';
+import { multipleBaselineData } from './datasource';
 
 function App() {
     let gantt: GanttComponent | null = null;
@@ -14,15 +15,19 @@ function App() {
         baselineStartDate4: 'BaselineStartDate4', baselineEndDate4: 'BaselineEndDate4', baselineDuration4: 'BaselineDuration4',
         baselineStartDate5: 'BaselineStartDate5', baselineEndDate5: 'BaselineEndDate5', baselineDuration5: 'BaselineDuration5'
     };
-    const setBaseline = (index: number): void => gantt?.setBaseline(index);
+    const items = [0, 1, 2, 3, 4, 5].map((index) => ({ text: 'Set baseline ' + index, id: 'set-baseline-' + index }));
+    const select = (args: MenuEventArgs): void => {
+        if (gantt) {
+            gantt.setBaseline(parseInt(args.item.id.replace('set-baseline-', ''), 10));
+        }
+    };
 
     return <React.Fragment>
         <div className="controls">
-            {[0, 1, 2, 3, 4, 5].map((index) =>
-                <button key={index} onClick={() => setBaseline(index)}>Set baseline {index}</button>)}
+            <DropDownButtonComponent content="Set Baseline" items={items} select={select} />
         </div>
         <GanttComponent ref={(instance: GanttComponent | null) => { gantt = instance; }}
-            dataSource={baselineData} taskFields={taskFields} renderBaseline={true} height="450px" />
+            dataSource={multipleBaselineData} taskFields={taskFields} renderBaseline={true} height="450px" />
     </React.Fragment>;
 }
 

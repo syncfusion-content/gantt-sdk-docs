@@ -21,11 +21,11 @@ Before implementing baseline functionality, ensure the data source includes base
 
 - [baselineStartDate](https://ej2.syncfusion.com/angular/documentation/api/gantt/taskFields#baselinestartdate): Represents the originally planned start date of a task. This value is used to compare against the actual start date to identify schedule deviations.
 - [baselineEndDate](https://ej2.syncfusion.com/angular/documentation/api/gantt/taskFields#baselineenddate): Represents the originally planned end date of a task. It is used to compare against the actual end date.
-- [baselineDuration](https://ej2.syncfusion.com/angular/documentation/api/gantt/taskFields#baselineduration): Represents the total planned duration of the task. This value is critical for baseline visualization. To represent a baseline milestone, this property must be explicitly set to **0**. Setting `baselineStartDate` and `baselineEndDate` to the same value without setting `baselineDuration` to **0** will result in a one-day baseline task, not a milestone.
+- [baselineDuration](https://ej2.syncfusion.com/angular/documentation/api/gantt/taskFields#baselineduration): Represents the total planned duration of the task. This value is critical for baseline visualization. To represent a baseline milestone, this property must be explicitly set to `0`. Setting `baselineStartDate` and `baselineEndDate` to the same value without setting `baselineDuration` to `0` will result in a one-day baseline task, not a milestone.
 
 ## Implement baseline
 
-To enable baseline, configure the Gantt Chart component by setting [renderBaseline](https://ej2.syncfusion.com/angular/documentation/api/gantt#renderbaseline) to **true**, mapping `baselineStartDate`, `baselineEndDate`, and optionally `baselineDuration` in `taskFields`. To customize appearance set the [baselineColor](https://ej2.syncfusion.com/angular/documentation/api/gantt#baselinecolor) property or the .**e-baseline-bar** CSS class for advanced styling.
+To enable baseline, configure the Gantt Chart component by setting [renderBaseline](https://ej2.syncfusion.com/angular/documentation/api/gantt#renderbaseline) to **true**, mapping `baselineStartDate`, `baselineEndDate`, and optionally `baselineDuration` in `taskFields`. To customize appearance set the [baselineColor](https://ej2.syncfusion.com/angular/documentation/api/gantt#baselinecolor) property or the .`e-baseline-bar` CSS class for advanced styling.
 
 ```typescript
 export let projectData = [
@@ -80,53 +80,6 @@ The following example demonstrates complete baseline configuration with proper f
 
 > For a comprehensive demonstration of baseline functionality, explore the [interactive sample](https://ej2.syncfusion.com/angular/demos/#/tailwind3/gantt/baseline).
 
-## Customize baseline using event
-
-You can customize the baseline bar in the Gantt chart using the [queryTaskbarInfo](https://ej2.syncfusion.com/angular/documentation/gantt/events#querytaskbarinfo) event.
-
-```ts
-import { IQueryTaskbarInfoEventArgs } from "@syncfusion/ej2-angular-gantt";
-function queryTaskbarInfo(args: IQueryTaskbarInfoEventArgs) {
-  var element = args.rowElement.querySelector(".e-baseline-bar ");
-  if (element) {
-    element.style.background = "linear-gradient(red, yellow)";
-  }
-}
-```
-
-## Customize baseline templates
-
-The [baselineTemplate](https://ej2.syncfusion.com/angular/documentation/api/gantt#baselinetemplate) property allows customization of baseline rendering by replacing the default baseline UI with a custom HTML structure. This enables advanced scenarios such as rendering additional baseline elements, visual indicators, or multiple baselines using task-specific data.
-
-Set the `baselineTemplate` property with a template string or function. The template receives the task data object, which can be used to dynamically generate baseline elements.
-
-### Multiple baseline rendering using template
-
-By default, the Gantt component supports a single baseline per task. However, using the `baselineTemplate`, you can extend this behavior to render multiple baselines by maintaining additional baseline data within a custom field in your data source.
-
-This enables rich visualization scenarios such as:
-* Comparing original vs revised schedules.
-* Visualizing multiple planning phases.
-* Highlighting deviations across timeline checkpoints.
-
-The following example demonstrates how to render multiple baselines using `baselineTemplate`.
-
-{% tabs %}
-{% highlight ts tabtitle="app.component.ts" %}
-{% include code-snippet/gantt-sdk/angular/gantt-chart/baseline/default-cs2/src/app.component.ts %}
-{% endhighlight %}
-
-{% highlight ts tabtitle="main.ts" %}
-{% include code-snippet/gantt-sdk/angular/gantt-chart/baseline/default-cs2/src/main.ts %}
-{% endhighlight %}
-
-{% highlight ts tabtitle="datasource.ts" %}
-{% include code-snippet/gantt-sdk/angular/gantt-chart/baseline/default-cs2/src/data.ts %}
-{% endhighlight %}
-{% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/gantt-sdk/angular/gantt-chart/baseline/default-cs2" %}
-
 ## Implement multiple baselines
 
 The Gantt Chart supports multiple baselines, enabling comparison of multiple planned schedules for the same task. Multiple baselines can be used to preserve project plans at different stages and compare them with the current task timeline. This capability helps track schedule revisions, analyze project progress across planning iterations, and evaluate deviations between planned and actual schedules.
@@ -156,8 +109,6 @@ The following example demonstrates how to configure the primary baseline along w
 The `setBaseline` method captures the current task schedule and stores it in the specified baseline. For each task, the current start date, end date, and duration values are synchronized with the corresponding baseline fields, preserving the current schedule for future comparison. This method is useful for preserving project plans before schedule revisions, scope changes, project planning updates, or other schedule adjustments.
 
 The `baselineIndex` parameter accepts values from `0` to `5`. Index `0` represents the primary baseline, while indexes `1` through `5` represent the additional baselines. When a baseline is updated, the corresponding baseline start date, end date, and duration fields are automatically synchronized with the current task schedule. This enables multiple schedule plans to be preserved and compared throughout the project lifecycle.
-
-The following example demonstrates how to capture the current schedule in the selected baseline.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -196,3 +147,51 @@ The following example demonstrates how to manage baseline visibility and remove 
 {% endtabs %}
 
 {% previewsample "https://help.syncfusion.com/samples/gantt-sdk/angular/gantt-chart/baseline/default-cs5" %}
+
+## Customize baseline using event
+
+You can customize the baseline bar in the Gantt chart using the [queryTaskbarInfo](https://ej2.syncfusion.com/angular/documentation/gantt/events#querytaskbarinfo) event.
+
+```ts
+import { IQueryTaskbarInfoEventArgs } from "@syncfusion/ej2-angular-gantt";
+function queryTaskbarInfo(args: IQueryTaskbarInfoEventArgs) {
+  var element = args.rowElement.querySelector(".e-baseline-bar ");
+  if (element) {
+    element.style.background = "linear-gradient(red, yellow)";
+  }
+}
+```
+
+## Customize baseline templates
+
+The [baselineTemplate](https://ej2.syncfusion.com/angular/documentation/api/gantt#baselinetemplate) property allows customization of baseline rendering by replacing the default baseline UI with a custom HTML structure. This enables advanced scenarios such as rendering additional baseline elements, visual indicators, or multiple baselines using task-specific data.
+
+Set the `baselineTemplate` property with a template string or function. The template receives the task data object, which can be used to dynamically generate baseline elements.
+
+### Multiple baseline rendering using template
+
+By default, the Gantt component supports a single baseline per task. However, using the `baselineTemplate`, you can extend this behavior to render multiple baselines by maintaining additional baseline data within a custom field in your data source.
+
+This enables rich visualization scenarios such as:
+
+- Comparing original vs revised schedules.
+- Visualizing multiple planning phases.
+- Highlighting deviations across timeline checkpoints.
+
+The following example demonstrates how to render multiple baselines using `baselineTemplate`.
+
+{% tabs %}
+{% highlight ts tabtitle="app.component.ts" %}
+{% include code-snippet/gantt-sdk/angular/gantt-chart/baseline/default-cs2/src/app.component.ts %}
+{% endhighlight %}
+
+{% highlight ts tabtitle="main.ts" %}
+{% include code-snippet/gantt-sdk/angular/gantt-chart/baseline/default-cs2/src/main.ts %}
+{% endhighlight %}
+
+{% highlight ts tabtitle="datasource.ts" %}
+{% include code-snippet/gantt-sdk/angular/gantt-chart/baseline/default-cs2/src/data.ts %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/samples/gantt-sdk/angular/gantt-chart/baseline/default-cs2" %}

@@ -1,37 +1,79 @@
 import { Gantt } from '@syncfusion/ej2-gantt';
-import { baselineData } from './datasource.ts';
+import { ChangeEventArgs, DropDownList, MultiSelect, CheckBoxSelection, MultiSelectChangeEventArgs } from '@syncfusion/ej2-dropdowns';
+import { multipleBaselineData } from './datasource.ts';
 
-const baselineNames = ['baseline0', 'baseline1', 'baseline2'];
-const gantt = new Gantt({
-  dataSource: baselineData,
+MultiSelect.Inject(CheckBoxSelection);
+
+let gantt: Gantt = new Gantt({
+  dataSource: multipleBaselineData,
+  height: '450px',
   taskFields: {
-    id: 'TaskID', name: 'TaskName', startDate: 'StartDate', duration: 'Duration', progress: 'Progress', parentID: 'ParentID',
-    baselineStartDate: 'BaselineStartDate', baselineEndDate: 'BaselineEndDate', baselineDuration: 'BaselineDuration',
-    baselineStartDate1: 'BaselineStartDate1', baselineEndDate1: 'BaselineEndDate1', baselineDuration1: 'BaselineDuration1',
-    baselineStartDate2: 'BaselineStartDate2', baselineEndDate2: 'BaselineEndDate2', baselineDuration2: 'BaselineDuration2'
+    id: 'TaskID',
+    name: 'TaskName',
+    startDate: 'StartDate',
+    duration: 'Duration',
+    progress: 'Progress',
+    parentID: 'ParentID',
+    baselineStartDate: 'BaselineStartDate',
+    baselineEndDate: 'BaselineEndDate',
+    baselineDuration: 'BaselineDuration',
+    baselineStartDate1: 'BaselineStartDate1',
+    baselineEndDate1: 'BaselineEndDate1',
+    baselineDuration1: 'BaselineDuration1',
+    baselineStartDate2: 'BaselineStartDate2',
+    baselineEndDate2: 'BaselineEndDate2',
+    baselineDuration2: 'BaselineDuration2',
+    baselineStartDate3: 'BaselineStartDate3',
+    baselineEndDate3: 'BaselineEndDate3',
+    baselineDuration3: 'BaselineDuration3',
+    baselineStartDate4: 'BaselineStartDate4',
+    baselineEndDate4: 'BaselineEndDate4',
+    baselineDuration4: 'BaselineDuration4',
+    baselineStartDate5: 'BaselineStartDate5',
+    baselineEndDate5: 'BaselineEndDate5',
+    baselineDuration5: 'BaselineDuration5'
   },
-  renderBaseline: true,
-  height: '450px'
+  renderBaseline: true
 });
 gantt.appendTo('#Gantt');
-baselineNames.forEach((name) => gantt.showBaseline(name, true));
 
-const controls = document.createElement('div');
-controls.className = 'controls';
-baselineNames.forEach((name) => {
-  const label = document.createElement('label');
-  const checkbox = document.createElement('input');
-  checkbox.type = 'checkbox';
-  checkbox.checked = true;
-  checkbox.addEventListener('change', () => gantt.showBaseline(name, checkbox.checked));
-  label.append(checkbox, ` ${name}`);
-  controls.appendChild(label);
+const baselineOptions: { text: string; value: string }[] = [
+  { text: 'Baseline 0', value: 'baseline0' },
+  { text: 'Baseline 1', value: 'baseline1' },
+  { text: 'Baseline 2', value: 'baseline2' }
+];
+
+const baselineFields: string[] = ['baseline0', 'baseline1', 'baseline2'];
+
+const showBaselineDropDown: MultiSelect = new MultiSelect({
+  dataSource: baselineOptions,
+  fields: { text: 'text', value: 'value' },
+  value: baselineFields,
+  mode: 'CheckBox',
+  showDropDownIcon: true,
+  showClearButton: false,
+  placeholder: 'Show Baseline',
+  width: '185px',
+  change: (args: MultiSelectChangeEventArgs): void => {
+    const selectedBaselines: string[] = args.value as string[];
+    for (let index: number = 0; index < baselineFields.length; index++) {
+      gantt.showBaseline(baselineFields[index], selectedBaselines.indexOf(baselineFields[index]) !== -1);
+    }
+  }
 });
-const clearBaseline = document.createElement('select');
-clearBaseline.innerHTML = '<option value="">Select baseline to clear</option>' +
-  baselineNames.map((name) => `<option value="${name}">${name}</option>`).join('');
-clearBaseline.addEventListener('change', () => {
-  if (clearBaseline.value) gantt.clearBaseline(clearBaseline.value);
+showBaselineDropDown.appendTo('#show-baseline-selector');
+
+for (let index: number = 0; index < baselineFields.length; index++) {
+  gantt.showBaseline(baselineFields[index], true);
+}
+
+const clearBaselineDropDown: DropDownList = new DropDownList({
+  dataSource: baselineOptions,
+  fields: { text: 'text', value: 'value' },
+  placeholder: 'Select baseline to clear',
+  width: '180px',
+  change: (args: ChangeEventArgs): void => {
+    gantt.clearBaseline(String(args.value));
+  }
 });
-controls.appendChild(clearBaseline);
-document.getElementById('container')!.insertBefore(controls, document.getElementById('Gantt'));
+clearBaselineDropDown.appendTo('#clear-baseline-selector');

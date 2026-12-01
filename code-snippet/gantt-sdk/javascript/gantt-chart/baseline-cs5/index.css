@@ -21,3 +21,16 @@
 #container #Gantt{
 	height:450px;
 }
+
+.controls,
+.baseline-visibility,
+.baseline-clear {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.controls {
+  margin-bottom: 12px;
+}

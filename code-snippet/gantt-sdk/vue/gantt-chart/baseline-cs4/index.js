@@ -22,8 +22,6 @@ new Vue({
                 :dataSource="data"
                 :taskFields="taskFields"
                 :renderBaseline="true"
-                projectStartDate="03/15/2026"
-                projectEndDate="04/05/2026"
                 height="450px">
             </ejs-gantt>
         </div>

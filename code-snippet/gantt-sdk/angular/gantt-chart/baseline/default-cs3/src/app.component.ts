@@ -9,16 +9,6 @@ import { baselineData } from './data';
   template: `
     <ejs-gantt [dataSource]="data" [taskFields]="taskFields" [renderBaseline]="true"
       [projectStartDate]="projectStartDate" [projectEndDate]="projectEndDate" height="450px">
-      <e-columns>
-        <e-column field="TaskID" headerText="ID" width="70"></e-column>
-        <e-column field="TaskName" headerText="Task Name" width="180"></e-column>
-        <e-column field="BaselineStartDate" headerText="Baseline 0 Start" width="150"></e-column>
-        <e-column field="BaselineDuration" headerText="Baseline 0 Duration" width="150"></e-column>
-        <e-column field="BaselineStartDate1" headerText="Baseline 1 Start" width="150"></e-column>
-        <e-column field="BaselineDuration1" headerText="Baseline 1 Duration" width="150"></e-column>
-        <e-column field="BaselineStartDate2" headerText="Baseline 2 Start" width="150"></e-column>
-        <e-column field="BaselineDuration2" headerText="Baseline 2 Duration" width="150"></e-column>
-      </e-columns>
     </ejs-gantt>
   `
 })

@@ -15,7 +15,17 @@
 
 <body>
     <div id="container">
-        <div id="Gantt"></div>
+      <div class="controls">
+        <div class="baseline-visibility">
+          <label for="show-baseline-selector">Show Baseline</label>
+          <input id="show-baseline-selector" />
+        </div>
+        <div class="baseline-clear">
+          <label for="clear-baseline-selector">Clear baseline</label>
+          <input id="clear-baseline-selector" />
+        </div>
+      </div>
+      <div id="Gantt"></div>
     </div>
     <script>
         var ele = document.getElementById('container');

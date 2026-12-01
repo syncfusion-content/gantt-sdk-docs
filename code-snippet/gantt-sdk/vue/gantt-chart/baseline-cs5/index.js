@@ -37,8 +37,6 @@ new Vue({
                 :dataSource="data"
                 :taskFields="taskFields"
                 :renderBaseline="true"
-                projectStartDate="03/15/2026"
-                projectEndDate="04/05/2026"
                 height="450px">
             </ejs-gantt>
         </div>
@@ -61,7 +59,16 @@ new Vue({
                 baselineDuration1: 'BaselineDuration1',
                 baselineStartDate2: 'BaselineStartDate2',
                 baselineEndDate2: 'BaselineEndDate2',
-                baselineDuration2: 'BaselineDuration2'
+                baselineDuration2: 'BaselineDuration2',
+                baselineStartDate3: 'BaselineStartDate3',
+                baselineEndDate3: 'BaselineEndDate3',
+                baselineDuration3: 'BaselineDuration3',
+                baselineStartDate4: 'BaselineStartDate4',
+                baselineEndDate4: 'BaselineEndDate4',
+                baselineDuration4: 'BaselineDuration4',
+                baselineStartDate5: 'BaselineStartDate5',
+                baselineEndDate5: 'BaselineEndDate5',
+                baselineDuration5: 'BaselineDuration5'
             }
         };
     },

@@ -36,7 +36,7 @@ export let projectData = [
         EndDate: new Date('02/08/2019'),
         baselineStartDate: new Date('02/02/2019'),
         baselineEndDate: new Date('02/06/2019'),
-        baselineDuration: '5' // Regular baseline.
+        baselineDuration: '5' // Regular baseline
     },
     {
         TaskID: 2,
@@ -45,11 +45,11 @@ export let projectData = [
         EndDate: new Date('02/10/2019'),
         baselineStartDate: new Date('02/09/2019'),
         baselineEndDate: new Date('02/09/2019'),
-        baselineDuration: '0' // Milestone baseline.
+        baselineDuration: '1' // Same-day baseline (equal baselineStartDate/baselineEndDate also renders as a milestone diamond)
     }
 ];
 
-  const baselineColor = 'rgba(255, 107, 107, 0.8)'; // Semi-transparent red baseline.
+const baselineColor = 'rgba(255, 107, 107, 0.8)';
 ```
 
 ```css
@@ -76,6 +76,8 @@ The following example demonstrates complete baseline configuration with proper f
 {% endtabs %}
         
 {% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/react/gantt-chart/baseline-cs1" %}
+
+> For a comprehensive demonstration of baseline functionality, explore the [interactive sample](https://ej2.syncfusion.com/react/demos/#/tailwind3/gantt/baseline).
 
 ## Implement multiple baselines
 
@@ -112,8 +114,6 @@ The following example demonstrates how to configure the primary baseline along w
 The `setBaseline` method captures the current task schedule and stores it in the specified baseline. For each task, the current start date, end date, and duration values are synchronized with the corresponding baseline fields, preserving the current schedule for future comparison. This method is useful for preserving project plans before schedule revisions, scope changes, project planning updates, or other schedule adjustments.
 
 The `baselineIndex` parameter accepts values from `0` to `5`. Index `0` represents the primary baseline, while indexes `1` through `5` represent the additional baselines. When a baseline is updated, the corresponding baseline start date, end date, and duration fields are automatically synchronized with the current task schedule. This enables multiple schedule plans to be preserved and compared throughout the project lifecycle.
-
-The following example demonstrates how to capture the current schedule in the selected baseline.
 
 {% tabs %}
 {% highlight js tabtitle="index.jsx" %}
@@ -165,8 +165,6 @@ The following example demonstrates how to manage baseline visibility and remove 
 
 {% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/react/gantt-chart/baseline-cs5" %}
 
-> For a comprehensive demonstration of baseline functionality, explore the [interactive sample](https://ej2.syncfusion.com/react/demos/#/tailwind3/gantt/baseline).
-
 ## Customize baseline using event
 
 You can customize the baseline bar in the Gantt chart using the [queryTaskbarInfo](https://ej2.syncfusion.com/react/documentation/gantt/events#querytaskbarinfo) event.
@@ -194,6 +192,7 @@ Set the `baselineTemplate` property with a template string or function. The temp
 By default, the Gantt component supports a single baseline per task. However, using the `baselineTemplate`, you can extend this behavior to render multiple baselines by maintaining additional baseline data within a custom field in your data source.
 
 This enables rich visualization scenarios such as:
+
 * Comparing original vs revised schedules.
 * Visualizing multiple planning phases.
 * Highlighting deviations across timeline checkpoints.
@@ -202,14 +201,14 @@ The following example demonstrates how to render multiple baselines using `basel
 
 {% tabs %}
 {% highlight js tabtitle="index.jsx" %}
-{% include code-snippet/gantt-sdk/react/gantt-chart/baseline-cs1/app/index.jsx %}
+{% include code-snippet/gantt-sdk/react/gantt-chart/baseline-cs2/app/index.jsx %}
 {% endhighlight %}
 {% highlight ts tabtitle="index.tsx" %}
-{% include code-snippet/gantt-sdk/react/gantt-chart/baseline-cs1/app/index.tsx %}
+{% include code-snippet/gantt-sdk/react/gantt-chart/baseline-cs2/app/index.tsx %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
-{% include code-snippet/gantt-sdk/react/gantt-chart/baseline-cs1/index.html %}
+{% include code-snippet/gantt-sdk/react/gantt-chart/baseline-cs2/index.html %}
 {% endhighlight %}
 {% endtabs %}
         
-{% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/react/gantt-chart/baseline-cs1" %}
+{% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/react/gantt-chart/baseline-cs2" %}
