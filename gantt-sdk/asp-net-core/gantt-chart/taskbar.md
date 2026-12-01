@@ -147,6 +147,22 @@ Event Marker Tooltip
 
 N> The default value of the [`TooltipSettings.ShowTooltip`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Gantt.GanttTooltipSettings.html#Syncfusion_EJ2_Gantt_GanttTooltipSettings_ShowTooltip) property is true.
 
+### Segment Tooltip
+
+The segment tooltip is displayed when the [`TooltipSettings.ShowTooltip`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Gantt.GanttTooltipSettings.html#Syncfusion_EJ2_Gantt_GanttTooltipSettings_ShowTooltip) and [`TooltipSettings.ShowSegmentTooltip`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Gantt.GanttTooltipSettings.html#Syncfusion_EJ2_Gantt_GanttTooltipSettings_ShowSegmentTooltip) properties are set to **true**. When enabled, individual tooltips are shown for each segment of a split task, providing segment-specific task information. Segment-specific details are displayed when hovering over a task segment, while task-level details are displayed when hovering over the gap between segments.
+By default, the [`TooltipSettings.ShowSegmentTooltip`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Gantt.GanttTooltipSettings.html#Syncfusion_EJ2_Gantt_GanttTooltipSettings_ShowSegmentTooltip) property is **false**.
+
+The following example configures segment-specific tooltips for a task with multiple segments:
+
+{% tabs %}
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/gantt-sdk/asp-net-core/gantt-chart/segmentTooltip-cs1/tagHelper %}
+{% endhighlight %}
+{% highlight c# tabtitle="SegmentTooltip.cs" %}
+{% include code-snippet/gantt-sdk/asp-net-core/gantt-chart/segmentTooltip-cs1/segmentTooltip.cs %}
+{% endhighlight %}
+{% endtabs %}
+
 ## Tooltip template
 
 ### Taskbar tooltip
