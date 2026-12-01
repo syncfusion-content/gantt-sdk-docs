@@ -1,0 +1,12 @@
+@Html.EJS().Gantt("Gantt").DataSource((IEnumerable<object>)ViewBag.DataSource).Height("450px")
+    .Load("configureRollups")
+    .TaskFields(ts => ts.Id("TaskId").Name("TaskName").StartDate("StartDate").EndDate("EndDate")
+        .Duration("Duration").Progress("Progress").ParentID("ParentId"))
+    .EditSettings(es => es.AllowEditing(true).AllowTaskbarEditing(true))
+    .Render()
+<script>
+    function configureRollups() {
+        this.taskFields.isRollup = 'IsRollup';
+        this.showRollups = true;
+    }
+</script>
