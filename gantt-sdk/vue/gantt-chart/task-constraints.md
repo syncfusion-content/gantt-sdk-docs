@@ -44,7 +44,7 @@ Task constraints help guide the schedule of each task by applying real-world rul
 
 ---
 
-## Configuration and implementation
+## Configure task constraints
 
 To enable and manage task constraints in the Gantt Chart component, you need to configure specific fields under the `taskFields` mapping. These fields tell the Gantt Chart component which type of constraint to apply and the relevant date to enforce it.
 
@@ -95,7 +95,7 @@ This task is constrained to must start on July 1, 2025.
         
 {% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/vue/gantt-chart/task-constraints-cs1" %}
 
-### Managing scheduling conflicts due to constraint violations
+## Handle constraint violations
 
 When scheduling changes conflict with applied constraints, the Gantt Chart component shows a violation popup to alert users. This validation applies specifically to strict constraint types:
 - MustStartOn

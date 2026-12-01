@@ -23,7 +23,7 @@ let gantt: Gantt = new Gantt({
         { type: 'General', headerText: 'General' },
         { type: 'Dependency' },
         { type: 'Resources' },
-        { type: 'Notes' }
+        { type: 'Notes', disableHtmlEncode: true }
     ],
     resourceNameMapping: 'resourceName',
     resourceIDMapping: 'resourceId',
