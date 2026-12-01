@@ -5,7 +5,7 @@
 </template>
 <script>
 
-import { GanttComponent, Edit, Toolbar } from "@syncfusion/ej2-vue-gantt";
+import { GanttComponent, Edit, Toolbar, NotesEditor } from "@syncfusion/ej2-vue-gantt";
 import { editingResources } from './data-source.js';
 
 export default {
@@ -81,7 +81,7 @@ components: {
       };
   },
   provide: {
-      gantt: [ Edit, Toolbar ]
+      gantt: [ Edit, Toolbar, NotesEditor ]
   }
 };
 </script>
