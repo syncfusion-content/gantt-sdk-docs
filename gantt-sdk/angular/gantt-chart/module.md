@@ -96,6 +96,7 @@ export class AppModule { }
 - `VirtualScrollService` - Virtual scrolling with `enableVirtualization`
 - `CriticalPathService` - Critical path visualization with `enableCriticalPath`
 - `ProgressLineService` - Progress line visualization with `progressLine`
+- `SCurveService` - Cumulative progress and duration curves
 - `UndoRedoService` - Undo/redo operations with `enableUndoRedo`
 - `DomVirtualizationService` - Dom virtualization with `enableDomVirtualization`
 
