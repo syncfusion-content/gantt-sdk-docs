@@ -1,3 +1,5 @@
+ej.gantt.Gantt.Inject(ej.gantt.Edit, ej.gantt.Selection, ej.gantt.Toolbar, ej.gantt.NotesEditor);
+
 var inputs = {
   booleanedit: ej.buttons.CheckBox,
   dropdownedit: ej.dropdowns.DropDownList,

@@ -1,6 +1,6 @@
 import * as React from "react";
 import * as ReactDOM from "react-dom";
-import { GanttComponent, Inject, Edit, Selection, Toolbar, ToolbarItem, ActionBeginArgs, ActionCompleteArgs, TaskFieldsModel, EditSettingsModel, Columns } from "@syncfusion/ej2-react-gantt";
+import { GanttComponent, Inject, Edit, Selection, Toolbar, ToolbarItem, ActionBeginArgs, ActionCompleteArgs, TaskFieldsModel, EditSettingsModel, Columns, NotesEditor } from "@syncfusion/ej2-react-gantt";
 import { CheckBox } from "@syncfusion/ej2-buttons";
 import { TextBox, NumericTextBox, MaskedTextBox } from "@syncfusion/ej2-inputs";
 import { DatePicker, DateTimePicker } from "@syncfusion/ej2-calendars";
@@ -136,7 +136,7 @@ function App() {
       actionComplete={actionComplete}
       ref={(g) => (ganttInstance = g)}
     >
-      <Inject services={[Edit, Selection, Toolbar]} />
+      <Inject services={[Edit, Selection, Toolbar, NotesEditor]} />
     </GanttComponent>
   );
 }

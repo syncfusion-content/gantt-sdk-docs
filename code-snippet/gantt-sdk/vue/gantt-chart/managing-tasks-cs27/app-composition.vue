@@ -6,7 +6,7 @@
 <script setup>
 import { provide } from "vue";
 
-import { GanttComponent as EjsGantt, Edit, Toolbar } from "@syncfusion/ej2-vue-gantt";
+import { GanttComponent as EjsGantt, Edit, Toolbar, NotesEditor } from "@syncfusion/ej2-vue-gantt";
 import {projectNewData,editingResources} from "./data-source"
 const data = projectNewData;
 const addDialogFields = [
@@ -53,5 +53,5 @@ const editSettings = {
     showDeleteConfirmDialog: true
 };
 const toolbar = ['Add', 'Edit', 'Update', 'Delete', 'Cancel', 'ExpandAll', 'CollapseAll'];
-provide('gantt',  [ Edit, Toolbar ]);
+provide('gantt',  [ Edit, Toolbar, NotesEditor ]);
 </script>

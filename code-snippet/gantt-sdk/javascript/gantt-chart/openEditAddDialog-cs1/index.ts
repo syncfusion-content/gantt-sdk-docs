@@ -1,8 +1,8 @@
-import { Gantt, Edit, Selection } from '@syncfusion/ej2-gantt';
+import { Gantt, Edit, Selection, NotesEditor } from '@syncfusion/ej2-gantt';
 import { Button } from '@syncfusion/ej2-buttons';
 import { editingData, editingResources } from './datasource.ts';
 
-Gantt.Inject(Edit, Selection);
+Gantt.Inject(Edit, Selection, NotesEditor);
 
 let gantt: Gantt = new Gantt({
     dataSource: editingData,
@@ -23,7 +23,7 @@ let gantt: Gantt = new Gantt({
         { type: 'General', headerText: 'General' },
         { type: 'Dependency' },
         { type: 'Resources' },
-        { type: 'Notes' }
+        { type: 'Notes', disableHtmlEncode: true }
     ],
     resourceNameMapping: 'resourceName',
     resourceIDMapping: 'resourceId',

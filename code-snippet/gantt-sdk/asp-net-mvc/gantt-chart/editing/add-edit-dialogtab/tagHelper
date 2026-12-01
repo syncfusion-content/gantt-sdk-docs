@@ -1,7 +1,16 @@
-                 <ejs-gantt id='Gantt' dataSource="ViewBag.dataSource" height="450px" resources="ViewBag.projectResources" toolbar="@(new List<string>() { "Add" })">
+                 <ejs-gantt id='Gantt' dataSource="ViewBag.dataSource" height="450px" treeColumnIndex="1" resources="ViewBag.projectResources" toolbar="@(new List<string>() { "Add" })">
                     <e-gantt-taskfields id="TaskId" name="TaskName" startDate="StartDate" dependency="Dependency"
                             endDate="EndDate" duration="Duration" progress="Progress" child="SubTasks" resourceInfo="ResourceId" notes="info">
                     </e-gantt-taskfields>
+                    <e-gantt-columns>
+                        <e-gantt-column field="TaskId" visible="false"></e-gantt-column>
+                        <e-gantt-column field="TaskName" headerText="Task Name" width="250"></e-gantt-column>
+                        <e-gantt-column field="StartDate"></e-gantt-column>
+                        <e-gantt-column field="EndDate"></e-gantt-column>
+                        <e-gantt-column field="Duration"></e-gantt-column>
+                        <e-gantt-column field="Progress"></e-gantt-column>
+                        <e-gantt-column field="info" headerText="Notes" disableHtmlEncode="true"></e-gantt-column>
+                    </e-gantt-columns>
                     <e-gantt-editsettings allowEditing="true" allowAdding="true" mode="Dialog"></e-gantt-editsettings>
                     <e-gantt-adddialogfields>
                         <e-gantt-adddialogfield type="General" headerText="General Tab"></e-gantt-adddialogfield>

@@ -1,5 +1,7 @@
-import { Gantt, QueryTaskbarInfoEventArgs, QueryCellInfoEventArgs } from '@syncfusion/ej2-gantt';
+import { Gantt, QueryTaskbarInfoEventArgs, QueryCellInfoEventArgs, NotesEditor } from '@syncfusion/ej2-gantt';
 import { data } from './datasource.ts';
+
+Gantt.Inject(NotesEditor);
 
 let gantt: Gantt = new Gantt({
     dataSource: data,

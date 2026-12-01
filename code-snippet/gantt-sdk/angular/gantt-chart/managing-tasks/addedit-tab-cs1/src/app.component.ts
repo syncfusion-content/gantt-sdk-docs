@@ -1,10 +1,10 @@
 import { Component, ViewEncapsulation, OnInit } from '@angular/core';
-import { GanttModule, EditSettingsModel, ToolbarItem, EditService, ToolbarService, ActionBeginArgs } from '@syncfusion/ej2-angular-gantt';
+import { GanttModule, EditSettingsModel, ToolbarItem, EditService, ToolbarService, ActionBeginArgs, NotesEditorService } from '@syncfusion/ej2-angular-gantt';
 import { editingResources } from './data';
 
 @Component({
   imports: [GanttModule],
-  providers: [EditService, ToolbarService],
+  providers: [EditService, ToolbarService, NotesEditorService],
   standalone: true,
   selector: 'app-root',
   template:

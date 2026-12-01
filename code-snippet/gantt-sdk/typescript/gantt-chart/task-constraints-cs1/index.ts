@@ -1,6 +1,6 @@
-import {  Gantt, Edit, Selection, Toolbar, DayMarkers } from '@syncfusion/ej2-gantt';
+import {  Gantt, Edit, Selection, Toolbar, DayMarkers, NotesEditor } from '@syncfusion/ej2-gantt';
 import { constraintData } from './datasource.ts';
-Gantt.Inject(Edit, Selection, Toolbar, DayMarkers);
+Gantt.Inject(Edit, Selection, Toolbar, DayMarkers, NotesEditor);
 
 let gantt: Gantt = new Gantt({
     dataSource: constraintData,

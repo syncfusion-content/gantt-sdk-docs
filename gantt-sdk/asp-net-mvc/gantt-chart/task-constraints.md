@@ -45,7 +45,7 @@ Task constraints help guide the schedule of each task by applying real-world rul
 
 ---
 
-## Configuration and implementation
+## Configure task constraints
 
 To enable and manage task constraints in the Gantt component, you need to configure specific fields under the `TaskFields` mapping. These fields tell the Gantt component which type of constraint to apply and the relevant date to enforce it.
 
@@ -96,7 +96,7 @@ This task is constrained to must start on July 1, 2025.
 {% endhighlight %}
 {% endtabs %}
 
-### Managing scheduling conflicts due to constraint violations
+## Handle constraint violations
 
 When scheduling changes conflict with applied constraints, the Gantt component shows a violation popup to alert users. This validation applies specifically to strict constraint types:
 
@@ -105,11 +105,11 @@ When scheduling changes conflict with applied constraints, the Gantt component s
 - StartNoLaterThan
 - FinishNoLaterThan
 
-#### Programmatic conflict management
+### Programmatic conflict management
 
 You can intercept constraint violations using the `ActionBegin` event. When the event’s `RequestType` is `"ValidateTaskViolation"`, set specific flags in `args.ValidateMode` to determine how conflicts are handled.
 
-##### Supported flags
+#### Supported flags
 
 | Flag                     | Description                                               |
 | ------------------------ | --------------------------------------------------------- |

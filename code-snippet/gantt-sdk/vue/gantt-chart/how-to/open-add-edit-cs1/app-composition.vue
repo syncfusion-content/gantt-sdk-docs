@@ -9,7 +9,7 @@
 </template>
 <script setup>
 import { provide, ref } from "vue";
-import { GanttComponent as EjsGantt, Edit, Selection } from "@syncfusion/ej2-vue-gantt";
+import { GanttComponent as EjsGantt, Edit, Selection, NotesEditor } from "@syncfusion/ej2-vue-gantt";
 import { ButtonComponent as EjsButton } from "@syncfusion/ej2-vue-buttons";
 import { editingData , editingResources } from './data-source.js';
 const gantt = ref(null);
@@ -31,7 +31,7 @@ const editDialogFields = [
     { type: 'General', headerText: 'General' },
     { type: 'Dependency' },
     { type: 'Resources' },
-    { type: 'Notes' }
+    { type: 'Notes', disableHtmlEncode: true }
 ];
 const resourceNameMapping = 'resourceName';
 const resourceIdMapping = 'resourceId';
@@ -49,5 +49,5 @@ const add = function(e){
     var ganttObj = gantt.value.ej2Instances;
     ganttObj.editModule.dialogModule.openAddDialog();
 };
-provide('gantt',  [ Edit, Selection ]);
+provide('gantt',  [ Edit, Selection, NotesEditor ]);
 </script>

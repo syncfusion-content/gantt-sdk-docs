@@ -1,7 +1,7 @@
-import { Gantt, Toolbar, Edit } from '@syncfusion/ej2-gantt';
+import { Gantt, Toolbar, Edit, NotesEditor } from '@syncfusion/ej2-gantt';
 import { GanttData, resourceCollection } from './datasource.ts';
 
-Gantt.Inject(Toolbar, Edit);
+Gantt.Inject(Toolbar, Edit, NotesEditor);
 
 let gantt: Gantt = new Gantt({
     dataSource: GanttData,

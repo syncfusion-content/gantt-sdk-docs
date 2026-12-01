@@ -1,6 +1,6 @@
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
-import { GanttComponent, Inject, Edit, Selection, Toolbar, AddDialogFieldsDirective, EditDialogFieldsDirective, EditDialogFieldDirective, AddDialogFieldDirective } from '@syncfusion/ej2-react-gantt';
+import { GanttComponent, Inject, Edit, Selection, Toolbar, AddDialogFieldsDirective, EditDialogFieldsDirective, EditDialogFieldDirective, AddDialogFieldDirective, NotesEditor } from '@syncfusion/ej2-react-gantt';
 import { data, resourceCollection } from './datasource';
 function App() {
   const taskFields = {
@@ -49,7 +49,7 @@ function App() {
       <EditDialogFieldDirective type='Resources' ></EditDialogFieldDirective>
       <EditDialogFieldDirective type='Segments'></EditDialogFieldDirective>
     </EditDialogFieldsDirective>
-    <Inject services={[Edit, Selection, Toolbar]} />
+    <Inject services={[Edit, Selection, Toolbar, NotesEditor]} />
   </GanttComponent>
 };
 ReactDOM.render(<App />, document.getElementById('root'));
