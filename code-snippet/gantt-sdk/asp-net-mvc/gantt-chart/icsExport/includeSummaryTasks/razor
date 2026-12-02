@@ -1,0 +1,19 @@
+<div style="margin-bottom: 20px; padding-left: 20px;">
+    <label for="switch" style="margin-right: 10px; font-weight: bold;">Include summary tasks</label>
+    @Html.EJS().Switch("switch").Checked(true).Change("switchChange").Render()
+</div>
+@Html.EJS().Gantt("Gantt").DataSource((IEnumerable<object>)ViewBag.dataSource).Height("450px").ProjectStartDate("04/05/2026").ProjectEndDate("04/30/2026")
+    .TaskFields(ts => ts.Id("TaskID").Name("TaskName").StartDate("StartDate").Duration("Duration").ParentID("ParentID"))
+    .AllowIcsExport(true).Toolbar(new List<string> { "IcsExport" }).ToolbarClick("toolbarClick")
+    .Render()
+<script>
+    var includeSummaryTasks = true;
+    function switchChange(args) {
+        includeSummaryTasks = args.checked;
+    }
+    function toolbarClick(args) {
+        if (args.item.id === "Gantt_icsexport") {
+            document.getElementById("Gantt").ej2_instances[0].icsExport({ includeSummaryTasks: includeSummaryTasks });
+        }
+    }
+</script>
