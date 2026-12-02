@@ -216,7 +216,7 @@ The Gantt Chart can highlight non-working periods defined in project and task ca
 
 The [calendarSettings.projectCalendar](../api/gantt/calendarSettingsModel#projectcalendar) property defines the project working hours, holidays, and exceptions. To show these non-working periods in the timeline, set the [highlightProjectNonWorkingTime](../api/gantt#highlightprojectnonworkingtime) property to `true`.
 
-When `highlightProjectNonWorkingTime` is `true`, the Gantt Chart highlights the non-working periods that the project calendar defines across the timeline, including project holidays.
+When `highlightProjectNonWorkingTime` is `true`, the Gantt Chart highlights the non-working periods that the project calendar defines across the timeline, including project holidays and weekends.
 
 ### Highlight task non-working time
 
@@ -227,9 +227,6 @@ When `highlightTaskNonWorkingTime` is `true`, each task that uses a task calenda
 The following sample shows both highlight settings. Two switches toggle [highlightProjectNonWorkingTime](../api/gantt#highlightprojectnonworkingtime) and [highlightTaskNonWorkingTime](../api/gantt#highlighttasknonworkingtime) at runtime:
 
 {% tabs %}
-{% highlight ts tabtitle="index.ts" %}
-{% include code-snippet/gantt-sdk/javascript/gantt-chart/non-working-time-highlight/index.ts %}
-{% endhighlight %}
 {% highlight js tabtitle="index.js" %}
 {% include code-snippet/gantt-sdk/javascript/gantt-chart/non-working-time-highlight/index.js %}
 {% endhighlight %}
