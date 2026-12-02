@@ -1,0 +1,125 @@
+@page
+@model IndexModel
+@using Syncfusion.EJ2.Gantt
+
+<div style="margin-bottom: 10px;">
+    <label for="projectSwitch" style="margin-right: 10px; font-weight: bold;">Highlight project non-working time</label>
+    <ejs-switch id="projectSwitch" checked="true" change="onProjectSwitchChange"></ejs-switch>
+    <label for="taskSwitch" style="margin: 0 10px; font-weight: bold;">Highlight task non-working time</label>
+    <ejs-switch id="taskSwitch" checked="true" change="onTaskSwitchChange"></ejs-switch>
+</div>
+
+<ejs-gantt id="Gantt"
+           dataSource="@Model.GanttDataSourceCollection"
+           height="450px"
+           projectStartDate="04/01/2026"
+           projectEndDate="04/30/2026"
+           highlightProjectNonWorkingTime="true"
+           highlightTaskNonWorkingTime="true">
+    <e-gantt-taskfields id="TaskId" name="TaskName" startDate="StartDate"
+                        duration="Duration" calendarId="CalendarId">
+    </e-gantt-taskfields>
+    <e-gantt-labelsettings leftLabel="TaskName"></e-gantt-labelsettings>
+    <e-gantt-calendarsettings>
+        <e-gantt-projectcalendar workingTime="@(new List<object>
+        {
+            new { from = 9, to = 17 }
+        })"
+        holidays="@(new List<object>
+        {
+            new
+            {
+                from = new DateTime(2026, 4, 14),
+                to = new DateTime(2026, 4, 14),
+                label = "Project Holiday"
+            }
+        })"></e-gantt-projectcalendar>
+        <e-gantt-taskcalendars>
+            <e-gantt-taskcalendar calendarId="day-shift"
+                                  workingTime="@(new List<object>
+                                  {
+                                      new { from = 9, to = 17 }
+                                  })"
+                                  holidays="@(new List<object>
+                                  {
+                                      new
+                                      {
+                                          from = new DateTime(2026, 4, 4),
+                                          to = new DateTime(2026, 4, 5),
+                                          label = "Weekend Shutdown"
+                                      },
+                                      new
+                                      {
+                                          from = new DateTime(2026, 4, 18),
+                                          to = new DateTime(2026, 4, 18),
+                                          label = "Training Day"
+                                      }
+                                  })"
+                                  exceptions="@(new List<object>
+                                  {
+                                      new
+                                      {
+                                          from = new DateTime(2026, 4, 9),
+                                          to = new DateTime(2026, 4, 9),
+                                          label = "Team Meeting Day"
+                                      },
+                                      new
+                                      {
+                                          from = new DateTime(2026, 4, 20),
+                                          to = new DateTime(2026, 4, 20),
+                                          label = "Special Work Day"
+                                      }
+                                  })">
+            </e-gantt-taskcalendar>
+            <e-gantt-taskcalendar calendarId="night-shift"
+                                  workingTime="@(new List<object>
+                                  {
+                                      new { from = 17, to = 9 }
+                                  })"
+                                  holidays="@(new List<object>
+                                  {
+                                      new
+                                      {
+                                          from = new DateTime(2026, 4, 12),
+                                          to = new DateTime(2026, 4, 12),
+                                          label = "Maintenance Break"
+                                      },
+                                      new
+                                      {
+                                          from = new DateTime(2026, 4, 25),
+                                          to = new DateTime(2026, 4, 25),
+                                          label = "System Upgrade"
+                                      }
+                                  })"
+                                  exceptions="@(new List<object>
+                                  {
+                                      new
+                                      {
+                                          from = new DateTime(2026, 4, 10),
+                                          to = new DateTime(2026, 4, 10),
+                                          label = "Extended Support Window",
+                                          exceptionWorkingTime = new[] { new { from = 18, to = 8 } }
+                                      },
+                                      new
+                                      {
+                                          from = new DateTime(2026, 4, 24),
+                                          to = new DateTime(2026, 4, 24),
+                                          label = "Critical Deployment",
+                                          exceptionWorkingTime = new[] { new { from = 17, to = 9 } }
+                                      }
+                                  })">
+            </e-gantt-taskcalendar>
+        </e-gantt-taskcalendars>
+    </e-gantt-calendarsettings>
+</ejs-gantt>
+
+<script>
+    function onProjectSwitchChange(args) {
+        var gantt = document.getElementById('Gantt').ej2_instances[0];
+        gantt.highlightProjectNonWorkingTime = args.checked;
+    }
+    function onTaskSwitchChange(args) {
+        var gantt = document.getElementById('Gantt').ej2_instances[0];
+        gantt.highlightTaskNonWorkingTime = args.checked;
+    }
+</script>
