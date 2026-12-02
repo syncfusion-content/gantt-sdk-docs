@@ -228,7 +228,7 @@ I> When child tasks contain only **Duration** values without **StartDate** and *
 
 ### Convert to milestone using method
 
-You can convert a task into a milestone using the [ConvertToMilestone](https://ej2.syncfusion.com/angular/documentation/api/gantt/index-default#converttomilestone) method.
+A task can be converted into a milestone using the [ConvertToMilestone](https://ej2.syncfusion.com/angular/documentation/api/gantt/index-default#converttomilestone) method.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
