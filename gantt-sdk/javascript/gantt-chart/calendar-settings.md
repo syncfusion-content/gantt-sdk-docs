@@ -208,6 +208,35 @@ The following sample demonstrates a holiday repeated three times using `count` a
 
 {% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/javascript/gantt-chart/calendar-recurrence" %}
 
+## Highlighting non-working time
+
+The Gantt Chart can visually distinguish non-working periods defined in project and task calendars. These periods are displayed as highlighted regions in the timeline, making it easier to identify holidays, weekends, and other non-working intervals that affect project scheduling.
+
+### Highlight project non-working time
+
+The [calendarSettings.projectCalendar](../api/gantt/calendarSettingsModel#projectcalendar) property defines the project working hours, holidays, and exceptions. To show these non-working periods in the timeline, set the [highlightProjectNonWorkingTime](../api/gantt#highlightprojectnonworkingtime) property to `true`.
+
+When `highlightProjectNonWorkingTime` is `true`, the Gantt Chart highlights the non-working periods that the project calendar defines across the timeline, including project holidays and weekends.
+
+### Highlight task non-working time
+
+Task-specific calendars can define working schedules that differ from the project calendar. To highlight non-working periods from task calendars, set the [highlightTaskNonWorkingTime](../api/gantt#highlighttasknonworkingtime) property to `true`.
+
+When enabled, tasks associated with a calendar through the [taskFields.calendarId](../api/gantt/taskFieldsModel#calendarid) mapping display the non-working intervals defined by their assigned task calendar. This allows users to easily identify schedule exceptions that apply to individual tasks. By default, task-level non-working time highlighting is disabled.
+
+The following sample shows both highlight settings. Two switches toggle [highlightProjectNonWorkingTime](../api/gantt#highlightprojectnonworkingtime) and [highlightTaskNonWorkingTime](../api/gantt#highlighttasknonworkingtime) at runtime:
+
+{% tabs %}
+{% highlight js tabtitle="index.js" %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/non-working-time-highlight/index.js %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/non-working-time-highlight/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/javascript/gantt-chart/non-working-time-highlight" %}
+
 ## Calendar limitations
 
 - A task calendar cannot represent zero working weekdays with `workWeek: []`.
