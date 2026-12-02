@@ -1,21 +1,21 @@
 ---
 layout: post
-title: Copy and Paste in ASP.NET Core Gantt Chart | Syncfusion
-description: Learn how to enable and use the copy and paste feature in Syncfusion ASP.NET Core Gantt Chart to duplicate tasks and task hierarchies.
+title: Task Copy and Paste in ASP.NET Core Gantt Chart | Syncfusion
+description: Learn how to enable and use the task copy and paste feature in Syncfusion ASP.NET Core Gantt Chart to duplicate tasks and task hierarchies.
 keywords: asp.net core gantt copy paste, gantt task copy, gantt task paste, duplicate tasks, syncfusion gantt
 canonical: https://help.syncfusion.com/gantt-sdk/asp-net-core/gantt-chart/copy-paste
 platform: gantt-sdk
-control: Copy and Paste - Gantt Chart
+control: Task Copy and Paste - Gantt Chart
 documentation: ug
 domainurl: https://help.syncfusion.com/gantt-sdk
 appliesto: UI Component Suite, Gantt SDK
 ---
 
-# Copy and Paste in ASP.NET Core Gantt Chart
+# Task Copy and Paste in ASP.NET Core Gantt Chart
 
-The Copy and Paste feature lets users copy selected tasks, including their child tasks, and insert the copies below a selected row. Users can reuse existing tasks and task structures without recreating them.
+The Task Copy and Paste feature copies selected tasks, including child tasks, and inserts the copies below a selected row. Existing tasks and task structures can be reused without recreating them.
 
-## Enabling copy and paste
+## Enabling task copy and paste
 
 Set **allowTaskCopyPaste** to **true** to enable task copy and paste. The feature requires **allowSelection** and row-based selection (**selectionSettings.mode** set to **Row** or **Both**); cell selection is not supported. Set **selectionSettings.type** to **Multiple** to copy multiple tasks at once.
 
