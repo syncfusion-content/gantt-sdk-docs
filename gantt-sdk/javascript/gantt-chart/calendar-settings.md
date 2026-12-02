@@ -210,7 +210,7 @@ The following sample demonstrates a holiday repeated three times using `count` a
 
 ## Highlighting non-working time
 
-The Gantt Chart can highlight non-working periods defined in project and task calendars. The timeline shows these periods as shaded areas, so holidays, weekends, and calendar-specific non-working intervals are easy to see.
+The Gantt Chart can visually distinguish non-working periods defined in project and task calendars. These periods are displayed as highlighted regions in the timeline, making it easier to identify holidays, weekends, and other non-working intervals that affect project scheduling.
 
 ### Highlight project non-working time
 
@@ -220,9 +220,9 @@ When `highlightProjectNonWorkingTime` is `true`, the Gantt Chart highlights the 
 
 ### Highlight task non-working time
 
-Each task calendar in [calendarSettings.taskCalendars](../api/gantt/calendarSettingsModel#taskcalendars) has a `calendarId`. A task uses a task calendar when its row maps the same value through the [taskFields.calendarId](../api/gantt/taskFieldsModel#calendarid) field. To show the non-working periods of these task calendars, set the [highlightTaskNonWorkingTime](../api/gantt#highlighttasknonworkingtime) property to `true`.
+Task-specific calendars can define working schedules that differ from the project calendar. To highlight non-working periods from task calendars, set the [highlightTaskNonWorkingTime](../api/gantt#highlighttasknonworkingtime) property to `true`.
 
-When `highlightTaskNonWorkingTime` is `true`, each task that uses a task calendar shows highlights for that calendar's non-working intervals. Tasks that use the project calendar only are not affected by this setting. The highlight is off by default.
+When enabled, tasks associated with a calendar through the [taskFields.calendarId](../api/gantt/taskFieldsModel#calendarid) mapping display the non-working intervals defined by their assigned task calendar. This allows users to easily identify schedule exceptions that apply to individual tasks. By default, task-level non-working time highlighting is disabled.
 
 The following sample shows both highlight settings. Two switches toggle [highlightProjectNonWorkingTime](../api/gantt#highlightprojectnonworkingtime) and [highlightTaskNonWorkingTime](../api/gantt#highlighttasknonworkingtime) at runtime:
 
