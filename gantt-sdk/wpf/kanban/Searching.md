@@ -55,12 +55,12 @@ TODO_API_URL
                      ItemsSource="{Binding Cards}"
                      ColumnMappingPath="Category"
                      AutoGenerateColumns="False">
-    <kanban:KanbanColumn Title="Open"
-                         Categories="Open"/>
-    <kanban:KanbanColumn Title="In Progress"
-                         Categories="In Progress"/>
-    <kanban:KanbanColumn Title="Done"
-                         Categories="Done"/>
+        <kanban:KanbanColumn Title="Open"
+                             Categories="Open"/>
+        <kanban:KanbanColumn Title="In Progress"
+                             Categories="In Progress"/>
+        <kanban:KanbanColumn Title="Done"
+                             Categories="Done"/>
     </kanban:SfKanban>
 </Grid>
 
