@@ -150,7 +150,7 @@ The following example demonstrates how to manage baseline visibility and remove 
 
 ## Customize baseline using event
 
-You can customize the baseline bar in the Gantt chart using the [queryTaskbarInfo](https://ej2.syncfusion.com/angular/documentation/gantt/events#querytaskbarinfo) event.
+The baseline bar in the Gantt chart can be customized using the [queryTaskbarInfo](https://ej2.syncfusion.com/angular/documentation/gantt/events#querytaskbarinfo) event.
 
 ```ts
 import { IQueryTaskbarInfoEventArgs } from "@syncfusion/ej2-angular-gantt";
@@ -170,7 +170,7 @@ Set the `baselineTemplate` property with a template string or function. The temp
 
 ### Multiple baseline rendering using template
 
-By default, the Gantt component supports a single baseline per task. However, using the `baselineTemplate`, you can extend this behavior to render multiple baselines by maintaining additional baseline data within a custom field in your data source.
+By default, the Gantt component supports a single baseline per task. Using the `baselineTemplate`, this behavior can be extended to render multiple baselines by maintaining additional baseline data within a custom field in the data source.
 
 This enables rich visualization scenarios such as:
 
