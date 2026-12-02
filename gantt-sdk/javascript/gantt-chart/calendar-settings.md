@@ -218,43 +218,27 @@ The [calendarSettings.projectCalendar](../api/gantt/calendarSettingsModel#projec
 
 When `highlightProjectNonWorkingTime` is `true`, the Gantt Chart highlights the non-working periods that the project calendar defines across the timeline, including project holidays.
 
-The following sample highlights project calendar non-working time:
-
-{% tabs %}
-{% highlight ts tabtitle="index.ts" %}
-{% include code-snippet/gantt-sdk/javascript/gantt-chart/project-calendar-highlight/index.ts %}
-{% endhighlight %}
-{% highlight js tabtitle="index.js" %}
-{% include code-snippet/gantt-sdk/javascript/gantt-chart/project-calendar-highlight/index.js %}
-{% endhighlight %}
-{% highlight html tabtitle="index.html" %}
-{% include code-snippet/gantt-sdk/javascript/gantt-chart/project-calendar-highlight/index.html %}
-{% endhighlight %}
-{% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/javascript/gantt-chart/project-calendar-highlight" %}
-
 ### Highlight task non-working time
 
 Each task calendar in [calendarSettings.taskCalendars](../api/gantt/calendarSettingsModel#taskcalendars) has a `calendarId`. A task uses a task calendar when its row maps the same value through the [taskFields.calendarId](../api/gantt/taskFieldsModel#calendarid) field. To show the non-working periods of these task calendars, set the [highlightTaskNonWorkingTime](../api/gantt#highlighttasknonworkingtime) property to `true`.
 
 When `highlightTaskNonWorkingTime` is `true`, each task that uses a task calendar shows highlights for that calendar's non-working intervals. Tasks that use the project calendar only are not affected by this setting. The highlight is off by default.
 
-The following sample highlights task calendar non-working time:
+The following sample shows both highlight settings. Two switches toggle [highlightProjectNonWorkingTime](../api/gantt#highlightprojectnonworkingtime) and [highlightTaskNonWorkingTime](../api/gantt#highlighttasknonworkingtime) at runtime:
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
-{% include code-snippet/gantt-sdk/javascript/gantt-chart/task-calendar-highlight/index.ts %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/non-working-time-highlight/index.ts %}
 {% endhighlight %}
 {% highlight js tabtitle="index.js" %}
-{% include code-snippet/gantt-sdk/javascript/gantt-chart/task-calendar-highlight/index.js %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/non-working-time-highlight/index.js %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
-{% include code-snippet/gantt-sdk/javascript/gantt-chart/task-calendar-highlight/index.html %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/non-working-time-highlight/index.html %}
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/javascript/gantt-chart/task-calendar-highlight" %}
+{% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/javascript/gantt-chart/non-working-time-highlight" %}
 
 ## Calendar limitations
 

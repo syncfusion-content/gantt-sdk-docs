@@ -3,6 +3,7 @@ var ganttChart = new ej.gantt.Gantt({
     height: '450px',
     projectStartDate: new Date('04/01/2026'),
     projectEndDate: new Date('04/30/2026'),
+    highlightProjectNonWorkingTime: true,
     highlightTaskNonWorkingTime: true,
     taskFields: {
         id: 'TaskId',
@@ -46,3 +47,19 @@ var ganttChart = new ej.gantt.Gantt({
 });
 
 ganttChart.appendTo('#Gantt');
+
+var projectSwitch = new ej.buttons.Switch({
+    checked: true,
+    change: function (args) {
+        ganttChart.highlightProjectNonWorkingTime = args.checked;
+    }
+});
+projectSwitch.appendTo('#projectSwitch');
+
+var taskSwitch = new ej.buttons.Switch({
+    checked: true,
+    change: function (args) {
+        ganttChart.highlightTaskNonWorkingTime = args.checked;
+    }
+});
+taskSwitch.appendTo('#taskSwitch');
