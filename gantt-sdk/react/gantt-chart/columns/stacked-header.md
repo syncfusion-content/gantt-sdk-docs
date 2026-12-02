@@ -22,7 +22,7 @@ Stacked headers are configured by defining a parent column that contains child c
 The following example demonstrates grouping task-related columns under common stacked headers.
 
 {% tabs %}
-{% highlight jsx tabtitle="index.jsx" %}
+{% highlight js tabtitle="index.jsx" %}
 {% include code-snippet/gantt-sdk/react/gantt-chart/stackedheader-cs1/app/index.jsx %}
 {% endhighlight %}
 {% highlight tsx tabtitle="index.tsx" %}
@@ -43,7 +43,7 @@ Stacked headers can contain multiple levels of nested columns, allowing complex 
 The following example demonstrates behavior of stacked header columns.
 
 {% tabs %}
-{% highlight jsx tabtitle="index.jsx" %}
+{% highlight js tabtitle="index.jsx" %}
 {% include code-snippet/gantt-sdk/react/gantt-chart/stackedheader-cs2/app/index.jsx %}
 {% endhighlight %}
 {% highlight tsx tabtitle="index.tsx" %}
