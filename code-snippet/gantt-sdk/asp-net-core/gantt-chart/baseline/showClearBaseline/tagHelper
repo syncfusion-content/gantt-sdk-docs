@@ -1,0 +1,26 @@
+<div class="controls">
+    <label><input type="checkbox" checked onchange="showBaseline('baseline0', this.checked)"> Baseline 0</label>
+    <label><input type="checkbox" checked onchange="showBaseline('baseline1', this.checked)"> Baseline 1</label>
+    <label><input type="checkbox" checked onchange="showBaseline('baseline2', this.checked)"> Baseline 2</label>
+    <select onchange="clearBaseline(this.value)">
+        <option value="">Select baseline to clear</option>
+        <option value="baseline0">Baseline 0</option>
+        <option value="baseline1">Baseline 1</option>
+        <option value="baseline2">Baseline 2</option>
+    </select>
+</div>
+<ejs-gantt id="Gantt" dataSource="ViewBag.dataSource" height="450px" renderBaseline="true">
+    <e-gantt-taskfields id="TaskID" name="TaskName" startDate="StartDate" duration="Duration" progress="Progress" parentID="ParentID"
+        baselineStartDate="BaselineStartDate" baselineEndDate="BaselineEndDate" baselineDuration="BaselineDuration"
+        baselineStartDate1="BaselineStartDate1" baselineEndDate1="BaselineEndDate1" baselineDuration1="BaselineDuration1"
+        baselineStartDate2="BaselineStartDate2" baselineEndDate2="BaselineEndDate2" baselineDuration2="BaselineDuration2">
+    </e-gantt-taskfields>
+</ejs-gantt>
+<script>
+    function showBaseline(name, visible) {
+        document.getElementById("Gantt").ej2_instances[0].showBaseline(name, visible);
+    }
+    function clearBaseline(name) {
+        if (name) document.getElementById("Gantt").ej2_instances[0].clearBaseline(name);
+    }
+</script>
