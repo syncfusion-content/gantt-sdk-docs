@@ -208,6 +208,54 @@ The following sample demonstrates a holiday repeated three times using `count` a
 
 {% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/javascript/gantt-chart/calendar-recurrence" %}
 
+## Highlighting non-working time
+
+The Gantt Chart can highlight non-working periods defined in project and task calendars. The timeline shows these periods as shaded areas, so holidays, weekends, and calendar-specific non-working intervals are easy to see.
+
+### Highlight project non-working time
+
+The [calendarSettings.projectCalendar](../api/gantt/calendarSettingsModel#projectcalendar) property defines the project working hours, holidays, and exceptions. To show these non-working periods in the timeline, set the [highlightProjectNonWorkingTime](../api/gantt#highlightprojectnonworkingtime) property to `true`.
+
+When `highlightProjectNonWorkingTime` is `true`, the Gantt Chart highlights the non-working periods that the project calendar defines across the timeline, including project holidays.
+
+The following sample highlights project calendar non-working time:
+
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/project-calendar-highlight/index.ts %}
+{% endhighlight %}
+{% highlight js tabtitle="index.js" %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/project-calendar-highlight/index.js %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/project-calendar-highlight/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/javascript/gantt-chart/project-calendar-highlight" %}
+
+### Highlight task non-working time
+
+Each task calendar in [calendarSettings.taskCalendars](../api/gantt/calendarSettingsModel#taskcalendars) has a `calendarId`. A task uses a task calendar when its row maps the same value through the [taskFields.calendarId](../api/gantt/taskFieldsModel#calendarid) field. To show the non-working periods of these task calendars, set the [highlightTaskNonWorkingTime](../api/gantt#highlighttasknonworkingtime) property to `true`.
+
+When `highlightTaskNonWorkingTime` is `true`, each task that uses a task calendar shows highlights for that calendar's non-working intervals. Tasks that use the project calendar only are not affected by this setting. The highlight is off by default.
+
+The following sample highlights task calendar non-working time:
+
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/task-calendar-highlight/index.ts %}
+{% endhighlight %}
+{% highlight js tabtitle="index.js" %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/task-calendar-highlight/index.js %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/task-calendar-highlight/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/javascript/gantt-chart/task-calendar-highlight" %}
+
 ## Calendar limitations
 
 - A task calendar cannot represent zero working weekdays with `workWeek: []`.
