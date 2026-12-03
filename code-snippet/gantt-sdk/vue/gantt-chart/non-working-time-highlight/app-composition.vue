@@ -39,7 +39,8 @@ const taskFields = {
 	name: 'TaskName',
 	startDate: 'StartDate',
 	duration: 'Duration',
-	calendarId: 'CalendarId'
+	calendarId: 'CalendarId',
+	child: 'subtasks'
 };
 const labelSettings = { leftLabel: 'TaskName' };
 const calendarSettings = {

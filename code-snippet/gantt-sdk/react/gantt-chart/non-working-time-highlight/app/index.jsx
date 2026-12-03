@@ -1,30 +1,25 @@
 import * as React from 'react';
-import { useState } from 'react';
 import * as ReactDOM from 'react-dom';
-import {
-    GanttComponent,
-    Inject,
-    Edit,
-    Selection,
-    DayMarkers
-} from '@syncfusion/ej2-react-gantt';
+import { GanttComponent, Inject, Edit, Selection, DayMarkers} from '@syncfusion/ej2-react-gantt';
 import { SwitchComponent } from '@syncfusion/ej2-react-buttons';
 import { GanttData } from './datasource';
 
 function App() {
-    const [highlightProjectNonWorkingTime, setHighlightProjectNonWorkingTime] = useState(true);
-    const [highlightTaskNonWorkingTime, setHighlightTaskNonWorkingTime] = useState(true);
+    let ganttObj;
 
     const taskFields = {
         id: 'TaskId',
         name: 'TaskName',
         startDate: 'StartDate',
         duration: 'Duration',
-        calendarId: 'CalendarId'
+        calendarId: 'CalendarId',
+        parentID: 'ParentId'
     };
+
     const labelSettings = {
         leftLabel: 'TaskName'
     };
+
     const calendarSettings = {
         projectCalendar: {
             workingTime: [
@@ -108,27 +103,59 @@ function App() {
         ]
     };
 
+    const updateProjectNonWorkingTime = (args) => {
+        if (ganttObj) {
+            ganttObj.highlightProjectNonWorkingTime = args.checked;
+            ganttObj.refresh();
+        }
+    };
+
+    const updateTaskNonWorkingTime = (args) => {
+        if (ganttObj) {
+            ganttObj.highlightTaskNonWorkingTime = args.checked;
+            ganttObj.refresh();
+        }
+    };
+
     return (
         <div>
             <div style={{ marginBottom: '10px' }}>
-                <label htmlFor="projectSwitch" style={{ marginRight: '10px', fontWeight: 'bold' }}>Highlight project non-working time</label>
-                <SwitchComponent id="projectSwitch" checked={highlightProjectNonWorkingTime} change={(args) => setHighlightProjectNonWorkingTime(args.checked)} />
-                <label htmlFor="taskSwitch" style={{ margin: '0 10px', fontWeight: 'bold' }}>Highlight task non-working time</label>
-                <SwitchComponent id="taskSwitch" checked={highlightTaskNonWorkingTime} change={(args) => setHighlightTaskNonWorkingTime(args.checked)} />
+                <label htmlFor="projectSwitch" style={{ marginRight: '10px', fontWeight: 'bold' }}>
+                    Highlight project non-working time
+                </label>
+                <SwitchComponent
+                    id="projectSwitch"
+                    checked={true}
+                    change={updateProjectNonWorkingTime}
+                    ref={(scope) => { projectSwitch = scope; }}
+                />
+                <label htmlFor="taskSwitch" style={{ margin: '0 10px', fontWeight: 'bold' }}>
+                    Highlight task non-working time
+                </label>
+                <SwitchComponent
+                    id="taskSwitch"
+                    checked={true}
+                    change={updateTaskNonWorkingTime}
+                    ref={(scope) => { taskSwitch = scope; }}
+                />
             </div>
+
             <GanttComponent
                 dataSource={GanttData}
                 height="450px"
                 projectStartDate={new Date('04/01/2026')}
                 projectEndDate={new Date('04/30/2026')}
-                highlightProjectNonWorkingTime={highlightProjectNonWorkingTime}
-                highlightTaskNonWorkingTime={highlightTaskNonWorkingTime}
+                highlightProjectNonWorkingTime={true}
+                highlightTaskNonWorkingTime={true}
                 taskFields={taskFields}
                 labelSettings={labelSettings}
-                calendarSettings={calendarSettings}>
+                calendarSettings={calendarSettings}
+                ref={(gantt) => { ganttObj = gantt; }}
+            >
                 <Inject services={[Edit, Selection, DayMarkers]} />
             </GanttComponent>
         </div>
     );
 }
+
 ReactDOM.render(<App />, document.getElementById('root'));

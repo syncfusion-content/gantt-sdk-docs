@@ -80,8 +80,8 @@ Use a task calendar when a team follows a schedule that differs from the project
 In this example, both tasks use the `day-shift` calendar. It works Monday through Friday, uses a split schedule on Monday, and has shorter hours on Friday:
 
 {% tabs %}
-{% highlight ts tabtitle="index.ts" %}
-{% include code-snippet/gantt-sdk/javascript/gantt-chart/calendar-working-schedule/index.ts %}
+{% highlight js tabtitle="index.js" %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/calendar-working-schedule/index.js %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
 {% include code-snippet/gantt-sdk/javascript/gantt-chart/calendar-working-schedule/index.html %}
@@ -99,7 +99,7 @@ An exception without `exceptionWorkingTime`, or with `exceptionWorkingTime: []`,
 The following example defines two task calendars with different working days, task-specific exceptions, and assigns them to specific tasks:
 
 {% tabs %}
-{% highlight ts tabtitle="index.js" %}
+{% highlight js tabtitle="index.js" %}
 {% include code-snippet/gantt-sdk/javascript/gantt-chart/task-calendar/index.js %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
@@ -114,7 +114,7 @@ The following example defines two task calendars with different working days, ta
 Task calendars can define holidays that affect the assigned task's schedule. The following example sets a project-calendar holiday and exception, then defines separate holidays for two task calendars to show how the rules apply to tasks with and without a matching task calendar:
 
 {% tabs %}
-{% highlight ts tabtitle="index.js" %}
+{% highlight js tabtitle="index.js" %}
 {% include code-snippet/gantt-sdk/javascript/gantt-chart/task-calendar-holiday/index.js %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
@@ -252,7 +252,7 @@ For example, a task with 32 hours of working duration is displayed as 4 days whe
 The following example demonstrates how changing `hoursPerDay` affects duration calculations.
 
 {% tabs %}
-{% highlight ts tabtitle="index.js" %}
+{% highlight js tabtitle="index.js" %}
 {% include code-snippet/gantt-sdk/javascript/gantt-chart/hoursperday/index.js %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
@@ -269,9 +269,9 @@ The following example demonstrates how changing `hoursPerDay` affects duration c
 Calendar settings directly affect how task duration is calculated and when tasks are scheduled. Changes recalculate task schedules, durations, dependencies, and chart rendering.
 
 - **Working hours**: Task durations are calculated using the configured working hours. Non-working hours are excluded from duration calculations.
-- **Holidays**: Tasks skip over holiday dates, extending the end date accordingly to maintain the required working duration
-- **Weekends**: By default, weekends are treated as non-working days when [includeWeekend](../api/gantt#includeweekend) is set to **false**
-- **Task dependencies**: Dependency calculations use the predecessor task's calendar to determine when the successor task can start
+- **Holidays**: Tasks skip over holiday dates, extending the end date accordingly to maintain the required working duration.
+- **Weekends**: By default, weekends are treated as non-working days when [includeWeekend](../api/gantt#includeweekend) is set to **false**.
+- **Task dependencies**: Dependency calculations use the predecessor task's calendar to determine when the successor task can start.
 - **Task calendars**: If no task calendar matches the task's `calendarId`, the project calendar's configured working days, working hours, holidays, and exceptions apply. If one matches, Gantt applies that task calendar to the task. Settings it does not define may come from task-calendar inheritance or project working-time fallback. Fixed project holidays and exceptions do not apply to that task; a recurring project holiday can apply only when no rule in its task-calendar chain covers the date.
 - **Duration calculations**: Changing `hoursPerDay` recalculates day-based duration values without changing the scheduled start and end dates.
 
