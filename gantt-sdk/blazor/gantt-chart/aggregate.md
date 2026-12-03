@@ -2,7 +2,7 @@
 layout: post
 title: Aggregate in Blazor Gantt Chart | Syncfusion
 description: Learn how to configure and display footer aggregates in Syncfusion Blazor Gantt Chart using GanttAggregates and GanttAggregateColumn.
-keywords: blazor gantt aggregate, footer aggregate, sum, average, min, max, count, custom aggregate, syncfusion gantt
+keywords: blazor gantt aggregate, footer aggregate, sum, average, min, max, count, syncfusion gantt
 canonical: https://help.syncfusion.com/gantt-sdk/blazor/gantt-chart/aggregate
 platform: gantt-sdk
 control: Aggregate - Gantt Chart
@@ -137,50 +137,6 @@ Format the aggregate result using the `Format` property on `GanttAggregateColumn
 {% endhighlight %}
 {% endtabs %}
 
-## Custom aggregate
+## Limitations
 
-Use `GanttAggregateType.Custom` to compute a custom summary value in your component code and render it inside `<FooterTemplate>`.
-
-{% tabs %}
-{% highlight razor tabtitle="Home.razor" %}
-
-<GanttAggregates>
-    <GanttAggregate>
-        <GanttAggregateColumns>
-            <GanttAggregateColumn Field="IsCompleted" Type="@(GanttAggregateType.Custom)" Format="n">
-                <FooterTemplate>
-                    <div>
-                        <p>Completed Count: @CustomAggregateFn()</p>
-                    </div>
-                </FooterTemplate>
-            </GanttAggregateColumn>
-        </GanttAggregateColumns>
-    </GanttAggregate>
-</GanttAggregates>
-
-@code {
-    private List<TaskData> TaskCollection { get; set; } = new List<TaskData>();
-
-    public int CustomAggregateFn()
-    {
-        var trueCount = 0;
-        foreach (TaskData sampleData in TaskCollection)
-        {
-            if (sampleData.IsCompleted)
-            {
-                trueCount++;
-            }
-        }
-        return trueCount;
-    }
-}
-
-{% endhighlight %}
-{% endtabs %}
-
-## See also
-
-- [Columns in Blazor Gantt Chart](/gantt-sdk/blazor/gantt-chart/columns)
-- [Data Binding in Blazor Gantt Chart](/gantt-sdk/blazor/gantt-chart/data-binding)
-- [Templates in Blazor Gantt Chart](/gantt-sdk/blazor/gantt-chart/templates)
-- [Virtualization in Blazor Gantt Chart](/gantt-sdk/blazor/gantt-chart/virtualization)
+> By default, Footer Aggregate or total aggregate values are calculated only for the records available on the current page and not for the entire data source. To calculate aggregate values across all records, configure an appropriate adaptor in the `SfDataManager`.
