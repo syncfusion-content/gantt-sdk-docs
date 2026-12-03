@@ -1234,6 +1234,91 @@ Represents a working time range of a day. Add it to the `DayWorkingTimeCollectio
 </table>
 
 
+### GanttRowTaskModel
+
+A read-only snapshot of the state and chart geometry of one task row, returned by `GetRowTaskModel`. The snapshot is not updated after it is taken.
+
+> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttRowTaskModel.html)
+
+<table>
+<tr>
+    <th>Name</th>
+    <th>Type</th>
+    <th>Description</th>
+</tr>
+<tr valign="top">
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttRowTaskModel.html#Syncfusion_Maui_Gantt_GanttRowTaskModel_IsExpanded" aria-label="View IsExpanded property in API reference">IsExpanded</a></td>
+    <td>bool</td>
+    <td>Gets a value indicating whether the task is expanded.</td>
+</tr>
+<tr valign="top">
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttRowTaskModel.html#Syncfusion_Maui_Gantt_GanttRowTaskModel_Level" aria-label="View Level property in API reference">Level</a></td>
+    <td>int</td>
+    <td>Gets the hierarchy level of the task. Root tasks are level 0.</td>
+</tr>
+<tr valign="top">
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttRowTaskModel.html#Syncfusion_Maui_Gantt_GanttRowTaskModel_RowIndex" aria-label="View RowIndex property in API reference">RowIndex</a></td>
+    <td>int</td>
+    <td>Gets the zero-based row index of the task, or -1 when the task is not visible.</td>
+</tr>
+<tr valign="top">
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttRowTaskModel.html#Syncfusion_Maui_Gantt_GanttRowTaskModel_Left" aria-label="View Left property in API reference">Left</a></td>
+    <td>double</td>
+    <td>Gets the left coordinate of the taskbar in the chart.</td>
+</tr>
+<tr valign="top">
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttRowTaskModel.html#Syncfusion_Maui_Gantt_GanttRowTaskModel_Width" aria-label="View Width property in API reference">Width</a></td>
+    <td>double</td>
+    <td>Gets the width of the taskbar.</td>
+</tr>
+<tr valign="top">
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttRowTaskModel.html#Syncfusion_Maui_Gantt_GanttRowTaskModel_ProgressWidth" aria-label="View ProgressWidth property in API reference">ProgressWidth</a></td>
+    <td>double</td>
+    <td>Gets the width of the progress fill within the taskbar.</td>
+</tr>
+<tr valign="top">
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttRowTaskModel.html#Syncfusion_Maui_Gantt_GanttRowTaskModel_Dependencies" aria-label="View Dependencies property in API reference">Dependencies</a></td>
+    <td>IReadOnlyList&lt;GanttDependencyModel&gt;</td>
+    <td>Gets the dependencies in which the task is the predecessor or the successor.</td>
+</tr>
+</table>
+
+
+### GanttDependencyModel
+
+Describes one predecessor-to-successor dependency of a task, as returned in `GanttRowTaskModel.Dependencies`.
+
+> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyModel.html)
+
+<table>
+<tr>
+    <th>Name</th>
+    <th>Type</th>
+    <th>Description</th>
+</tr>
+<tr valign="top">
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyModel.html#Syncfusion_Maui_Gantt_GanttDependencyModel_PredecessorTaskId" aria-label="View PredecessorTaskId property in API reference">PredecessorTaskId</a></td>
+    <td>int</td>
+    <td>Gets the identifier of the predecessor task.</td>
+</tr>
+<tr valign="top">
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyModel.html#Syncfusion_Maui_Gantt_GanttDependencyModel_SuccessorTaskId" aria-label="View SuccessorTaskId property in API reference">SuccessorTaskId</a></td>
+    <td>int</td>
+    <td>Gets the identifier of the successor task.</td>
+</tr>
+<tr valign="top">
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyModel.html#Syncfusion_Maui_Gantt_GanttDependencyModel_Type" aria-label="View Type property in API reference">Type</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyType.html">GanttDependencyType</a></td>
+    <td>Gets the dependency relationship type.</td>
+</tr>
+<tr valign="top">
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyModel.html#Syncfusion_Maui_Gantt_GanttDependencyModel_Offset" aria-label="View Offset property in API reference">Offset</a></td>
+    <td>double</td>
+    <td>Gets the lag in working days (positive or negative).</td>
+</tr>
+</table>
+
+
 ### GanttColumn
 
 Represents a grid column. Add it to the `Columns` collection. `GanttColumn` inherits from `TreeGridColumn` and adds no members of its own. See [Columns](https://help.syncfusion.com/gantt-sdk/maui/gantt/columns) for the column properties that you can use.
