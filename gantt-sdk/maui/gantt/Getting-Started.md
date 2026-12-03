@@ -148,10 +148,16 @@ Set the [`GanttTaskFields`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.
 | `Name` | Task name. |
 | `StartDate` | Start date of the task. |
 | `EndDate` | End date of the task. |
+| `Duration` | Duration of the task. |
 | `Progress` | Completion percentage of the task. |
+| `ParentId` | Identifier of the parent task. Builds the hierarchy from a flat, self-referential data source. |
 | `Child` | Collection of child tasks, used to build the hierarchy. |
 | `Dependency` | Predecessor string. For example, `"3,4"` or `"28SS"`. The relation type can be `FS`, `SS`, `FF`, or `SF` (default `FS`). |
 | `Milestone` | Boolean value that marks the task as a milestone. |
+| `Manual` | Boolean value that marks the task as manually scheduled. |
+| `BaseLineStartDate` | Baseline start date of the task. |
+| `BaseLineEndDate` | Baseline end date of the task. |
+| `Indicators` | Collection of `GanttIndicator` objects shown for the task. |
 
 The following sample demonstrates this:
 

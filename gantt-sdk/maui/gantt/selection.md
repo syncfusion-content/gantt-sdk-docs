@@ -194,7 +194,7 @@ N> `SelectCellAsync` does nothing unless `SelectionType` is `Cell`.
 
 ## Scrolling to the selected task bar
 
-Set [ScrollToTaskbarOnClick](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTaskbarOnClick) to `true` to scroll the chart horizontally so that the task bar of the selected row comes into view. The default value is `false`. On Windows and Mac Catalyst, [EnableRowHover](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnableRowHover) highlights the row under the pointer.
+Set [ScrollToTaskbarOnClick](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTaskbarOnClick) to `true` to scroll the chart horizontally so that the task bar of the selected row comes into view. The default value is `false`.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTaskbarOnClick)
 
@@ -202,14 +202,12 @@ Set [ScrollToTaskbarOnClick](https://help.syncfusion.com/cr/maui/Syncfusion.Maui
 {% highlight xaml tabtitle="MainPage.xaml" %}
 
 <gantt:SfGantt DataSource="{Binding Tasks}"
-               ScrollToTaskbarOnClick="True"
-               EnableRowHover="True" />
+               ScrollToTaskbarOnClick="True" />
 
 {% endhighlight %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
 
 gantt.ScrollToTaskbarOnClick = true;
-gantt.EnableRowHover = true;
 
 {% endhighlight %}
 {% endtabs %}
