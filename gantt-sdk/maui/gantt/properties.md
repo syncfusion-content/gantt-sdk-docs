@@ -216,11 +216,6 @@ This page lists the public members of the [SfGantt](https://help.syncfusion.com/
     <td>Gets or sets the height, in pixels, of the taskbars.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnableRowHover" aria-label="View EnableRowHover property in API reference">EnableRowHover</a></td>
-    <td>bool</td>
-    <td>Gets or sets a value indicating whether the row under the pointer is highlighted.</td>
-</tr>
-<tr valign="top">
     <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTaskbarOnClick" aria-label="View ScrollToTaskbarOnClick property in API reference">ScrollToTaskbarOnClick</a></td>
     <td>bool</td>
     <td>Gets or sets a value indicating whether selecting a row scrolls the chart horizontally so that the taskbar of that row comes into view.</td>
