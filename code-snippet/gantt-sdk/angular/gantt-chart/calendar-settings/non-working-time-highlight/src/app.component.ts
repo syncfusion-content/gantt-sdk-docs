@@ -48,7 +48,8 @@ export class AppComponent {
     name: 'TaskName',
     startDate: 'StartDate',
     duration: 'Duration',
-    calendarId: 'CalendarId'
+    calendarId: 'CalendarId',
+    child: 'subtasks'
   };
 
   public labelSettings: LabelSettingsModel = {

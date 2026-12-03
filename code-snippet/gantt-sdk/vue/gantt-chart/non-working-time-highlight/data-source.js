@@ -1,4 +1,4 @@
-export let GanttData: Object[] = [
+export let GanttData = [
     {
         TaskId: 1,
         TaskName: 'Product Release Program',

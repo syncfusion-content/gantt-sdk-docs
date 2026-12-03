@@ -10,7 +10,8 @@ var ganttChart = new ej.gantt.Gantt({
         name: 'TaskName',
         startDate: 'StartDate',
         duration: 'Duration',
-        calendarId: 'CalendarId'
+        calendarId: 'CalendarId',
+        child: 'subtasks'
     },
     labelSettings: {
         leftLabel: 'TaskName'

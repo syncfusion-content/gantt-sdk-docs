@@ -19,7 +19,8 @@
         .Name("TaskName")
         .StartDate("StartDate")
         .Duration("Duration")
-        .CalendarId("CalendarId"))
+        .CalendarId("CalendarId")
+        .Child("SubTasks"))
     .LabelSettings(ls => ls.LeftLabel("TaskName"))
     .CalendarSettings(cs => cs
         .ProjectCalendar(pc => pc

@@ -1,6 +1,6 @@
 import { Gantt, Edit, Selection, DayMarkers } from '@syncfusion/ej2-gantt';
 import { Switch } from '@syncfusion/ej2-buttons';
-import { GanttData } from './datasource';
+import { GanttData } from './datasource.ts';
 
 Gantt.Inject(Edit, Selection, DayMarkers);
 
@@ -16,7 +16,8 @@ let gantt: Gantt = new Gantt({
         name: 'TaskName',
         startDate: 'StartDate',
         duration: 'Duration',
-        calendarId: 'CalendarId'
+        calendarId: 'CalendarId',
+        child: 'subtasks'
     },
     labelSettings: {
         leftLabel: 'TaskName'

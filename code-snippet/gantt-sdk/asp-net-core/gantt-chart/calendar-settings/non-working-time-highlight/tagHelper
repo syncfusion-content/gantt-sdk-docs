@@ -17,7 +17,7 @@
            highlightProjectNonWorkingTime="true"
            highlightTaskNonWorkingTime="true">
     <e-gantt-taskfields id="TaskId" name="TaskName" startDate="StartDate"
-                        duration="Duration" calendarId="CalendarId">
+                        duration="Duration" calendarId="CalendarId" child="SubTasks">
     </e-gantt-taskfields>
     <e-gantt-labelsettings leftLabel="TaskName"></e-gantt-labelsettings>
     <e-gantt-calendarsettings>
