@@ -19,7 +19,7 @@ The Syncfusion® .NET MAUI Gantt control (`SfGantt`) visualizes project schedule
 
 - **Project planning** - applications that plan work as a hierarchy of phases, tasks, and milestones.
 - **Construction and manufacturing schedules** - tools that sequence activities that depend on one another.
-- **Product roadmaps** - applications that present release plans and delivery milestones over time.
+- **Product plans** - applications that present release plans and delivery milestones over time.
 - **Progress tracking** - systems that show how much of each task, or group of tasks, is complete.
 
 ## Key features

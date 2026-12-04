@@ -218,7 +218,7 @@ This page lists the public members of the [SfGantt](https://help.syncfusion.com/
 <tr valign="top">
     <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowRowDragAndDrop" aria-label="View AllowRowDragAndDrop property in API reference">AllowRowDragAndDrop</a></td>
     <td>bool</td>
-    <td>Gets or sets a value indicating whether task rows can be reordered and reparented by dragging them in the grid pane.</td>
+    <td>Gets or sets a value indicating whether task rows can be reordered and moved to a different parent task by dragging them in the grid pane.</td>
 </tr>
 <tr valign="top">
     <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnablePredecessorValidation" aria-label="View EnablePredecessorValidation property in API reference">EnablePredecessorValidation</a></td>
