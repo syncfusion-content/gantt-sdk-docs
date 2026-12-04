@@ -1,0 +1,8 @@
+<ejs-gantt id="Gantt" dataSource="@ViewBag.DataSource" height="450px" projectStartDate="04/05/2026"
+    projectEndDate="04/10/2026">
+    <e-gantt-taskfields id="TaskID" name="TaskName" startDate="StartDate" duration="Duration" progress="Progress"
+        parentID="ParentID" segments="Segments">
+    </e-gantt-taskfields>
+    <e-gantt-tooltipsettings showTooltip="true" showSegmentTooltip="true">
+    </e-gantt-tooltipsettings>
+</ejs-gantt>

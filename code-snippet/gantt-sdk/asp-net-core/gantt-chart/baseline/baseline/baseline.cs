@@ -1,6 +1,6 @@
 public IActionResult Index()
 {
-    ViewBag.DataSource = ganttData();
+    ViewBag.dataSource = ganttData();
     return View();
 }
 
@@ -34,7 +34,6 @@ public static List<GanttDataSource> ganttData()
             Duration = 4,
             Progress = 50,
             ParentID = 1,
-            Predecessor = "2FS",
             BaselineStartDate = new DateTime(2019, 4, 4),
             BaselineEndDate = new DateTime(2019, 4, 9),
             BaselineDuration = 5
@@ -100,13 +99,11 @@ public class GanttDataSource
     public int TaskID { get; set; }
     public string? TaskName { get; set; }
     public DateTime StartDate { get; set; }
-    public DateTime BaselineStartDate { get; set; }
-    public DateTime BaselineEndDate { get; set; }
+    public DateTime? BaselineStartDate { get; set; }
+    public DateTime? BaselineEndDate { get; set; }
     public int? BaselineDuration { get; set; }
     public DateTime? EndDate { get; set; }
     public int? Duration { get; set; }
     public int? Progress { get; set; }
     public int? ParentID { get; set; }
-    public string? Predecessor { get; set; }
-    public List<int>? Resources { get; set; }
 }

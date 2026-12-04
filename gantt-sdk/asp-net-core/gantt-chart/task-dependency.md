@@ -222,7 +222,5 @@ The following example allows only the Start to Finish (SF) dependency type. This
 {% endtabs %}
 
 >**NOTE**
->
 > By default, all dependency types are allowed when the `allowedDependencyTypes` property is not specified.
->
 > Specifying an empty collection (`allowedDependencyTypes: []`) is equivalent to not defining the `allowedDependencyTypes` property. In both cases, all supported dependency types are allowed. The Gantt processes all supported dependency types during data loading and allows all dependency relationship types to be created or modified during editing operations.

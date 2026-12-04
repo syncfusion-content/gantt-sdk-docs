@@ -22,6 +22,7 @@ The modules that are available in Gantt are as follows.
 | `Reorder` | Inject this module to use reorder feature.|
 | `ExcelExport` | Inject this module to use excel export feature.|
 | `PdfExport`| Inject this module to use PDF export feature.|
+| `IcsExport`| Inject this module to use iCalendar export feature.|
 | [RowDD](https://ej2.syncfusion.com/vue/documentation/api/gantt/rowDD)| Inject this module to use row drag and drop feature.|
 | `Resize`| Inject this module to use resize feature.|
 | [Toolbar](https://ej2.syncfusion.com/vue/documentation/api/gantt#toolbar)| Inject this module to use toolbar feature.|
@@ -32,5 +33,8 @@ The modules that are available in Gantt are as follows.
 | `ColumnMenu`| Inject this module to use column menu feature.|
 | `VirtualScroll`| Inject this module to use virtual scroll feature.|
 | `CriticalPath` | Inject this module to use critical path feature.|
+| `DomVirtualization`| Inject this module to use dom virtualization feature.|
+| `ProgressLine` | Inject this module to use progress line feature.|
+| `SCurve` | Inject this module to display cumulative progress and duration curves.|
 
 These modules should be injected into the Gantt using the **Gantt.Inject** method.

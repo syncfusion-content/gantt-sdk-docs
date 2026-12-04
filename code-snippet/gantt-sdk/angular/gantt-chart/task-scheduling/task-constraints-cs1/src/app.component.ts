@@ -1,9 +1,10 @@
 import { Component, ViewEncapsulation, ViewChild, OnInit} from '@angular/core';
-import { GanttAllModule } from '@syncfusion/ej2-angular-gantt';
+import { GanttAllModule, NotesEditorService } from '@syncfusion/ej2-angular-gantt';
 import { constraintData } from './data';
 
 @Component({
     imports: [GanttAllModule],
+    providers: [NotesEditorService],
     standalone: true,
     selector: 'app-root',
     template:

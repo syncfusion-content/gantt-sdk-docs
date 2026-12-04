@@ -1,0 +1,73 @@
+@Html.EJS().Gantt("GanttContainer")
+    .DataSource((IEnumerable<object>)ViewBag.DataSource)
+    .Height("640px")
+    .TreeColumnIndex(1)
+    .ProjectStartDate("03/30/2025")
+    .ProjectEndDate("05/04/2025")
+    .RowHeight(46)
+    .TaskbarHeight(25)
+    .ToolbarClick("toolbarClick")
+    .TaskFields(ts => ts
+        .Id("TaskID")
+        .Name("TaskName")
+        .ParentID("ParentId")
+        .StartDate("StartDate")
+        .Duration("Duration")
+        .Progress("Progress")
+        .Dependency("Predecessor")
+        .InActiveState("inActive"))
+    .LabelSettings(ls => ls
+        .RightLabel("TaskName"))
+    .SplitterSettings(sp => sp
+        .ColumnIndex(2))
+    .EditSettings(es => es
+        .AllowAdding(true)
+        .AllowEditing(true))
+    .Columns(col =>
+    {
+        col.Field("TaskID")
+            .HeaderText("Task ID")
+            .Visible(false)
+            .Width("90")
+            .Add();
+
+        col.Field("TaskName")
+            .HeaderText("Task Name")
+            .Width("240")
+            .Add();
+
+        col.Field("inActive")
+            .HeaderText("Active Task")
+            .Width("110")
+            .DisplayAsCheckBox(true)
+            .Add();
+
+        col.Field("StartDate")
+            .HeaderText("Start Date")
+            .Format("yMd")
+            .TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right)
+            .Width("120")
+            .Add();
+
+        col.Field("Duration")
+            .HeaderText("Duration")
+            .TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right)
+            .Width("90")
+            .Add();
+
+        col.Field("Progress")
+            .HeaderText("Progress")
+            .TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right)
+            .Width("120")
+            .Add();
+    })
+    .Render()
+
+<script>
+    function toolbarClick(args) {
+        var gantt = document.getElementById("GanttContainer").ej2_instances[0];
+        if (args.item.id === "GanttContainer_pdfexport") {
+            gantt.pdfExport();
+        }
+    }
+</script>
