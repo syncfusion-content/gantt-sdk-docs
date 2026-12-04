@@ -11,11 +11,11 @@ appliesto: UI Component Suite, Gantt SDK
 
 # Localization in .NET MAUI Kanban Board
 
-Localization is the process of translating the application resources into different language for the specific cultures. The [SfKanban](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Kanban.SfKanban.html) can be localized by adding `resource` file. 
+Localization translates application resources for specific cultures. Add resource files to localize [SfKanban](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Kanban.SfKanban.html).
 
-## Setting CurrentUICulture to the application
+## Setting CurrentUICulture for the application
 
-Application culture can be changed by setting `CurrentUICulture.` in `App.xaml.cs` file.
+Application culture can be changed by setting `CurrentUICulture` in the `App.xaml.cs` file.
 
 {% tabs %}
 {% highlight c# tabtitle="App.xaml.cs" hl_lines="1 2 9 15" %}
@@ -46,23 +46,23 @@ public partial class App : Application
 
 N> The required `resx` files with `Build Action` as `EmbeddedResource` (File name should contain culture code) into the `Resources` folder.
 
-## Localize application level
+## Localize the application
 
-To localize the `Kanban` based on `CurrentUICulture` using `resource` files, follow the below steps.
+To localize Kanban based on `CurrentUICulture` using resource files, follow these steps.
 
-   1. Right-click on the `Resources` folder, select `Add` and then `NewItem.`
+   1. Right-click the `Resources` folder, select **Add**, and then select **New Item**.
 
-   2. In Add New Item, select the Resource File option and name the filename as `SfKanban.<culture name>.resx.` For example, give the name as `SfKanban.fr-FR.resx` for French culture.
+   2. In **Add New Item**, select **Resource File** and name the file `SfKanban.<culture name>.resx`. For example, use `SfKanban.fr-FR.resx` for French culture.
 
    3. The culture name indicates the name of the language and country.
 
    ![shows-the-name-of-resource-file-to-be-added-for-maui-Kanban](Localization_images/name_of_resource_file.png)
 
-   4. Now, select `Add` option to add the resource file in **Resources** folder.
+   4. Select **Add** to add the resource file to the **Resources** folder.
 
    ![shows-the-added-resource-file-for-french-language-in-maui-Kanban](Localization_images/shows-the-added-resource-file-for-french-language-in-maui-kanban.png)
 
-   5. Add the Name/Value pair in Resource Designer of `SfKanban.fr-FR.resx` file and change its corresponding value to corresponding culture.
+   5. Add name/value pairs in the resource designer for `SfKanban.fr-FR.resx`, and set the values for the corresponding culture.
 
    ![shows-the-added-resource-file-name-value-pair-in-the-resource-designer-in-maui-kanban](Localization_images/shows-the-added-resource-file-name-value-pair-in-the-resource-designer-in-maui-Kanban.png)
 

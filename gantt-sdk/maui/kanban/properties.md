@@ -8,7 +8,7 @@ documentation: ug
 appliesto: UI Component Suite, Gantt SDK
 ---
 
-# API Reference for .NET MAUI Kanban Board
+# API reference for .NET MAUI Kanban Board
 
 ## Properties
 

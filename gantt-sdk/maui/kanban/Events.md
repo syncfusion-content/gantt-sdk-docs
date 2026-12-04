@@ -12,7 +12,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 ## CardTapped
 
-The [CardTapped](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Kanban.SfKanban.html#Syncfusion_Maui_Kanban_SfKanban_CardTapped) event occurs when the card is tapped. We can get the following details from the `CardTapped` event.
+The [CardTapped](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Kanban.SfKanban.html#Syncfusion_Maui_Kanban_SfKanban_CardTapped) event occurs when a card is tapped. The event arguments provide the following details.
 
 * [Column](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Kanban.KanbanCardTappedEventArgs.html#Syncfusion_Maui_Kanban_KanbanCardTappedEventArgs_Column) - Returns the instance of the column containing the tapped card.
 * [Index](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Kanban.KanbanCardTappedEventArgs.html#Syncfusion_Maui_Kanban_KanbanCardTappedEventArgs_Index) - Returns the index position of the tapped card within its column.
@@ -99,7 +99,7 @@ public class KanbanViewModel
                 Title = "Xamarin - 6",
                 ImageURL = "People_Circle2.png",
                 Category = "Open",
-                Description = "Show the retrived data from the server in grid control",
+                Description = "Show the retrieved data from the server in grid control",
                 IndicatorFill = SolidColorBrush.Red,
                 Tags = new List<string> { "Bug", "Customer", "Breaking Issue" }
             }
