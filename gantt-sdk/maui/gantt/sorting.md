@@ -65,7 +65,7 @@ Content = gantt;
 
 ## Output
 
-![MAUI Gantt sorting](images/sorting/gantt-sorting.png)
+![MAUI Gantt sorting](images/maui-gantt-sorting.png)
 
 ## Sorting by multiple columns
 
@@ -164,7 +164,7 @@ gantt.SortSettings.AllowUnSort = true;
 
 ## Output
 
-![MAUI Gantt multiple sorting](images/sorting/gantt-multi-sorting.png)
+![MAUI Gantt multiple sorting](images/maui-gantt-multi-sorting.png)
 
 ## See also
 

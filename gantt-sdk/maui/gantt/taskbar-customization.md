@@ -115,7 +115,7 @@ Content = gantt;
 
 ## Output
 
-![MAUI Gantt task bar colors](images/taskbar-customization/taskbar-colors.png)
+![MAUI Gantt task bar colors](images/maui-gantt-taskbar-colors.png)
 
 ## Progress indicator
 
@@ -136,10 +136,13 @@ To mark a task as a milestone, map the [Milestone](https://help.syncfusion.com/c
 
 <gantt:SfGantt.GanttTaskFields>
     <gantt:GanttTaskFields Id="Id"
-                           Name="Name"
-                           StartDate="StartDate"
-                           EndDate="EndDate"
-                           Milestone="IsMilestone" />
+                    Name="Name"
+                    StartDate="StartDate"
+                    EndDate="EndDate"
+                    Progress="Progress"
+                    Child="Children"
+                    Dependency="Predecessors"
+                    Milestone="IsMilestone" />
 </gantt:SfGantt.GanttTaskFields>
 
 {% endhighlight %}
@@ -170,7 +173,7 @@ gantt.ConvertToMilestone("12");
 
 ## Output
 
-![MAUI Gantt milestones](images/taskbar-customization/milestones.png)
+![MAUI Gantt milestones](images/maui-gantt-milestones.png)
 
 ## Labels
 
@@ -237,7 +240,7 @@ gantt.LabelSettings = new GanttLabelSettings
 
 ## Output
 
-![MAUI Gantt task bar labels](images/taskbar-customization/labels.png)
+![MAUI Gantt task bar labels](images/maui-gantt-labels.png)
 
 ## Baseline
 
@@ -310,7 +313,7 @@ public class GanttTask
 
 ## Output
 
-![MAUI Gantt baseline](images/taskbar-customization/baseline.png)
+![MAUI Gantt baseline](images/maui-gantt-baseline.png)
 
 ## Row height and task bar height
 

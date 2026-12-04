@@ -85,7 +85,7 @@ gantt.TimelineSettings = new GanttTimelineSettings
 
 ## Output
 
-![MAUI Gantt timeline tiers](images/timeline/gantt-timeline-tiers.png)
+![MAUI Gantt timeline tiers](images/maui-gantt-timeline-tiers.png)
 
 ### Showing a single tier
 
@@ -255,7 +255,7 @@ gantt.TimelineSettings.TimelineTextStyle = new GanttTextStyle
 
 ## Output
 
-![MAUI Gantt timeline appearance](images/timeline/gantt-timeline-appearance.png)
+![MAUI Gantt timeline appearance](images/maui-gantt-timeline-appearance.png)
 
 ## Event markers
 
@@ -321,7 +321,7 @@ public ObservableCollection<GanttEventMarker> Markers { get; } = new ObservableC
 
 ## Output
 
-![MAUI Gantt event markers](images/timeline/gantt-event-markers.png)
+![MAUI Gantt event markers](images/maui-gantt-event-markers.png)
 
 ## Indicators
 
@@ -369,7 +369,7 @@ new GanttTask
     EndDate = new DateTime(2021, 4, 17),
     Indicators = new List<GanttIndicator>
     {
-        new GanttIndicator { Date = new DateTime(2021, 4, 14), Name = "Review" }
+        new GanttIndicator { Date = new DateTime(2021, 4, 4), Name = "Review" }
     }
 }
 
@@ -378,7 +378,7 @@ new GanttTask
 
 ## Output
 
-![MAUI Gantt indicators](images/timeline/gantt-indicators.png)
+![MAUI Gantt indicators](images/maui-gantt-indicators.png)
 
 ## Timeline virtualization
 

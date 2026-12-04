@@ -303,6 +303,10 @@ public class GanttViewModel
     }
 }
 
+## Output
+
+![MAUI Gantt Getting Started](images/maui-gantt-getting-started.png)
+
 {% endhighlight %}
 {% endtabs %}
 

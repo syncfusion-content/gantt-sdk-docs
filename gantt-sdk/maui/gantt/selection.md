@@ -97,7 +97,7 @@ Content = gantt;
 
 ## Output
 
-![MAUI Gantt single selection](images/selection/single-selection.png)
+![MAUI Gantt single selection](images/maui-gantt-single-selection.png)
 
 ## Multiple selection
 
@@ -123,7 +123,7 @@ gantt.GanttSelectionSettings.SelectionMode = TreeGridSelectionMode.Multiple;
 
 ## Output
 
-![MAUI Gantt multiple selection](images/selection/multiple-selection.png)
+![MAUI Gantt multiple selection](images/maui-gantt-multiple-selection.png)
 
 ## Selection unit
 
@@ -273,10 +273,6 @@ public partial class MainPage : ContentPage
 {% endtabs %}
 
 N> The items in `AddedRows` and `RemovedRows` are the task objects bound to the rows. Use a pattern match such as `is GanttTask task` so that other types are ignored safely.
-
-## Output
-
-![MAUI Gantt selection events](images/selection/selection-events.png)
 
 ## See Also
 

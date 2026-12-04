@@ -131,11 +131,6 @@ This page lists the public members of the [SfGantt](https://help.syncfusion.com/
     <td>Gets or sets the event markers, drawn as vertical lines with labels at their days.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnableTimelineVirtualization" aria-label="View EnableTimelineVirtualization property in API reference">EnableTimelineVirtualization</a></td>
-    <td>bool</td>
-    <td>Gets or sets a value indicating whether timeline virtualization is enabled.</td>
-</tr>
-<tr valign="top">
     <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_Columns" aria-label="View Columns property in API reference">Columns</a></td>
     <td>ObservableCollection&lt;GanttColumn&gt;</td>
     <td>Gets the collection of user-defined grid columns.</td>

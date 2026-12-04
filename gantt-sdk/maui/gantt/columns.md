@@ -117,7 +117,7 @@ Content = gantt;
 
 ## Output
 
-![MAUI Gantt custom columns](images/columns/custom-columns.png)
+![MAUI Gantt custom columns](images/maui-gantt-custom-columns.png)
 
 N> The `AutoGenerateColumnsMode` and `TreeGridColumnWidthMode` enumerations belong to the Syncfusion® .NET MAUI TreeGrid, so add `using Syncfusion.Maui.TreeGrid;` to the C# file. The `Columns` collection is a definition surface. It is not updated when the user reorders columns by dragging.
 
@@ -155,58 +155,6 @@ N> `ColumnWidthMode` does not take effect when the column `Width` is set explici
 
 gantt.Columns.Add(new GanttColumn { MappingName = "Name", HeaderText = "Task Name", MinimumWidth = 150, ColumnWidthMode = TreeGridColumnWidthMode.Fill });
 gantt.Columns.Add(new GanttColumn { MappingName = "Id", HeaderText = "ID", Width = 60 });
-
-{% endhighlight %}
-{% endtabs %}
-
-## Column header customization
-
-Use [HeaderText](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.TreeGridColumn.html#Syncfusion_Maui_TreeGrid_TreeGridColumn_HeaderText) to change the header caption and [HeaderTextAlignment](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.TreeGridColumn.html#Syncfusion_Maui_TreeGrid_TreeGridColumn_HeaderTextAlignment) and [CellTextAlignment](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.TreeGridColumn.html#Syncfusion_Maui_TreeGrid_TreeGridColumn_CellTextAlignment) to align the header and the cell text. For a fully custom header, set [HeaderTemplate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.TreeGridColumn.html#Syncfusion_Maui_TreeGrid_TreeGridColumn_HeaderTemplate).
-
-{% tabs %}
-{% highlight xaml tabtitle="MainPage.xaml" %}
-
-<gantt:SfGantt.Columns>
-    <gantt:GanttColumn MappingName="Name" HeaderText="Task Name" HeaderTextAlignment="Start" CellTextAlignment="Start" />
-    <gantt:GanttColumn MappingName="Progress" HeaderText="% Complete" HeaderTextAlignment="Center" CellTextAlignment="Center" />
-    <gantt:GanttColumn MappingName="StartDate" Format="MM/dd/yyyy">
-        <gantt:GanttColumn.HeaderTemplate>
-            <DataTemplate>
-                <Label Text="Starts On" FontAttributes="Bold" VerticalOptions="Center" Padding="8,0" />
-            </DataTemplate>
-        </gantt:GanttColumn.HeaderTemplate>
-    </gantt:GanttColumn>
-</gantt:SfGantt.Columns>
-
-{% endhighlight %}
-{% highlight c# tabtitle="MainPage.xaml.cs" %}
-
-gantt.Columns.Add(new GanttColumn
-{
-    MappingName = "Name",
-    HeaderText = "Task Name",
-    HeaderTextAlignment = TextAlignment.Start,
-    CellTextAlignment = TextAlignment.Start
-});
-gantt.Columns.Add(new GanttColumn
-{
-    MappingName = "Progress",
-    HeaderText = "% Complete",
-    HeaderTextAlignment = TextAlignment.Center,
-    CellTextAlignment = TextAlignment.Center
-});
-gantt.Columns.Add(new GanttColumn
-{
-    MappingName = "StartDate",
-    Format = "MM/dd/yyyy",
-    HeaderTemplate = new DataTemplate(() => new Label
-    {
-        Text = "Starts On",
-        FontAttributes = FontAttributes.Bold,
-        VerticalOptions = LayoutOptions.Center,
-        Padding = new Thickness(8, 0)
-    })
-});
 
 {% endhighlight %}
 {% endtabs %}

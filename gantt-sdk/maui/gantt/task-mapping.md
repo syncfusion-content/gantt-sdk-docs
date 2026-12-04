@@ -201,7 +201,7 @@ public class ProjectViewModel
 
 ## Output
 
-![MAUI Gantt with custom task mapping](images/task-mapping/task-mapping.png)
+![MAUI Gantt with custom task mapping](images/maui-gantt-task-mapping.png)
 
 ## Mapping the duration
 

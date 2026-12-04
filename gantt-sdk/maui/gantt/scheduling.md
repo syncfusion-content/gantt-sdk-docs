@@ -103,11 +103,85 @@ public class GanttTask
 }
 
 {% endhighlight %}
-{% endtabs %}
 
+{% highlight c# tabtitle="GanttViewModel.cs" %}
+
+public class GanttViewModel
+{
+    public IList<GanttTask> Tasks { get; }
+
+    public GanttViewModel()
+    {
+        Tasks = new List<GanttTask>
+        {
+            new GanttTask
+            {
+                Id = 1, Name = "Concept",
+                StartDate = new DateTime(2021, 4, 2), EndDate = new DateTime(2021, 4, 8),
+                Children = new List<GanttTask>
+                {
+                    new GanttTask { Id = 2, Name = "Product usage", StartDate = new DateTime(2021, 4, 2), EndDate = new DateTime(2021, 4, 8), Progress = 30, IsManual =true },
+                    new GanttTask { Id = 3, Name = "Target users", StartDate = new DateTime(2021, 4, 2), EndDate = new DateTime(2021, 4, 4), Progress = 40, IsManual =true },
+                    new GanttTask { Id = 4, Name = "Sketch & notes", StartDate = new DateTime(2021, 4, 5), EndDate = new DateTime(2021, 4, 8), Progress = 30, Predecessors = "2" },
+                    new GanttTask { Id = 5, Name = "Approval", StartDate = new DateTime(2021, 4, 8), EndDate = new DateTime(2021, 4, 8), Predecessors = "3,4" },
+                }
+            },
+            new GanttTask
+            {
+                Id = 6, Name = "Market study",
+                StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 18), Progress = 30,
+                Children = new List<GanttTask>
+                {
+                    new GanttTask
+                    {
+                        Id = 7, Name = "Demand study",
+                        StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 12), Progress = 40,
+                        Children = new List<GanttTask>
+                        {
+                            new GanttTask { Id = 8, Name = "Strengths", StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 12), Progress = 30, Predecessors = "5", IsManual =true },
+                            new GanttTask { Id = 9, Name = "Opportunities", StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 12), Predecessors = "5" },
+                        }
+                    },
+                    new GanttTask { Id = 10, Name = "Competitors", StartDate = new DateTime(2021, 4, 15), EndDate = new DateTime(2021, 4, 18), Progress = 30, Predecessors = "7,8" },
+                    new GanttTask { Id = 11, Name = "Strength test", StartDate = new DateTime(2021, 4, 15), EndDate = new DateTime(2021, 4, 18), Progress = 40, Predecessors = "9" },
+                    new GanttTask { Id = 12, Name = "Research done", StartDate = new DateTime(2021, 4, 18), EndDate = new DateTime(2021, 4, 18), Progress = 30, Predecessors = "10" },
+                }
+            },
+            new GanttTask
+            {
+                Id = 13, Name = "Product design",
+                StartDate = new DateTime(2021, 4, 19), EndDate = new DateTime(2021, 4, 29),
+                Children = new List<GanttTask>
+                {
+                    new GanttTask { Id = 14, Name = "Func design", StartDate = new DateTime(2021, 4, 19), EndDate = new DateTime(2021, 4, 23), Progress = 30, Predecessors = "12", IsManual =true },
+                    new GanttTask { Id = 15, Name = "Quality design", StartDate = new DateTime(2021, 4, 19), EndDate = new DateTime(2021, 4, 23), Progress = 40, Predecessors = "12", IsManual =true },
+                    new GanttTask { Id = 16, Name = "Reliability", StartDate = new DateTime(2021, 4, 24), EndDate = new DateTime(2021, 4, 25), Progress = 30, Predecessors = "15" },
+                    new GanttTask { Id = 17, Name = "Raw materials", StartDate = new DateTime(2021, 4, 24), EndDate = new DateTime(2021, 4, 25), Predecessors = "15" },
+                    new GanttTask
+                    {
+                        Id = 18, Name = "Cost plan",
+                        StartDate = new DateTime(2021, 4, 26), EndDate = new DateTime(2021, 4, 29), Progress = 30, Predecessors = "17",
+                        Children = new List<GanttTask>
+                        {
+                            new GanttTask { Id = 19, Name = "Mfg estimate", StartDate = new DateTime(2021, 4, 26), EndDate = new DateTime(2021, 4, 29), Progress = 40, Predecessors = "17" },
+                            new GanttTask { Id = 20, Name = "Sell estimate", StartDate = new DateTime(2021, 4, 26), EndDate = new DateTime(2021, 4, 29), Progress = 30, Predecessors = "17" },
+                        }
+                    },
+                }
+            },
+            new GanttTask { Id = 21, Name = "Prototype", StartDate = new DateTime(2021, 5, 17), EndDate = new DateTime(2021, 5, 22), Progress = 30, Predecessors = "18" },
+            new GanttTask { Id = 22, Name = "Feedback", StartDate = new DateTime(2021, 5, 17), EndDate = new DateTime(2021, 5, 22), Predecessors = "21SS" },
+            new GanttTask { Id = 23, Name = "Launch", StartDate = new DateTime(2021, 5, 23), EndDate = new DateTime(2021, 5, 23), Predecessors = "21,22"},
+        };
+    }
+}
+
+{% endhighlight %}
+
+{% endtabs %}
 ## Output
 
-![MAUI Gantt scheduling mode](images/scheduling/gantt-scheduling-mode.png)
+![MAUI Gantt scheduling mode](images/maui-gantt-scheduling-mode.png)
 
 N> By default, the Gantt calculates the missing value among the start date, end date and duration of a task from the other two. Set the [AutoCalculateDateScheduling](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoCalculateDateScheduling) property to `false` to use the values of the data source as they are.
 
@@ -125,17 +199,8 @@ The [WorkWeek](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt
              xmlns:sys="clr-namespace:System;assembly=System.Runtime"
              xmlns:gantt="clr-namespace:Syncfusion.Maui.Gantt;assembly=Syncfusion.Maui.Gantt"
              x:Class="YourAppNamespace.MainPage">
-    <gantt:SfGantt DataSource="{Binding Tasks}">
-        <gantt:SfGantt.WorkWeek>
-            <x:Array Type="{x:Type sys:DayOfWeek}">
-                <sys:DayOfWeek>Monday</sys:DayOfWeek>
-                <sys:DayOfWeek>Tuesday</sys:DayOfWeek>
-                <sys:DayOfWeek>Wednesday</sys:DayOfWeek>
-                <sys:DayOfWeek>Thursday</sys:DayOfWeek>
-                <sys:DayOfWeek>Friday</sys:DayOfWeek>
-                <sys:DayOfWeek>Saturday</sys:DayOfWeek>
-            </x:Array>
-        </gantt:SfGantt.WorkWeek>
+    <gantt:SfGantt DataSource="{Binding Tasks}"
+                   HighlightWeekends="True">
     </gantt:SfGantt>
 </ContentPage>
 
@@ -157,7 +222,7 @@ gantt.WorkWeek = new List<DayOfWeek>
 
 ## Output
 
-![MAUI Gantt work week](images/scheduling/gantt-work-week.png)
+![MAUI Gantt work week](images/maui-gantt-work-week.png)
 
 ## Working hours
 
@@ -216,7 +281,7 @@ To change the color of the highlighted days, set the [NonWorkingDayBackground](h
 
 ## Output
 
-![MAUI Gantt weekends](images/scheduling/gantt-weekends.png)
+![MAUI Gantt weekends](images/maui-gantt-weekends.png)
 
 ## Holidays
 
@@ -234,8 +299,8 @@ The [Holidays](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt
 <gantt:SfGantt DataSource="{Binding Tasks}"
                TaskMode="Auto">
     <gantt:SfGantt.Holidays>
-        <gantt:GanttHoliday From="2024-02-19" To="2024-02-19" Label="Presidents Day" />
-        <gantt:GanttHoliday From="2024-04-15" To="2024-04-17" Label="Spring break" />
+        <gantt:GanttHoliday From="2021-02-19" To="2021-02-19" Label="Presidents Day" />
+        <gantt:GanttHoliday From="2021-04-15" To="2021-04-17" Label="Spring break" />
     </gantt:SfGantt.Holidays>
 </gantt:SfGantt>
 
@@ -244,8 +309,8 @@ The [Holidays](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt
 
 gantt.Holidays = new ObservableCollection<GanttHoliday>
 {
-    new GanttHoliday { From = new DateTime(2024, 2, 19), To = new DateTime(2024, 2, 19), Label = "Presidents Day" },
-    new GanttHoliday { From = new DateTime(2024, 4, 15), To = new DateTime(2024, 4, 17), Label = "Spring break" }
+    new GanttHoliday { From = new DateTime(2021, 2, 19), To = new DateTime(2021, 2, 19), Label = "Presidents Day" },
+    new GanttHoliday { From = new DateTime(2021, 4, 15), To = new DateTime(2021, 4, 17), Label = "Spring break" }
 };
 
 {% endhighlight %}
@@ -255,7 +320,7 @@ The [ShowHolidays](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfG
 
 ## Output
 
-![MAUI Gantt holidays](images/scheduling/gantt-holidays.png)
+![MAUI Gantt holidays](images/maui-gantt-holidays.png)
 
 ## See also
 

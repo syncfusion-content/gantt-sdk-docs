@@ -79,7 +79,7 @@ Content = gantt;
 
 ## Output
 
-![MAUI Gantt bound to a hierarchical collection](images/data-binding/hierarchical-data-binding.png)
+![MAUI Gantt bound to a hierarchical collection](images/maui-gantt-hierarchical-data-binding.png)
 
 ## Binding a flat collection
 
@@ -171,7 +171,7 @@ public class FlatViewModel
 
 ## Output
 
-![MAUI Gantt bound to a flat collection](images/data-binding/flat-data-binding.png)
+![MAUI Gantt bound to a flat collection](images/maui-gantt-flat-data-binding.png)
 
 ## Binding an ObservableCollection
 
@@ -304,7 +304,7 @@ public class ObservableGanttViewModel
 
 ## Output
 
-![MAUI Gantt bound with MVVM and ObservableCollection](images/data-binding/mvvm-data-binding.png)
+![MAUI Gantt bound with MVVM and ObservableCollection](images/maui-gantt-mvvm-data-binding.png)
 
 ## Refreshing the Gantt
 

@@ -1589,10 +1589,6 @@ private void OnSplitterResized(object? sender, GridSplitterResizeEndedEventArgs 
 {% endhighlight %}
 {% endtabs %}
 
-## Output
-
-![MAUI Gantt events](images/events/gantt-events.png)
-
 ## See also
 
 * [Properties](https://help.syncfusion.com/gantt-sdk/maui/gantt/properties)

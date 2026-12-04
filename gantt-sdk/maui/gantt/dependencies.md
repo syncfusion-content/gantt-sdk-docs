@@ -65,10 +65,6 @@ Content = gantt;
 {% endhighlight %}
 {% endtabs %}
 
-## Output
-
-![MAUI Gantt dependencies](images/dependencies/gantt-dependencies.png)
-
 ## Dependency types
 
 Add the dependency type after the task id. When you do not add a type, the Gantt uses `FS`. The [GanttDependencyType](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyType.html) enumeration lists the supported types.
@@ -163,7 +159,7 @@ gantt.ConnectorLineWidth = 2;
 
 ## Output
 
-![MAUI Gantt connector line customization](images/dependencies/gantt-connector-lines.png)
+![MAUI Gantt connector line customization](images/maui-gantt-connector-lines.png)
 
 ## Allowed dependency types
 
