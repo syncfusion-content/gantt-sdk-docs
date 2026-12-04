@@ -1,0 +1,11 @@
+<ejs-gantt id="Gantt" dataSource="ViewBag.dataSource" height="450px" projectStartDate="04/05/2026" projectEndDate="04/30/2026" allowIcsExport="true" toolbar="@(new List<string>() { "IcsExport" })" toolbarClick="toolbarClick">
+    <e-gantt-taskfields id="TaskID" name="TaskName" startDate="StartDate" duration="Duration" parentID="ParentID">
+    </e-gantt-taskfields>
+</ejs-gantt>
+<script>
+    function toolbarClick(args) {
+        if (args.item.id === "Gantt_icsexport") {
+            document.getElementById("Gantt").ej2_instances[0].icsExport();
+        }
+    }
+</script>

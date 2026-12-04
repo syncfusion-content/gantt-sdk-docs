@@ -1,5 +1,5 @@
 import { Component, ViewEncapsulation, OnInit, ViewChild } from '@angular/core';
-import { GanttComponent, ToolbarItem,  SelectionSettingsModel,ActionBeginArgs, ActionCompleteArgs, GanttModule, EditService, SelectionService, ToolbarService } from '@syncfusion/ej2-angular-gantt';
+import { GanttComponent, ToolbarItem,  SelectionSettingsModel,ActionBeginArgs, ActionCompleteArgs, GanttModule, EditService, SelectionService, ToolbarService, NotesEditorService } from '@syncfusion/ej2-angular-gantt';
 import { CheckBox } from "@syncfusion/ej2-buttons";
 import { TextBox, NumericTextBox, MaskedTextBox } from "@syncfusion/ej2-inputs";
 import { DatePicker, DateTimePicker } from "@syncfusion/ej2-calendars";
@@ -8,7 +8,7 @@ import { editingData } from './data';
 
 @Component({
   imports: [GanttModule],
-  providers: [EditService, SelectionService, ToolbarService],
+  providers: [EditService, SelectionService, ToolbarService, NotesEditorService],
   standalone: true,
   selector: 'app-root',
   template:

@@ -359,7 +359,7 @@ This feature aggregates child progress in parent taskbars, updating dynamically 
 
 ## Enable taskbar drawing
 
-To allow users to draw a new taskbar directly in the chart timeline, set [editSettings.allowTaskbarDraw](https://ej2.syncfusion.com/angular/documentation/api/gantt/editSettings#allowtaskbardraw) to **true**. Taskbar drawing is useful for creating unscheduled tasks interactively; enable [allowUnscheduledTasks](https://ej2.syncfusion.com/angular/documentation/api/gantt#allowunscheduledtasks) when the task can initially lack a complete schedule.
+To enable new taskbars to be drawn directly in the chart timeline, set [editSettings.allowTaskbarDraw](https://ej2.syncfusion.com/angular/documentation/api/gantt/editSettings#allowtaskbardraw) to **true**. Taskbar drawing is useful for creating unscheduled tasks interactively; enable [allowUnscheduledTasks](https://ej2.syncfusion.com/angular/documentation/api/gantt#allowunscheduledtasks) when the task can initially lack a complete schedule.
 
 ```html
 <ejs-gantt
@@ -418,9 +418,27 @@ The following example enables tooltips:
 
 Tooltips display on hover, with touch-and-hold support for mobile via the tooltip popup.
 
+### Segment Tooltip
+
+The segment tooltip can be displayed by enabling [tooltipSettings.showTooltip](https://ej2.syncfusion.com/angular/documentation/api/gantt/tooltipSettings#showtooltip) and setting [tooltipSettings.showSegmentTooltip](https://ej2.syncfusion.com/angular/documentation/api/gantt/tooltipSettings#showsegmenttooltip) to **true**. When enabled, individual tooltips are shown for each segment of a split task, providing segment-specific task information. Segment-specific details are displayed when hovering over a task segment, while task-level details are displayed when hovering over the gap between segments.
+By default `showSegmentTooltip` value will be **false**.
+
+The following example configures segment-specific tooltips for a task with multiple segments:
+
+{% tabs %}
+{% highlight ts tabtitle="app.component.ts" %}
+{% include code-snippet/gantt-sdk/angular/gantt-chart/segmentTooltip-cs1/src/app.component.ts %}
+{% endhighlight %}
+{% highlight ts tabtitle="main.ts" %}
+{% include code-snippet/gantt-sdk/angular/gantt-chart/segmentTooltip-cs1/src/main.ts %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/samples/gantt-sdk/angular/gantt-chart/segmentTooltip-cs1" %}
+
 ### Disable taskbar tooltip
 
-You can disable the taskbar tooltip using the [beforeTooltipRender](https://ej2.syncfusion.com/angular/documentation/gantt/events#beforetooltiprender) event by setting `args.cancel` to **true**.
+The taskbar tooltip can be disabled using the [beforeTooltipRender](https://ej2.syncfusion.com/angular/documentation/gantt/events#beforetooltiprender) event by setting `args.cancel` to **true**.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -437,7 +455,7 @@ You can disable the taskbar tooltip using the [beforeTooltipRender](https://ej2.
 
 ## Customize tooltip templates
 
-You can customize the following tooltip types in the Gantt chart using the [tooltipSettings](https://ej2.syncfusion.com/angular/documentation/api/gantt/tooltipSettings) configuration:
+The following tooltip types in the Gantt chart can be customized using the [tooltipSettings](https://ej2.syncfusion.com/angular/documentation/api/gantt/tooltipSettings) configuration:
 
 ### Taskbar tooltip
 
