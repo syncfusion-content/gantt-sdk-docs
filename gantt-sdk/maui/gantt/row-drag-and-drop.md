@@ -79,7 +79,7 @@ Content = gantt;
 
 ## Output
 
-![MAUI Gantt row drag and drop](images/row-drag-and-drop/gantt-row-drag-and-drop.png)
+![MAUI Gantt row drag and drop](images/maui-gantt-row-drag-and-drop.gif)
 
 ## Row drag and drop events
 

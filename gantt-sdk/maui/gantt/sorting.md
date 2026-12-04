@@ -162,10 +162,6 @@ gantt.SortSettings.AllowUnSort = true;
 {% endhighlight %}
 {% endtabs %}
 
-## Output
-
-![MAUI Gantt multiple sorting](images/maui-gantt-multi-sorting.png)
-
 ## See also
 
 * [Columns](https://help.syncfusion.com/gantt-sdk/maui/gantt/columns)

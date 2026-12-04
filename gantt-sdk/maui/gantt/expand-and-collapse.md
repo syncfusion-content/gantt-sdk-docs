@@ -65,7 +65,7 @@ Content = gantt;
 
 ## Output
 
-![MAUI Gantt collapsed parent tasks](images/expand-and-collapse/maui-gantt-collapsed-tasks.png)
+![MAUI Gantt collapsed parent tasks](images/maui-gantt-collapsed-tasks.png)
 
 ## Expanding and collapsing all tasks
 

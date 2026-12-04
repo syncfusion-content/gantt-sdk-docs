@@ -102,7 +102,7 @@ Content = gantt;
 
 ## Output
 
-![MAUI Gantt editing](images/maui-gantt-editing.png)
+![MAUI Gantt editing](images/maui-gantt-editing.gif)
 
 ## Editing in the grid
 
@@ -296,7 +296,7 @@ gantt.Toolbar = new ObservableCollection<object>
 
 ## Output
 
-![MAUI Gantt toolbar](images/editing/maui-gantt-toolbar.png)
+![MAUI Gantt toolbar](images/maui-gantt-toolbar.gif)
 
 To disable built-in toolbar items without removing them, call [EnableItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnableItems) with the [GanttToolbarItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html) values. A disabled item stays visible but cannot be tapped.
 

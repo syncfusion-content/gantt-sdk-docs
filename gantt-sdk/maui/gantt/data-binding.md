@@ -304,7 +304,7 @@ public class ObservableGanttViewModel
 
 ## Output
 
-![MAUI Gantt bound with MVVM and ObservableCollection](images/maui-gantt-mvvm-data-binding.png)
+![MAUI Gantt bound with MVVM and ObservableCollection](images/maui-gantt-mvvm-data-binding.gif)
 
 ## Refreshing the Gantt
 
