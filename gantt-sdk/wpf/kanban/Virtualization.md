@@ -61,27 +61,18 @@ this.kanban.EnableVirtualization = true;
 this.kanban.EnableVirtualization = false;
 
 {% endhighlight %}
-{% highlight c# tabtitle="CardDetails.cs" %}
 
-public class CardDetails
-{
-    public string Title { get; set; }
-    public string Description { get; set; }
-    public string Category { get; set; }
-}
-
-{% endhighlight %}
 {% highlight c# tabtitle="ViewModel.cs" %}
 
 public class ViewModel
 {
     public ViewModel()
     {
-        this.Cards = new ObservableCollection<CardDetails>();
+        this.Cards = new ObservableCollection<KanbanModel>();
 
         for (int i = 1; i <= 5000; i++)
         {
-            this.Cards.Add(new CardDetails()
+            this.Cards.Add(new KanbanModel()
             {
                 Title = "Task - " + i,
                 Description = "Description of task " + i + ".",
@@ -90,7 +81,7 @@ public class ViewModel
         }
     }
 
-    public ObservableCollection<CardDetails> Cards { get; set; }
+    public ObservableCollection<KanbanModel> Cards { get; set; }
 }
 
 {% endhighlight %}
@@ -98,7 +89,7 @@ public class ViewModel
 
 ## Output
 
-SfKanban_images/virtualization/virtualization-in-wpf-kanban.png
+![WPF Kanban Virtualization](SfKanban_images/virtualization-in-wpf-kanban.gif)
 
 ## Virtualization behavior
 

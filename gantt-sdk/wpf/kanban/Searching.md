@@ -73,35 +73,23 @@ private void OnSearchTextChanged(object sender, TextChangedEventArgs e)
 }
 
 {% endhighlight %}
-{% highlight c# tabtitle="CardDetails.cs" %}
-
-public class CardDetails
-{
-    public string Title { get; set; }
-    public string Description { get; set; }
-    public string Category { get; set; }
-    public string Assignee { get; set; }
-    public List<string> Tags { get; set; } = new List<string>();
-}
-
-{% endhighlight %}
 {% highlight c# tabtitle="ViewModel.cs" %}
 
 public class ViewModel
 {
     public ViewModel()
     {
-        this.Cards = new ObservableCollection<CardDetails>()
-        {
-            new CardDetails() { Title = "Login page crash", Description = "Fix the crash on the login page.", Category = "Open", Assignee = "Nancy", Tags = new List<string> { "Bug", "UI" } },
-            new CardDetails() { Title = "Payment API", Description = "Integrate the payment gateway API.", Category = "In Progress", Assignee = "Andrew", Tags = new List<string> { "Feature", "API" } },
-            new CardDetails() { Title = "Report export", Description = "Export the report to PDF format.", Category = "In Progress", Assignee = "Nancy", Tags = new List<string> { "Feature" } },
-            new CardDetails() { Title = "Slow dashboard", Description = "Analyze the dashboard loading bug.", Category = "Open", Assignee = "Janet", Tags = new List<string> { "Bug", "Performance" } },
-            new CardDetails() { Title = "Release notes", Description = "Prepare the notes for the release.", Category = "Done", Assignee = "Andrew", Tags = new List<string> { "Docs" } },
-        };
+        this.Cards = new ObservableCollection<KanbanModel>()
+    {
+        new KanbanModel() { Title = "Login page crash", Description = "Fix the crash on the login page.", Category = "Open", Assignee = "Nancy", Tags = new string[] { "Bug", "UI" } },
+        new KanbanModel() { Title = "Payment API", Description = "Integrate the payment gateway API.", Category = "In Progress", Assignee = "Andrew", Tags = new string[] { "Feature", "API" } },
+        new KanbanModel() { Title = "Report export", Description = "Export the report to PDF format.", Category = "In Progress", Assignee = "Nancy", Tags = new string[] { "Feature" } },
+        new KanbanModel() { Title = "Slow dashboard", Description = "Analyze the dashboard loading bug.", Category = "Open", Assignee = "Janet", Tags = new string[] { "Bug", "Performance" } },
+        new KanbanModel() { Title = "Release notes", Description = "Prepare the notes for the release.", Category = "Done", Assignee = "Andrew", Tags = new string[] { "Docs" } },
+    };
     }
 
-    public ObservableCollection<CardDetails> Cards { get; set; }
+    public ObservableCollection<KanbanModel> Cards { get; set; }
 }
 
 {% endhighlight %}
@@ -109,7 +97,7 @@ public class ViewModel
 
 ## Output
 
-SfKanban_images/searching/searching-in-wpf-kanban.png
+![WPF Kanban Searching](SfKanban_images/searching-in-wpf-kanban.gif)
 
 ## Search programmatically
 

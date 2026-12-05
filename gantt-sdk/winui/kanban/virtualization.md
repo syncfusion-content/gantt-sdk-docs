@@ -40,11 +40,11 @@ TODO_API_URL
                  ItemsSource="{Binding Cards}"
                  ColumnMappingPath="Category"
                  AutoGenerateColumns="False">
-    <kanban:KanbanColumn Title="Open"
+    <kanban:KanbanColumn HeaderText="Open"
                          Categories="Open"/>
-    <kanban:KanbanColumn Title="In Progress"
+    <kanban:KanbanColumn HeaderText="In Progress"
                          Categories="In Progress"/>
-    <kanban:KanbanColumn Title="Done"
+    <kanban:KanbanColumn HeaderText="Done"
                          Categories="Done"/>
     <kanban:SfKanban.DataContext>
         <local:ViewModel/>
@@ -61,27 +61,18 @@ this.kanban.EnableVirtualization = true;
 this.kanban.EnableVirtualization = false;
 
 {% endhighlight %}
-{% highlight c# tabtitle="CardDetails.cs" %}
 
-public class CardDetails
-{
-    public string? Title { get; set; }
-    public string? Description { get; set; }
-    public string? Category { get; set; }
-}
-
-{% endhighlight %}
 {% highlight c# tabtitle="ViewModel.cs" %}
 
 public class ViewModel
 {
     public ViewModel()
     {
-        this.Cards = new ObservableCollection<CardDetails>();
+        this.Cards = new ObservableCollection<KanbanModel>();
 
-        for (int i = 1; i <= 5000; i++)
+        for (int i = 1; i <= 200; i++)
         {
-            this.Cards.Add(new CardDetails()
+            this.Cards.Add(new KanbanModel()
             {
                 Title = "Task - " + i,
                 Description = "Description of task " + i + ".",
@@ -90,7 +81,7 @@ public class ViewModel
         }
     }
 
-    public ObservableCollection<CardDetails> Cards { get; set; }
+    public ObservableCollection<KanbanModel> Cards { get; set; }
 }
 
 {% endhighlight %}
@@ -98,7 +89,7 @@ public class ViewModel
 
 ## Output
 
-images/virtualization/virtualization-in-winui-kanban.png
+![WinUI Kanban Virtualization](images/virtualization/virtualization-in-winui-kanban.gif)
 
 ## Virtualization behavior
 
