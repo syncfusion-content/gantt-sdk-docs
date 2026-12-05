@@ -14,19 +14,19 @@ The Syncfusion® [.NET MAUI Kanban](https://www.syncfusion.com/gantt-sdk/maui-ka
 
 ![.NET MAUI kanban overview ](images/overview/kanban-overview.png)
 
-## Business use cases
+## Use cases
 
 - Project management applications that require visual tracking of tasks across multiple workflow stages.
 - Agile development tools that support Kanban-based planning and task organization.
 - Business workflow systems that manage process stages such as pending, in progress, and completed.
 - Team collaboration applications that require clear visibility of task status and progress.
 
-## Key features
+## Key capabilities
 
-- **Workflow visualization support** allows representing tasks across different stages for better visibility and tracking.
-- **Work-in-progress (WIP) control** allows limiting the number of items in each stage to improve efficiency.
-- **Workflow transition management** allows controlling how tasks move between different stages of the process.
-- **High-level customization support** allows configuring layout, appearance, and behavior to match application needs.
+- Workflow visualization: Represent tasks across stages for clear progress tracking.
+- Work-in-progress limits: Limit the number of items in each stage.
+- Workflow transitions: Control how cards move between stages.
+- Customization: Configure the layout, appearance, and behavior.
 
 ## Globalization
 
@@ -65,11 +65,11 @@ The following table summarizes the globalization support available in this contr
 </tr>
 <tr>
 <td><a href="/maui/kanban-board/overview" aria-label="MAUI Kanban Board Control overview">Kanban Board</a></td>
+<td align="center"><img src="../Images/full-support.svg" alt="Full support" width="16" /></td>
 <td align="center"><img src="../Images/full-support.svg" alt="full-support" width="16" /></td>
-<td align="center"><img src="../Images/full-support.svg" alt="full-support" width="16" /></td>
-<td align="center"><img src="../Images/not-applicable.svg" alt="not-applicable" width="16" /></td>
-<td align="center"><img src="../Images/not-applicable.svg" alt="not-applicable" width="16" /></td>
-<td align="center"><img src="../Images/not-applicable.svg" alt="not-applicable" width="16" /></td>
+<td align="center"><img src="../Images/not-applicable.svg" alt="Not applicable" width="16" /></td>
+<td align="center"><img src="../Images/not-applicable.svg" alt="Not applicable" width="16" /></td>
+<td align="center"><img src="../Images/not-applicable.svg" alt="Not applicable" width="16" /></td>
 </tr> 
 </table>
 
@@ -79,7 +79,7 @@ The following table summarizes the globalization support available in this contr
 - [ListView](https://help.syncfusion.com/maui/listview/overview) for displaying task lists in scrollable layouts.
 - [Scheduler](https://help.syncfusion.com/maui/scheduler/overview) for managing timelines and scheduling tasks.
 
-## See Also
+## See also
 
 - [Getting Started](https://help.syncfusion.com/maui/kanban-board/getting-started) shows a step‑by‑step guide to begin using the Kanban Board control.
 - [Columns](https://help.syncfusion.com/maui/kanban-board/column) explains how to configure workflow stages and columns.
