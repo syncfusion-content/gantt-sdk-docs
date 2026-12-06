@@ -108,17 +108,17 @@ public class ViewModel
 {
     public ViewModel()
     {
-        this.Cards = new ObservableCollection<CardDetails>()
+        this.Cards = new ObservableCollection<KanbanModel>()
         {
-            new CardDetails() { Title = "Login page crash", Description = "Fix the crash on the login page.", Category = "Open", Assignee = "Nancy", Tags = new List<string> { "Bug", "UI" } },
-            new CardDetails() { Title = "Payment API", Description = "Integrate the payment gateway API.", Category = "In Progress", Assignee = "Andrew", Tags = new List<string> { "Feature", "API" } },
-            new CardDetails() { Title = "Report export", Description = "Export the report to PDF format.", Category = "In Progress", Assignee = "Nancy", Tags = new List<string> { "Feature" } },
-            new CardDetails() { Title = "Slow dashboard", Description = "Analyze the dashboard loading bug.", Category = "Open", Assignee = "Janet", Tags = new List<string> { "Bug", "Performance" } },
-            new CardDetails() { Title = "Release notes", Description = "Prepare the notes for the release.", Category = "Done", Assignee = "Andrew", Tags = new List<string> { "Docs" } },
+            new KanbanModel() { Title = "Login page crash", Description = "Fix the crash on the login page.", Category = "Open", Assignee = "Nancy", Tags = new string[] { "Bug", "UI" } },
+            new KanbanModel() { Title = "Payment API", Description = "Integrate the payment gateway API.", Category = "In Progress", Assignee = "Andrew", Tags = new string[] { "Feature", "API" } },
+            new KanbanModel() { Title = "Report export", Description = "Export the report to PDF format.", Category = "In Progress", Assignee = "Nancy", Tags = new string[] { "Feature" } },
+            new KanbanModel() { Title = "Slow dashboard", Description = "Analyze the dashboard loading bug.", Category = "Open", Assignee = "Janet", Tags = new string[] { "Bug", "Performance" } },
+            new KanbanModel() { Title = "Release notes", Description = "Prepare the notes for the release.", Category = "Done", Assignee = "Andrew", Tags = new string[] { "Docs" } },
         };
     }
 
-    public ObservableCollection<CardDetails> Cards { get; set; }
+    public ObservableCollection<KanbanModel> Cards { get; set; }
 }
 
 {% endhighlight %}
