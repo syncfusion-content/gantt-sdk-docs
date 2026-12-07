@@ -311,6 +311,6 @@ public class GanttViewModel
 {% endtabs %}
 
 <!-- TODO: Add the Getting Started screenshot captured from the Sample Browser Gantt > Getting Started > Overview sample. -->
-![.NET MAUI Gantt with hierarchy, progress, milestones and dependencies](images/getting-started/gantt-getting-started.png)
+<!-- ![.NET MAUI Gantt with hierarchy, progress, milestones and dependencies](images/getting-started/gantt-getting-started.png) -->
 
 <!-- TODO: Add the link to the Gantt Getting Started sample on GitHub once the sample repository is published. -->
