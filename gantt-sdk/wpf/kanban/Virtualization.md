@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Virtualization in WPF Kanban Board | Syncfusion<sup>®</sup>
-description: Learn about Layout Virtualization support in Syncfusion<sup>®</sup> WPF Kanban Board and how the EnableVirtualization property improves performance with a large number of cards.
+description: Learn how layout virtualization in the Syncfusion® WPF Kanban Board improves performance when displaying many cards.
 platform: gantt-sdk
 control: SfKanban
 documentation: ug

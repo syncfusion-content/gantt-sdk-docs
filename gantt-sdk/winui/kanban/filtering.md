@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Filtering in WinUI Kanban Board | Syncfusion<sup>®</sup>
-description: Learn about Filtering support in Syncfusion<sup>®</sup> WinUI Kanban Board, including KanbanFilterCriteria, the Filters collection, match modes, and the ClearFilters method.
+description: Learn how to filter cards in the Syncfusion® WinUI Kanban Board using KanbanFilterCriteria, Filters, match modes, and ClearFilters.
 platform: gantt-sdk
 control: SfKanban
 documentation: ug

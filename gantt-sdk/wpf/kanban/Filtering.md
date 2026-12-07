@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Filtering in WPF Kanban Board | Syncfusion<sup>®</sup>
-description: Learn about Filtering support in Syncfusion<sup>®</sup> WPF Kanban Board, including KanbanFilterCriteria, the Filters collection, match modes, and the ClearFilters method.
+description: Learn how to filter cards in the Syncfusion® WPF Kanban Board using KanbanFilterCriteria, Filters, match modes, and ClearFilters.
 platform: gantt-sdk
 control: SfKanban
 documentation: ug
@@ -126,7 +126,7 @@ public class ViewModel
 
 ## Output
 
-SfKanban_images/filtering/filtering-in-wpf-kanban.png
+![WPF Kanban Filtering](SfKanban_images/filtering-in-wpf-kanban.gif)
 
 ## Multiple filters
 
