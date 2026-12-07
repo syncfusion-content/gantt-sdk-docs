@@ -14,7 +14,7 @@ The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.
 
 N> Row drag and drop changes only the hierarchy and the order of the rows. The dates, the progress and the predecessors of the tasks are not edited.
 
-The samples on this page use the `GanttTask` and `GanttViewModel` classes created in [Getting Started](https://help.syncfusion.com/gantt-sdk/maui/gantt/getting-started).
+The samples on this page use the `GanttTask` and `GanttViewModel` classes created in Getting Started.
 
 ## Enabling row drag and drop
 
@@ -92,18 +92,18 @@ The following events belong to the [GanttEvents](https://help.syncfusion.com/cr/
 <th>Description</th>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDragStarting">RowDragStarting</a></td>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDragStartingEventArgs.html">RowDragStartingEventArgs</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDragStarting" aria-label="RowDragStarting">RowDragStarting</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDragStartingEventArgs.html" aria-label="RowDragStartingEventArgs">RowDragStartingEventArgs</a></td>
 <td>Occurs before a row drag begins. Set <code>Cancel</code> to <code>true</code> to cancel the drag.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDropping">RowDropping</a></td>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDroppingEventArgs.html">RowDroppingEventArgs</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDropping" aria-label="RowDropping">RowDropping</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDroppingEventArgs.html" aria-label="RowDroppingEventArgs">RowDroppingEventArgs</a></td>
 <td>Occurs before a drop is committed. Set <code>Cancel</code> to <code>true</code> to cancel the drop and keep the hierarchy unchanged.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDropped">RowDropped</a></td>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDroppedEventArgs.html">RowDroppedEventArgs</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDropped" aria-label="RowDropped">RowDropped</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDroppedEventArgs.html" aria-label="RowDroppedEventArgs">RowDroppedEventArgs</a></td>
 <td>Occurs after the hierarchy, the grid and the chart are synchronized.</td>
 </tr>
 </table>
@@ -200,6 +200,6 @@ private void OnRowDropped(object? sender, RowDroppedEventArgs e)
 
 ## See also
 
-* [Data Binding](https://help.syncfusion.com/gantt-sdk/maui/gantt/data-binding)
-* [Expand and Collapse](https://help.syncfusion.com/gantt-sdk/maui/gantt/expand-and-collapse)
-* [Events](https://help.syncfusion.com/gantt-sdk/maui/gantt/events)
+* Data Binding
+* Expand and Collapse
+* Events

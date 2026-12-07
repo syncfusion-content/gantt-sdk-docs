@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Task Mapping in .NET MAUI Gantt | Syncfusion
-description: Learn how to map custom data properties to Gantt task fields such as id, name, dates, duration, progress, children and dependencies in Syncfusion® .NET MAUI Gantt.
+description: Learn how to map custom data properties to Gantt task fields such as id, name, dates, duration, progress and dependencies in Syncfusion® .NET MAUI Gantt.
 platform: gantt-sdk
 control: Gantt
 documentation: ug
@@ -24,59 +24,59 @@ The following table lists the properties of `GanttTaskFields`.
 <th>Description</th>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Id">Id</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Id" aria-label="Id">Id</a></td>
 <td>Unique identifier of the task. Predecessors refer to this value.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Name">Name</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Name" aria-label="Name">Name</a></td>
 <td>Name of the task.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_StartDate">StartDate</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_StartDate" aria-label="StartDate">StartDate</a></td>
 <td>Start date of the task.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_EndDate">EndDate</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_EndDate" aria-label="EndDate">EndDate</a></td>
 <td>End date of the task.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Duration">Duration</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Duration" aria-label="Duration">Duration</a></td>
 <td>Duration of the task.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Progress">Progress</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Progress" aria-label="Progress">Progress</a></td>
 <td>Completion percentage of the task, from 0 to 100.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Child">Child</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Child" aria-label="Child">Child</a></td>
 <td>Collection of child tasks of the task. Used to build a nested hierarchy.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_ParentId">ParentId</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_ParentId" aria-label="ParentId">ParentId</a></td>
 <td>Id of the parent task. Used to build the hierarchy from a flat collection.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Dependency">Dependency</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Dependency" aria-label="Dependency">Dependency</a></td>
 <td>Predecessor text of the task. For example, <code>"4FS+2D,5SS"</code>.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Milestone">Milestone</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Milestone" aria-label="Milestone">Milestone</a></td>
 <td>Boolean value that marks the task as a milestone. A milestone is drawn as a diamond at the task start date.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Manual">Manual</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Manual" aria-label="Manual">Manual</a></td>
 <td>Boolean value that marks the task as manually scheduled.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_BaseLineStartDate">BaseLineStartDate</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_BaseLineStartDate" aria-label="BaseLineStartDate">BaseLineStartDate</a></td>
 <td>Baseline start date of the task.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_BaseLineEndDate">BaseLineEndDate</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_BaseLineEndDate" aria-label="BaseLineEndDate">BaseLineEndDate</a></td>
 <td>Baseline end date of the task.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Indicators">Indicators</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Indicators" aria-label="Indicators">Indicators</a></td>
 <td>Collection of indicators of the task.</td>
 </tr>
 </table>
@@ -241,7 +241,7 @@ gantt.DataSource = viewModel.Tasks;
 {% endhighlight %}
 {% endtabs %}
 
-N> The task class used here needs a `Duration` property (for example, a `double`) in addition to the properties used in [Getting Started](https://help.syncfusion.com/gantt-sdk/maui/gantt/getting-started).
+N> The task class used here needs a `Duration` property (for example, a `double`) in addition to the properties used in Getting Started.
 
 ## Changing the mapping at run time
 
@@ -257,5 +257,5 @@ gantt.GanttTaskFields.Name = "Title";
 
 ## See Also
 
-* [Data Binding](https://help.syncfusion.com/gantt-sdk/maui/gantt/data-binding) explains hierarchical, flat and observable bindings.
-* [Taskbar Customization](https://help.syncfusion.com/gantt-sdk/maui/gantt/taskbar-customization) explains milestones, labels and baselines.
+* Data Binding explains hierarchical, flat and observable bindings.
+* Taskbar Customization explains milestones, labels and baselines.

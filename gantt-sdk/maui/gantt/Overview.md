@@ -1,7 +1,7 @@
 ---
 layout: post
 title: About Syncfusion .NET MAUI Gantt control | Syncfusion
-description: Learn about introduction of Syncfusion® Essential Studio .NET MAUI Gantt control and more details.
+description: Learn about the introduction, key features and supported platforms of the Syncfusion® Essential Studio .NET MAUI Gantt control and more details.
 platform: gantt-sdk
 control: Gantt
 documentation: ug
@@ -55,4 +55,4 @@ The .NET MAUI Gantt control is supported on the following platforms:
 
 ## See Also
 
-- [Getting Started](https://help.syncfusion.com/gantt-sdk/maui/gantt/getting-started) shows a step-by-step guide to begin using the Gantt control.
+- Getting Started shows a step-by-step guide to begin using the Gantt control.

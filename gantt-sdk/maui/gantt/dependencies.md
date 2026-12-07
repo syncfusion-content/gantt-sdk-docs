@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Dependencies in .NET MAUI Gantt | Syncfusion
-description: Learn how to define task dependencies, use dependency types and lag, validate predecessors and change dependency connectors in the Syncfusion® .NET MAUI Gantt control.
+description: Learn how to define task dependencies, dependency types and lag, validate predecessors and change connectors in the Syncfusion® .NET MAUI Gantt.
 platform: gantt-sdk
 control: Gantt
 documentation: ug
@@ -12,7 +12,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 A dependency links two tasks so that the schedule of one task depends on the schedule of another. The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control reads the predecessors of each task from a text property, validates them, and draws a connector line between the linked task bars.
 
-The samples on this page use the `GanttTask` and `GanttViewModel` classes created in [Getting Started](https://help.syncfusion.com/gantt-sdk/maui/gantt/getting-started).
+The samples on this page use the `GanttTask` and `GanttViewModel` classes created in Getting Started.
 
 ## Defining predecessors
 
@@ -190,19 +190,19 @@ Dependencies move the successor tasks when you edit a predecessor. The following
 <th>Description</th>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnablePredecessorValidation">EnablePredecessorValidation</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnablePredecessorValidation" aria-label="EnablePredecessorValidation">EnablePredecessorValidation</a></td>
 <td><code>true</code></td>
 <td>Validates the predecessors and uses them to schedule tasks. When <code>false</code>, the predecessor values are kept and the connectors are drawn, but dependency scheduling and validation are skipped.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoUpdatePredecessorOffset">AutoUpdatePredecessorOffset</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoUpdatePredecessorOffset" aria-label="AutoUpdatePredecessorOffset">AutoUpdatePredecessorOffset</a></td>
 <td><code>true</code></td>
 <td>Rewrites the offsets of the incoming predecessors of an edited task when its dates change. When <code>false</code>, the predecessor text is never changed by moving a task.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ValidateManualTasksOnLinking">ValidateManualTasksOnLinking</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ValidateManualTasksOnLinking" aria-label="ValidateManualTasksOnLinking">ValidateManualTasksOnLinking</a></td>
 <td><code>false</code></td>
-<td>Includes manually scheduled tasks in predecessor validation and scheduling. See <a href="https://help.syncfusion.com/gantt-sdk/maui/gantt/scheduling">Scheduling</a>.</td>
+<td>Includes manually scheduled tasks in predecessor validation and scheduling. See Scheduling.</td>
 </tr>
 </table>
 
@@ -272,13 +272,13 @@ The `TaskConnectorChanging` and `TaskConnectorChanged` events notify you when th
 <th>Properties</th>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskConnectorChanging">TaskConnectorChanging</a></td>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskConnectorChangeEventArgs.html">TaskConnectorChangeEventArgs</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskConnectorChanging" aria-label="TaskConnectorChanging">TaskConnectorChanging</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskConnectorChangeEventArgs.html" aria-label="TaskConnectorChangeEventArgs">TaskConnectorChangeEventArgs</a></td>
 <td><code>IsStartPredecessor</code>, <code>PredecessorData</code>, <code>SuccessorData</code>, <code>Cancel</code></td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskConnectorChanged">TaskConnectorChanged</a></td>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskConnectorChangedEventArgs.html">TaskConnectorChangedEventArgs</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskConnectorChanged" aria-label="TaskConnectorChanged">TaskConnectorChanged</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskConnectorChangedEventArgs.html" aria-label="TaskConnectorChangedEventArgs">TaskConnectorChangedEventArgs</a></td>
 <td><code>IsStartPredecessor</code>, <code>IsStartSuccessor</code>, <code>PredecessorData</code>, <code>SuccessorData</code></td>
 </tr>
 </table>
@@ -319,6 +319,6 @@ private void OnTaskConnectorChanged(object? sender, TaskConnectorChangedEventArg
 
 ## See also
 
-* [Task Mapping](https://help.syncfusion.com/gantt-sdk/maui/gantt/task-mapping)
-* [Scheduling](https://help.syncfusion.com/gantt-sdk/maui/gantt/scheduling)
-* [Events](https://help.syncfusion.com/gantt-sdk/maui/gantt/events)
+* Task Mapping
+* Scheduling
+* Events

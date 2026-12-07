@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Editing in .NET MAUI Gantt | Syncfusion
-description: Learn how to edit task data in the grid, edit task bars by dragging and resizing, add and delete tasks, and use the toolbar in the Syncfusion® .NET MAUI Gantt control.
+description: Learn how to edit task data in the grid, drag and resize task bars, add and delete tasks, and use the toolbar in the Syncfusion® .NET MAUI Gantt.
 platform: gantt-sdk
 control: Gantt
 documentation: ug
@@ -14,7 +14,7 @@ The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html)
 
-The samples on this page use the `GanttTask` and `GanttViewModel` classes created in [Getting Started](https://help.syncfusion.com/gantt-sdk/maui/gantt/getting-started).
+The samples on this page use the `GanttTask` and `GanttViewModel` classes created in Getting Started.
 
 ## Enabling editing
 
@@ -26,19 +26,19 @@ The following table lists the options of `GanttEditSettings`. All of them are `f
 <th>Description</th>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowEditing">AllowEditing</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowEditing" aria-label="AllowEditing">AllowEditing</a></td>
 <td>Allows editing the task data in the grid.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowTaskbarEditing">AllowTaskbarEditing</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowTaskbarEditing" aria-label="AllowTaskbarEditing">AllowTaskbarEditing</a></td>
 <td>Allows dragging, resizing and changing the progress of task bars in the chart. This option is independent of <code>AllowEditing</code>.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowAdding">AllowAdding</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowAdding" aria-label="AllowAdding">AllowAdding</a></td>
 <td>Allows adding new tasks.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowDeleting">AllowDeleting</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowDeleting" aria-label="AllowDeleting">AllowDeleting</a></td>
 <td>Allows deleting tasks.</td>
 </tr>
 </table>
@@ -106,7 +106,7 @@ Content = gantt;
 
 ## Editing in the grid
 
-When `AllowEditing` is `true`, the values of a task can be edited in the grid cells. A committed edit updates the bound task object. Editing in the grid depends on the columns shown, so see [Columns](https://help.syncfusion.com/gantt-sdk/maui/gantt/columns) to choose which task properties are displayed.
+When `AllowEditing` is `true`, the values of a task can be edited in the grid cells. A committed edit updates the bound task object. Editing in the grid depends on the columns shown, so see Columns to choose which task properties are displayed.
 
 ## Editing task bars
 
@@ -372,9 +372,9 @@ private void OnTaskbarEdited(object? sender, TaskbarEditedEventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
-The dialog events [DialogOpening](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_DialogOpening), [DialogOpened](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_DialogOpened) and [DialogClosing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_DialogClosing) are raised around the add and edit dialogs. See [Events](https://help.syncfusion.com/gantt-sdk/maui/gantt/events) for the details of every event.
+The dialog events [DialogOpening](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_DialogOpening), [DialogOpened](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_DialogOpened) and [DialogClosing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_DialogClosing) are raised around the add and edit dialogs. See Events for the details of every event.
 
 ## See Also
 
-* [Dependencies](https://help.syncfusion.com/gantt-sdk/maui/gantt/dependencies) explains how editing a task bar updates its predecessors.
-* [Selection](https://help.syncfusion.com/gantt-sdk/maui/gantt/selection) explains how to select the task to edit.
+* Dependencies explains how editing a task bar updates its predecessors.
+* Selection explains how to select the task to edit.

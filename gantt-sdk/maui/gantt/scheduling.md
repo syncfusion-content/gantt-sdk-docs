@@ -12,7 +12,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control can schedule task dates for you. It uses the project calendar, which is made of the work week, the working hours and the holidays, together with the task dependencies. This page explains the scheduling modes and the calendar options.
 
-The samples on this page use the `GanttTask` and `GanttViewModel` classes created in [Getting Started](https://help.syncfusion.com/gantt-sdk/maui/gantt/getting-started).
+The samples on this page use the `GanttTask` and `GanttViewModel` classes created in Getting Started.
 
 ## Scheduling mode
 
@@ -35,7 +35,7 @@ The [TaskMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt
 </tr>
 <tr>
 <td><code>Custom</code></td>
-<td>The mode is chosen for each task through the <a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Manual">Manual</a> task field. A task with a <code>null</code> or unmapped value is scheduled as <code>Auto</code>.</td>
+<td>The mode is chosen for each task through the <a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Manual" aria-label="Manual">Manual</a> task field. A task with a <code>null</code> or unmapped value is scheduled as <code>Auto</code>.</td>
 </tr>
 </table>
 
@@ -324,5 +324,5 @@ The [ShowHolidays](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfG
 
 ## See also
 
-* [Dependencies](https://help.syncfusion.com/gantt-sdk/maui/gantt/dependencies)
-* [Timeline](https://help.syncfusion.com/gantt-sdk/maui/gantt/timeline)
+* Dependencies
+* Timeline

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Expand and Collapse in .NET MAUI Gantt | Syncfusion
-description: Learn how to expand and collapse parent tasks, collapse tasks on load, expand and collapse from code and handle the expand and collapse events in the Syncfusion® .NET MAUI Gantt control.
+description: Learn how to expand and collapse parent tasks, collapse on load, use code and handle the related events in the Syncfusion® .NET MAUI Gantt.
 platform: gantt-sdk
 control: Gantt
 documentation: ug
@@ -12,7 +12,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 Tasks that have child tasks are displayed as parent tasks. The user can tap the expander icon of a parent task to show or hide its child tasks. The grid and the timeline chart stay in sync, so the task bars of the hidden child tasks are hidden too. You can also expand and collapse tasks from code and handle the related events.
 
-The samples on this page use the `GanttTask` and `GanttViewModel` classes created in [Getting Started](https://help.syncfusion.com/gantt-sdk/maui/gantt/getting-started).
+The samples on this page use the `GanttTask` and `GanttViewModel` classes created in Getting Started.
 
 ## Collapsing parent tasks on load
 
@@ -124,7 +124,7 @@ await gantt.CollapseByKeyAsync(6);
 {% endhighlight %}
 {% endtabs %}
 
-N> The toolbar items `ExpandAll` and `CollapseAll` run the same actions. See [Editing](https://help.syncfusion.com/gantt-sdk/maui/gantt/editing) for the toolbar.
+N> The toolbar items `ExpandAll` and `CollapseAll` run the same actions. See Editing for the toolbar.
 
 ## Expand and collapse events
 
@@ -137,22 +137,22 @@ The Gantt raises the following events when a parent task expands or collapses. T
 <th>Description</th>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanding">Expanding</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanding" aria-label="Expanding">Expanding</a></td>
 <td><code>TreeGridNodeExpandingEventArgs</code></td>
 <td>Occurs before a task expands. Set <code>Cancel</code> to <code>true</code> to keep the task collapsed.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanded">Expanded</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanded" aria-label="Expanded">Expanded</a></td>
 <td><code>TreeGridNodeExpandedEventArgs</code></td>
 <td>Occurs after a task expanded and the visible tasks are refreshed.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsing">Collapsing</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsing" aria-label="Collapsing">Collapsing</a></td>
 <td><code>TreeGridNodeCollapsingEventArgs</code></td>
 <td>Occurs before a task collapses. Set <code>Cancel</code> to <code>true</code> to keep the task expanded.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsed">Collapsed</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsed" aria-label="Collapsed">Collapsed</a></td>
 <td><code>TreeGridNodeCollapsedEventArgs</code></td>
 <td>Occurs after a task collapsed and the visible tasks are refreshed.</td>
 </tr>
@@ -199,5 +199,5 @@ private void OnExpanded(object? sender, TreeGridNodeExpandedEventArgs e)
 
 ## See also
 
-* [Data Binding](https://help.syncfusion.com/gantt-sdk/maui/gantt/data-binding)
-* [Events](https://help.syncfusion.com/gantt-sdk/maui/gantt/events)
+* Data Binding
+* Events
