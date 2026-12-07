@@ -204,10 +204,10 @@ Only the dependency types included in the configured `allowedDependencyTypes` co
 
 The supported dependency types are:
 
-- **FS** – Finish-to-Start
-- **SS** – Start-to-Start
-- **FF** – Finish-to-Finish
-- **SF** – Start-to-Finish
+- **FS** - Finish-to-Start
+- **SS** - Start-to-Start
+- **FF** - Finish-to-Finish
+- **SF** - Start-to-Finish
 
 **For example:**
 
