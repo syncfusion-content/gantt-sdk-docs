@@ -55,4 +55,4 @@ The .NET MAUI Gantt control is supported on the following platforms:
 
 ## See Also
 
-- Getting Started shows a step-by-step guide to begin using the Gantt control.
+- `Getting Started` shows a step-by-step guide to begin using the Gantt control.

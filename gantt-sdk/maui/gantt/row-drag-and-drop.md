@@ -14,7 +14,7 @@ The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.
 
 N> Row drag and drop changes only the hierarchy and the order of the rows. The dates, the progress and the predecessors of the tasks are not edited.
 
-The samples on this page use the `GanttTask` and `GanttViewModel` classes created in Getting Started.
+The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
 ## Enabling row drag and drop
 
@@ -200,6 +200,6 @@ private void OnRowDropped(object? sender, RowDroppedEventArgs e)
 
 ## See also
 
-* Data Binding
-* Expand and Collapse
-* Events
+* `Data Binding`
+* `Expand and Collapse`
+* `Events`

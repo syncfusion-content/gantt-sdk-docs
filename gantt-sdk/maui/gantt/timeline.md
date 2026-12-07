@@ -12,7 +12,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 The timeline is the header and the chart area on the right side of the [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control. The header is made of two tiers, a top tier that groups the cells of a bottom tier. You can change the unit of each tier, the project date range, the appearance, and add event markers and task indicators.
 
-The samples on this page use the `GanttTask` and `GanttViewModel` classes created in Getting Started.
+The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
 ## Timeline tiers and view modes
 
@@ -400,5 +400,5 @@ gantt.EnableTimelineVirtualization = true;
 
 ## See also
 
-* Scheduling
-* Task Mapping
+* `Scheduling`
+* `Task Mapping`

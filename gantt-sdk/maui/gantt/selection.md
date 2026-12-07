@@ -14,7 +14,7 @@ The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSelectionSettings.html)
 
-The samples on this page use the `GanttTask` and `GanttViewModel` classes created in Getting Started.
+The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
 ## Enabling and disabling selection
 
@@ -276,5 +276,5 @@ N> The items in `AddedRows` and `RemovedRows` are the task objects bound to the 
 
 ## See Also
 
-* Editing explains how to edit the selected task.
-* Events lists all the events of the Gantt control.
+* `Editing` explains how to edit the selected task.
+* `Events` lists all the events of the Gantt control.

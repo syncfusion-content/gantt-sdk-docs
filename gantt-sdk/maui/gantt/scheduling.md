@@ -12,7 +12,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control can schedule task dates for you. It uses the project calendar, which is made of the work week, the working hours and the holidays, together with the task dependencies. This page explains the scheduling modes and the calendar options.
 
-The samples on this page use the `GanttTask` and `GanttViewModel` classes created in Getting Started.
+The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
 ## Scheduling mode
 
@@ -324,5 +324,5 @@ The [ShowHolidays](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfG
 
 ## See also
 
-* Dependencies
-* Timeline
+* `Dependencies`
+* `Timeline`

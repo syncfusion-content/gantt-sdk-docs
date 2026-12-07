@@ -12,7 +12,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 Tasks that have child tasks are displayed as parent tasks. The user can tap the expander icon of a parent task to show or hide its child tasks. The grid and the timeline chart stay in sync, so the task bars of the hidden child tasks are hidden too. You can also expand and collapse tasks from code and handle the related events.
 
-The samples on this page use the `GanttTask` and `GanttViewModel` classes created in Getting Started.
+The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
 ## Collapsing parent tasks on load
 
@@ -124,7 +124,7 @@ await gantt.CollapseByKeyAsync(6);
 {% endhighlight %}
 {% endtabs %}
 
-N> The toolbar items `ExpandAll` and `CollapseAll` run the same actions. See Editing for the toolbar.
+N> The toolbar items `ExpandAll` and `CollapseAll` run the same actions. See `Editing` for the toolbar.
 
 ## Expand and collapse events
 
@@ -199,5 +199,5 @@ private void OnExpanded(object? sender, TreeGridNodeExpandedEventArgs e)
 
 ## See also
 
-* Data Binding
-* Events
+* `Data Binding`
+* `Events`

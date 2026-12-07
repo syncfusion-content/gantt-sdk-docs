@@ -241,7 +241,7 @@ gantt.DataSource = viewModel.Tasks;
 {% endhighlight %}
 {% endtabs %}
 
-N> The task class used here needs a `Duration` property (for example, a `double`) in addition to the properties used in Getting Started.
+N> The task class used here needs a `Duration` property (for example, a `double`) in addition to the properties used in `Getting Started`.
 
 ## Changing the mapping at run time
 
@@ -257,5 +257,5 @@ gantt.GanttTaskFields.Name = "Title";
 
 ## See Also
 
-* Data Binding explains hierarchical, flat and observable bindings.
-* Taskbar Customization explains milestones, labels and baselines.
+* `Data Binding` explains hierarchical, flat and observable bindings.
+* `Taskbar Customization` explains milestones, labels and baselines.

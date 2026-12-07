@@ -12,7 +12,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 A dependency links two tasks so that the schedule of one task depends on the schedule of another. The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control reads the predecessors of each task from a text property, validates them, and draws a connector line between the linked task bars.
 
-The samples on this page use the `GanttTask` and `GanttViewModel` classes created in Getting Started.
+The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
 ## Defining predecessors
 
@@ -319,6 +319,6 @@ private void OnTaskConnectorChanged(object? sender, TaskConnectorChangedEventArg
 
 ## See also
 
-* Task Mapping
-* Scheduling
-* Events
+* `Task Mapping`
+* `Scheduling`
+* `Events`

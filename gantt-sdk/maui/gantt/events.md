@@ -40,7 +40,7 @@ gantt.GanttEvents.RowSelected += OnRowSelected;
 
 Some event argument classes belong to other Syncfusion® .NET MAUI controls that the Gantt uses internally. Add the matching `using` directive to your C# file: `Syncfusion.Maui.TreeGrid` for the selection, hierarchy and cell editing events, `Syncfusion.Maui.Toolbar` for the toolbar event, and `Syncfusion.Maui.GridSplitter` for the splitter events.
 
-The samples on this page use the `GanttTask` and `GanttViewModel` classes created in Getting Started.
+The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
 
 ## Lifecycle events
@@ -1591,6 +1591,6 @@ private void OnSplitterResized(object? sender, GridSplitterResizeEndedEventArgs 
 
 ## See also
 
-* Properties
-* Selection
-* Editing
+* `Properties`
+* `Selection`
+* `Editing`

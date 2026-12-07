@@ -476,7 +476,7 @@ This page lists the public members of the [SfGantt](https://help.syncfusion.com/
 
 ## Events
 
-The events of the Gantt are grouped in the [GanttEvents](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html) class. Access them through the [GanttEvents](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GanttEvents) property of `SfGantt`. See Events for details and samples.
+The events of the Gantt are grouped in the [GanttEvents](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html) class. Access them through the [GanttEvents](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GanttEvents) property of `SfGantt`. See `Events` for details and samples.
 
 <table>
 <tr>
@@ -1316,7 +1316,7 @@ Describes one predecessor-to-successor dependency of a task, as returned in `Gan
 
 ### GanttColumn
 
-Represents a grid column. Add it to the `Columns` collection. `GanttColumn` inherits from `TreeGridColumn` and adds no members of its own. See Columns for the column properties that you can use.
+Represents a grid column. Add it to the `Columns` collection. `GanttColumn` inherits from `TreeGridColumn` and adds no members of its own. See `Columns` for the column properties that you can use.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttColumn.html)
 

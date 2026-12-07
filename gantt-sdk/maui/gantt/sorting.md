@@ -12,7 +12,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control can sort tasks by the values of the grid columns. The grid performs the sorting, and the timeline chart follows the order of the grid rows. The task hierarchy is preserved: the parent tasks and their child tasks are sorted by the same criteria.
 
-The samples on this page use the `GanttTask` and `GanttViewModel` classes created in Getting Started.
+The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
 ## Sorting by a single column
 
@@ -164,5 +164,5 @@ gantt.SortSettings.AllowUnSort = true;
 
 ## See also
 
-* Columns
-* Row Drag and Drop
+* `Columns`
+* `Row Drag and Drop`

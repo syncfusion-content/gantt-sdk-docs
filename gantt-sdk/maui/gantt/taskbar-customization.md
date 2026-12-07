@@ -12,7 +12,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control draws every task as a task bar in the timeline chart. You can change the colors of parent and child task bars and of their progress, show text labels around task bars, display milestones and baselines, and change the height of rows and task bars.
 
-The samples on this page use the `GanttTask` and `GanttViewModel` classes created in Getting Started.
+The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
 ## Task bar colors
 
@@ -363,5 +363,5 @@ gantt.ConnectorLineWidth = 2;
 
 ## See Also
 
-* Task Mapping explains the task fields used by milestones and baselines.
-* Dependencies explains how connector lines are created.
+* `Task Mapping` explains the task fields used by milestones and baselines.
+* `Dependencies` explains how connector lines are created.
