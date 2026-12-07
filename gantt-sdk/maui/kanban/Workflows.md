@@ -368,4 +368,4 @@ public class ViewModel
 
 ![workflow-in-maui-kanban](images/workflow/workflow-in-maui-kanban.gif)
 
-By following the code snippet, you will notice that the card picked from the `In Progress` state is not allowed to be dropped in the `Open` state because we have defined that the card can only move from the `In Progress` state to the `Code Review`, and `Postponed` states, and not to any other states.
+The code snippet restricts cards picked from the `In Progress` state to the `Code Review` or `Postponed` states. Drops into `Open` or any other state are rejected because only those two destinations are defined.

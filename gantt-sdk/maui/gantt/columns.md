@@ -1,0 +1,206 @@
+---
+layout: post
+title: Columns in .NET MAUI Gantt | Syncfusion
+description: Learn how to auto-generate, customize, hide, resize, reorder and freeze the grid columns of the Syncfusion® .NET MAUI Gantt control.
+platform: gantt-sdk
+control: Gantt
+documentation: ug
+appliesto: UI Component Suite, Gantt SDK
+---
+
+# Columns in .NET MAUI Gantt
+
+The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control shows its tasks in a grid on the left and a timeline chart on the right. The grid columns are defined by the [Columns](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_Columns) collection, which holds [GanttColumn](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttColumn.html) objects. `GanttColumn` inherits from the TreeGrid column class, so it supports the same column properties.
+
+> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_Columns)
+
+The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
+
+## Auto-generated columns
+
+The Gantt generates grid columns from the properties defined in the task class. The [AutoGenerateColumnsMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoGenerateColumnsMode) property controls how this happens. The default value is `Reset`.
+
+> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoGenerateColumnsMode)
+
+| Mode | Description |
+| --- | --- |
+| <code>None</code> | Displays only columns present in the <code>Columns</code> collection. |
+| <code>Reset</code> | Retains configured columns and generates columns for the remaining properties of the data source. This is the default value. |
+| <code>ResetAll</code> | Clears all columns, including configured columns, when the data source changes, then regenerates them from the new data source. |
+| <code>RetainOld</code> | Generates columns for all properties when no columns are defined. Otherwise, existing columns are retained and no additional columns are generated. |
+| <code>SmartReset</code> | Retains configured columns and columns whose <code>MappingName</code> matches a property of the new data source. Columns for newly introduced properties are generated. |
+
+The values come from the `AutoGenerateColumnsMode` enumeration of the Syncfusion® .NET MAUI TreeGrid.
+
+## Custom columns
+
+To display a specific set of columns, set `AutoGenerateColumnsMode` to `None` and add a `GanttColumn` for each required property. Set [MappingName](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.TreeGridColumn.html#Syncfusion_Maui_TreeGrid_TreeGridColumn_MappingName) to the name of the task property displayed in the column.
+
+### Steps
+
+1. Set `AutoGenerateColumnsMode` to `None`.
+2. Add a `GanttColumn` to `SfGantt.Columns` for each required property.
+3. Set `MappingName` and `HeaderText` on each column.
+
+{% tabs %}
+{% highlight xaml tabtitle="MainPage.xaml" %}
+
+<gantt:SfGantt x:Name="gantt"
+               DataSource="{Binding Tasks}"
+               AutoGenerateColumnsMode="None">
+    <gantt:SfGantt.Columns>
+        <gantt:GanttColumn MappingName="Id" HeaderText="ID" Width="60" />
+        <gantt:GanttColumn MappingName="Name" HeaderText="Task Name" MinimumWidth="150" ColumnWidthMode="Fill" />
+        <gantt:GanttColumn MappingName="StartDate" HeaderText="Start Date" Format="MM/dd/yyyy" Width="110" />
+        <gantt:GanttColumn MappingName="EndDate" HeaderText="End Date" Format="MM/dd/yyyy" Width="110" />
+        <gantt:GanttColumn MappingName="Progress" HeaderText="Progress" Width="85" />
+    </gantt:SfGantt.Columns>
+    <gantt:SfGantt.GanttTaskFields>
+        <gantt:GanttTaskFields Id="Id"
+                               Name="Name"
+                               StartDate="StartDate"
+                               EndDate="EndDate"
+                               Progress="Progress"
+                               Child="Children"
+                               Dependency="Predecessors"
+                               Milestone="IsMilestone" />
+    </gantt:SfGantt.GanttTaskFields>
+</gantt:SfGantt>
+
+{% endhighlight %}
+{% highlight c# tabtitle="MainPage.xaml.cs" %}
+
+SfGantt gantt = new SfGantt();
+gantt.AutoGenerateColumnsMode = AutoGenerateColumnsMode.None;
+
+gantt.Columns.Add(new GanttColumn { MappingName = "Id", HeaderText = "ID", Width = 60 });
+gantt.Columns.Add(new GanttColumn { MappingName = "Name", HeaderText = "Task Name", MinimumWidth = 150, ColumnWidthMode = TreeGridColumnWidthMode.Fill });
+gantt.Columns.Add(new GanttColumn { MappingName = "StartDate", HeaderText = "Start Date", Format = "MM/dd/yyyy", Width = 110 });
+gantt.Columns.Add(new GanttColumn { MappingName = "EndDate", HeaderText = "End Date", Format = "MM/dd/yyyy", Width = 110 });
+gantt.Columns.Add(new GanttColumn { MappingName = "Progress", HeaderText = "Progress", Width = 85 });
+
+gantt.GanttTaskFields = new GanttTaskFields
+{
+    Id = "Id",
+    Name = "Name",
+    StartDate = "StartDate",
+    EndDate = "EndDate",
+    Progress = "Progress",
+    Child = "Children",
+    Dependency = "Predecessors",
+    Milestone = "IsMilestone"
+};
+gantt.DataSource = new GanttViewModel().Tasks;
+Content = gantt;
+
+{% endhighlight %}
+{% endtabs %}
+
+## Output
+
+![MAUI Gantt custom columns](images/maui-gantt-custom-columns.png)
+
+N> The `AutoGenerateColumnsMode` and `TreeGridColumnWidthMode` enumerations are part of the Syncfusion® .NET MAUI TreeGrid. Include `using Syncfusion.Maui.TreeGrid;` in the C# file to access them. The `Columns` collection defines the displayed columns but does not track reordering by dragging.
+
+## Hiding a column
+
+Set the [Visible](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.TreeGridColumn.html#Syncfusion_Maui_TreeGrid_TreeGridColumn_Visible) property of a column to `false` to hide it. Changes to a column property take effect without refreshing the Gantt.
+
+{% tabs %}
+{% highlight xaml tabtitle="MainPage.xaml" %}
+
+<gantt:GanttColumn MappingName="Progress" HeaderText="Progress" Visible="False" />
+
+{% endhighlight %}
+{% highlight c# tabtitle="MainPage.xaml.cs" %}
+
+gantt.Columns[4].Visible = false;
+
+{% endhighlight %}
+{% endtabs %}
+
+## Column width
+
+Set the [Width](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.TreeGridColumn.html#Syncfusion_Maui_TreeGrid_TreeGridColumn_Width) property for a fixed width. To size a column from its content or to share the remaining space, use [ColumnWidthMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.TreeGridColumn.html#Syncfusion_Maui_TreeGrid_TreeGridColumn_ColumnWidthMode) together with [MinimumWidth](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.TreeGridColumn.html#Syncfusion_Maui_TreeGrid_TreeGridColumn_MinimumWidth) and [MaximumWidth](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.TreeGridColumn.html#Syncfusion_Maui_TreeGrid_TreeGridColumn_MaximumWidth).
+
+N> `ColumnWidthMode` does not take effect when the column `Width` is set explicitly.
+
+{% tabs %}
+{% highlight xaml tabtitle="MainPage.xaml" %}
+
+<gantt:GanttColumn MappingName="Name" HeaderText="Task Name" MinimumWidth="150" ColumnWidthMode="Fill" />
+<gantt:GanttColumn MappingName="Id" HeaderText="ID" Width="60" />
+
+{% endhighlight %}
+{% highlight c# tabtitle="MainPage.xaml.cs" %}
+
+gantt.Columns.Add(new GanttColumn { MappingName = "Name", HeaderText = "Task Name", MinimumWidth = 150, ColumnWidthMode = TreeGridColumnWidthMode.Fill });
+gantt.Columns.Add(new GanttColumn { MappingName = "Id", HeaderText = "ID", Width = 60 });
+
+{% endhighlight %}
+{% endtabs %}
+
+## Resizing columns
+
+Setting [AllowResizing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowResizing) to `true` enables column resizing by dragging the edge of its header. The default value is `false`.
+
+> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowResizing)
+
+{% tabs %}
+{% highlight xaml tabtitle="MainPage.xaml" %}
+
+<gantt:SfGantt DataSource="{Binding Tasks}"
+               AllowResizing="True" />
+
+{% endhighlight %}
+{% highlight c# tabtitle="MainPage.xaml.cs" %}
+
+gantt.AllowResizing = true;
+
+{% endhighlight %}
+{% endtabs %}
+
+## Reordering columns
+
+Setting [AllowReordering](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowReordering) to `true` enables column reordering by dragging a header. The default value is `false`.
+
+> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowReordering)
+
+{% tabs %}
+{% highlight xaml tabtitle="MainPage.xaml" %}
+
+<gantt:SfGantt DataSource="{Binding Tasks}"
+               AllowReordering="True" />
+
+{% endhighlight %}
+{% highlight c# tabtitle="MainPage.xaml.cs" %}
+
+gantt.AllowReordering = true;
+
+{% endhighlight %}
+{% endtabs %}
+
+## Freezing columns
+
+Set [FrozenColumns](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_FrozenColumns) to the number of columns to keep fixed on the left edge of the grid while the remaining columns scroll horizontally. The default value is `0`.
+
+> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_FrozenColumns)
+
+{% tabs %}
+{% highlight xaml tabtitle="MainPage.xaml" %}
+
+<gantt:SfGantt DataSource="{Binding Tasks}"
+               FrozenColumns="1" />
+
+{% endhighlight %}
+{% highlight c# tabtitle="MainPage.xaml.cs" %}
+
+gantt.FrozenColumns = 1;
+
+{% endhighlight %}
+{% endtabs %}
+
+## See Also
+
+* `Task Mapping` explains how task properties are mapped to Gantt fields.
+* `Editing` explains how to edit the values shown in the columns.
