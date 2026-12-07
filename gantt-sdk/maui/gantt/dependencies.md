@@ -190,17 +190,17 @@ Dependencies move the successor tasks when you edit a predecessor. The following
 <th>Description</th>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnablePredecessorValidation" aria-label="EnablePredecessorValidation">EnablePredecessorValidation</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnablePredecessorValidation" aria-label="EnablePredecessorValidation API reference">EnablePredecessorValidation</a></td>
 <td><code>true</code></td>
 <td>Validates the predecessors and uses them to schedule tasks. When <code>false</code>, the predecessor values are kept and the connectors are drawn, but dependency scheduling and validation are skipped.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoUpdatePredecessorOffset" aria-label="AutoUpdatePredecessorOffset">AutoUpdatePredecessorOffset</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoUpdatePredecessorOffset" aria-label="AutoUpdatePredecessorOffset API reference">AutoUpdatePredecessorOffset</a></td>
 <td><code>true</code></td>
 <td>Rewrites the offsets of the incoming predecessors of an edited task when its dates change. When <code>false</code>, the predecessor text is never changed by moving a task.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ValidateManualTasksOnLinking" aria-label="ValidateManualTasksOnLinking">ValidateManualTasksOnLinking</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ValidateManualTasksOnLinking" aria-label="ValidateManualTasksOnLinking API reference">ValidateManualTasksOnLinking</a></td>
 <td><code>false</code></td>
 <td>Includes manually scheduled tasks in predecessor validation and scheduling. See Scheduling.</td>
 </tr>
@@ -272,13 +272,13 @@ The `TaskConnectorChanging` and `TaskConnectorChanged` events notify you when th
 <th>Properties</th>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskConnectorChanging" aria-label="TaskConnectorChanging">TaskConnectorChanging</a></td>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskConnectorChangeEventArgs.html" aria-label="TaskConnectorChangeEventArgs">TaskConnectorChangeEventArgs</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskConnectorChanging" aria-label="TaskConnectorChanging API reference">TaskConnectorChanging</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskConnectorChangeEventArgs.html" aria-label="TaskConnectorChangeEventArgs API reference">TaskConnectorChangeEventArgs</a></td>
 <td><code>IsStartPredecessor</code>, <code>PredecessorData</code>, <code>SuccessorData</code>, <code>Cancel</code></td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskConnectorChanged" aria-label="TaskConnectorChanged">TaskConnectorChanged</a></td>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskConnectorChangedEventArgs.html" aria-label="TaskConnectorChangedEventArgs">TaskConnectorChangedEventArgs</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskConnectorChanged" aria-label="TaskConnectorChanged API reference">TaskConnectorChanged</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskConnectorChangedEventArgs.html" aria-label="TaskConnectorChangedEventArgs API reference">TaskConnectorChangedEventArgs</a></td>
 <td><code>IsStartPredecessor</code>, <code>IsStartSuccessor</code>, <code>PredecessorData</code>, <code>SuccessorData</code></td>
 </tr>
 </table>

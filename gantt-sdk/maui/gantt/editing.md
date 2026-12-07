@@ -26,19 +26,19 @@ The following table lists the options of `GanttEditSettings`. All of them are `f
 <th>Description</th>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowEditing" aria-label="AllowEditing">AllowEditing</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowEditing" aria-label="AllowEditing API reference">AllowEditing</a></td>
 <td>Allows editing the task data in the grid.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowTaskbarEditing" aria-label="AllowTaskbarEditing">AllowTaskbarEditing</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowTaskbarEditing" aria-label="AllowTaskbarEditing API reference">AllowTaskbarEditing</a></td>
 <td>Allows dragging, resizing and changing the progress of task bars in the chart. This option is independent of <code>AllowEditing</code>.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowAdding" aria-label="AllowAdding">AllowAdding</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowAdding" aria-label="AllowAdding API reference">AllowAdding</a></td>
 <td>Allows adding new tasks.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowDeleting" aria-label="AllowDeleting">AllowDeleting</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowDeleting" aria-label="AllowDeleting API reference">AllowDeleting</a></td>
 <td>Allows deleting tasks.</td>
 </tr>
 </table>

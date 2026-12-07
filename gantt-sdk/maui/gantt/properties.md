@@ -1303,7 +1303,7 @@ Describes one predecessor-to-successor dependency of a task, as returned in `Gan
 </tr>
 <tr valign="top">
     <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyModel.html#Syncfusion_Maui_Gantt_GanttDependencyModel_Type" aria-label="View Type property in API reference">Type</a></td>
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyType.html" aria-label="GanttDependencyType">GanttDependencyType</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyType.html" aria-label="GanttDependencyType API reference">GanttDependencyType</a></td>
     <td>Gets the dependency relationship type.</td>
 </tr>
 <tr valign="top">
@@ -1334,15 +1334,15 @@ Defines how task dates are scheduled (`TaskMode`).
     <th>Description</th>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttScheduleMode.html#Syncfusion_Maui_Gantt_GanttScheduleMode_Auto" aria-label="Auto">Auto</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttScheduleMode.html#Syncfusion_Maui_Gantt_GanttScheduleMode_Auto" aria-label="Auto API reference">Auto</a></td>
     <td>The scheduler owns task dates.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttScheduleMode.html#Syncfusion_Maui_Gantt_GanttScheduleMode_Manual" aria-label="Manual">Manual</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttScheduleMode.html#Syncfusion_Maui_Gantt_GanttScheduleMode_Manual" aria-label="Manual API reference">Manual</a></td>
     <td>Task dates from the data source are used as supplied and the calendar is skipped.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttScheduleMode.html#Syncfusion_Maui_Gantt_GanttScheduleMode_Custom" aria-label="Custom">Custom</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttScheduleMode.html#Syncfusion_Maui_Gantt_GanttScheduleMode_Custom" aria-label="Custom API reference">Custom</a></td>
     <td>The mode is chosen per task through Manual.</td>
 </tr>
 </table>
@@ -1360,19 +1360,19 @@ Defines the dependency types (`DependencyTypes`).
     <th>Description</th>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyType.html#Syncfusion_Maui_Gantt_GanttDependencyType_FS" aria-label="FS">FS</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyType.html#Syncfusion_Maui_Gantt_GanttDependencyType_FS" aria-label="FS API reference">FS</a></td>
     <td>Finish-to-Start: the successor starts after the predecessor finishes.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyType.html#Syncfusion_Maui_Gantt_GanttDependencyType_SS" aria-label="SS">SS</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyType.html#Syncfusion_Maui_Gantt_GanttDependencyType_SS" aria-label="SS API reference">SS</a></td>
     <td>Start-to-Start: the successor starts after the predecessor starts.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyType.html#Syncfusion_Maui_Gantt_GanttDependencyType_FF" aria-label="FF">FF</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyType.html#Syncfusion_Maui_Gantt_GanttDependencyType_FF" aria-label="FF API reference">FF</a></td>
     <td>Finish-to-Finish: the successor finishes after the predecessor finishes.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyType.html#Syncfusion_Maui_Gantt_GanttDependencyType_SF" aria-label="SF">SF</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyType.html#Syncfusion_Maui_Gantt_GanttDependencyType_SF" aria-label="SF API reference">SF</a></td>
     <td>Start-to-Finish: the successor finishes after the predecessor starts.</td>
 </tr>
 </table>
@@ -1390,31 +1390,31 @@ Defines the unit of a timeline tier (`GanttTimelineTierSettings.Mode`).
     <th>Description</th>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TimelineViewMode.html#Syncfusion_Maui_Gantt_TimelineViewMode_None" aria-label="None">None</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TimelineViewMode.html#Syncfusion_Maui_Gantt_TimelineViewMode_None" aria-label="None API reference">None</a></td>
     <td>No tier.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TimelineViewMode.html#Syncfusion_Maui_Gantt_TimelineViewMode_Minutes" aria-label="Minutes">Minutes</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TimelineViewMode.html#Syncfusion_Maui_Gantt_TimelineViewMode_Minutes" aria-label="Minutes API reference">Minutes</a></td>
     <td>Each cell represents a number of minutes.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TimelineViewMode.html#Syncfusion_Maui_Gantt_TimelineViewMode_Hour" aria-label="Hour">Hour</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TimelineViewMode.html#Syncfusion_Maui_Gantt_TimelineViewMode_Hour" aria-label="Hour API reference">Hour</a></td>
     <td>Each cell represents a number of hours.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TimelineViewMode.html#Syncfusion_Maui_Gantt_TimelineViewMode_Day" aria-label="Day">Day</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TimelineViewMode.html#Syncfusion_Maui_Gantt_TimelineViewMode_Day" aria-label="Day API reference">Day</a></td>
     <td>Each cell represents a number of days.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TimelineViewMode.html#Syncfusion_Maui_Gantt_TimelineViewMode_Week" aria-label="Week">Week</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TimelineViewMode.html#Syncfusion_Maui_Gantt_TimelineViewMode_Week" aria-label="Week API reference">Week</a></td>
     <td>Each cell represents a number of weeks.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TimelineViewMode.html#Syncfusion_Maui_Gantt_TimelineViewMode_Month" aria-label="Month">Month</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TimelineViewMode.html#Syncfusion_Maui_Gantt_TimelineViewMode_Month" aria-label="Month API reference">Month</a></td>
     <td>Each cell represents a number of months.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TimelineViewMode.html#Syncfusion_Maui_Gantt_TimelineViewMode_Year" aria-label="Year">Year</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TimelineViewMode.html#Syncfusion_Maui_Gantt_TimelineViewMode_Year" aria-label="Year API reference">Year</a></td>
     <td>Each cell represents a number of years.</td>
 </tr>
 </table>
@@ -1432,19 +1432,19 @@ Defines the grid lines that are shown (`GridLines`).
     <th>Description</th>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GridLine.html#Syncfusion_Maui_Gantt_GridLine_Horizontal" aria-label="Horizontal">Horizontal</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GridLine.html#Syncfusion_Maui_Gantt_GridLine_Horizontal" aria-label="Horizontal API reference">Horizontal</a></td>
     <td>Shows only horizontal row separators.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GridLine.html#Syncfusion_Maui_Gantt_GridLine_Vertical" aria-label="Vertical">Vertical</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GridLine.html#Syncfusion_Maui_Gantt_GridLine_Vertical" aria-label="Vertical API reference">Vertical</a></td>
     <td>Shows only vertical separators.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GridLine.html#Syncfusion_Maui_Gantt_GridLine_Both" aria-label="Both">Both</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GridLine.html#Syncfusion_Maui_Gantt_GridLine_Both" aria-label="Both API reference">Both</a></td>
     <td>Shows both horizontal and vertical separators.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GridLine.html#Syncfusion_Maui_Gantt_GridLine_None" aria-label="None">None</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GridLine.html#Syncfusion_Maui_Gantt_GridLine_None" aria-label="None API reference">None</a></td>
     <td>Shows no grid lines.</td>
 </tr>
 </table>
@@ -1462,23 +1462,23 @@ Defines where a new task is inserted (`AddRecordAsync`).
     <th>Description</th>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowPosition.html#Syncfusion_Maui_Gantt_RowPosition_Top" aria-label="Top">Top</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowPosition.html#Syncfusion_Maui_Gantt_RowPosition_Top" aria-label="Top API reference">Top</a></td>
     <td>Inserts the record at the top of all rows.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowPosition.html#Syncfusion_Maui_Gantt_RowPosition_Bottom" aria-label="Bottom">Bottom</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowPosition.html#Syncfusion_Maui_Gantt_RowPosition_Bottom" aria-label="Bottom API reference">Bottom</a></td>
     <td>Inserts the record at the bottom of all rows.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowPosition.html#Syncfusion_Maui_Gantt_RowPosition_Above" aria-label="Above">Above</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowPosition.html#Syncfusion_Maui_Gantt_RowPosition_Above" aria-label="Above API reference">Above</a></td>
     <td>Inserts the record as a sibling directly above the reference task.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowPosition.html#Syncfusion_Maui_Gantt_RowPosition_Below" aria-label="Below">Below</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowPosition.html#Syncfusion_Maui_Gantt_RowPosition_Below" aria-label="Below API reference">Below</a></td>
     <td>Inserts the record as a sibling directly below the reference task.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowPosition.html#Syncfusion_Maui_Gantt_RowPosition_Child" aria-label="Child">Child</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowPosition.html#Syncfusion_Maui_Gantt_RowPosition_Child" aria-label="Child API reference">Child</a></td>
     <td>Inserts the record as the last child of the reference task.</td>
 </tr>
 </table>
@@ -1496,15 +1496,15 @@ Defines which panes are shown (`GanttSplitterSettings.View`).
     <th>Description</th>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSplitterView.html#Syncfusion_Maui_Gantt_GanttSplitterView_Default" aria-label="Default">Default</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSplitterView.html#Syncfusion_Maui_Gantt_GanttSplitterView_Default" aria-label="Default API reference">Default</a></td>
     <td>Uses the configured ColumnIndex or Position.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSplitterView.html#Syncfusion_Maui_Gantt_GanttSplitterView_Grid" aria-label="Grid">Grid</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSplitterView.html#Syncfusion_Maui_Gantt_GanttSplitterView_Grid" aria-label="Grid API reference">Grid</a></td>
     <td>Gives the maximum space to the TreeGrid pane by collapsing the timeline pane.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSplitterView.html#Syncfusion_Maui_Gantt_GanttSplitterView_Chart" aria-label="Chart">Chart</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSplitterView.html#Syncfusion_Maui_Gantt_GanttSplitterView_Chart" aria-label="Chart API reference">Chart</a></td>
     <td>Gives the maximum space to the timeline pane by collapsing the TreeGrid pane.</td>
 </tr>
 </table>
@@ -1522,47 +1522,47 @@ Defines the built-in toolbar items (`EnableItems`).
     <th>Description</th>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_None" aria-label="None">None</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_None" aria-label="None API reference">None</a></td>
     <td>Specifies that no toolbar items are displayed.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_Add" aria-label="Add">Add</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_Add" aria-label="Add API reference">Add</a></td>
     <td>Displays the Add toolbar item used to create a new task.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_Edit" aria-label="Edit">Edit</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_Edit" aria-label="Edit API reference">Edit</a></td>
     <td>Displays the Edit toolbar item used to edit the selected task.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_Delete" aria-label="Delete">Delete</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_Delete" aria-label="Delete API reference">Delete</a></td>
     <td>Displays the Delete toolbar item used to remove the selected task.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_ExpandAll" aria-label="ExpandAll">ExpandAll</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_ExpandAll" aria-label="ExpandAll API reference">ExpandAll</a></td>
     <td>Displays the Expand All toolbar item used to expand all tasks.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_CollapseAll" aria-label="CollapseAll">CollapseAll</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_CollapseAll" aria-label="CollapseAll API reference">CollapseAll</a></td>
     <td>Displays the Collapse All toolbar item used to collapse all tasks.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_Indent" aria-label="Indent">Indent</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_Indent" aria-label="Indent API reference">Indent</a></td>
     <td>Displays the Indent toolbar item used to indent the selected task one level under its previous sibling.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_Outdent" aria-label="Outdent">Outdent</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_Outdent" aria-label="Outdent API reference">Outdent</a></td>
     <td>Displays the Outdent toolbar item used to promote the selected task one level up in the task hierarchy.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_Update" aria-label="Update">Update</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_Update" aria-label="Update API reference">Update</a></td>
     <td>Displays the Update toolbar item that commits the current edit.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_Cancel" aria-label="Cancel">Cancel</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_Cancel" aria-label="Cancel API reference">Cancel</a></td>
     <td>Displays the Cancel toolbar item that abandons the current edit.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_All" aria-label="All">All</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html#Syncfusion_Maui_Gantt_GanttToolbarItems_All" aria-label="All API reference">All</a></td>
     <td>Displays all available toolbar items.</td>
 </tr>
 </table>
@@ -1580,23 +1580,23 @@ Defines how the task dialog was closed (`GanttDialogCloseEventArgs.CloseBy`).
     <th>Description</th>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.CloseAction.html#Syncfusion_Maui_Gantt_CloseAction_Icon" aria-label="Icon">Icon</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.CloseAction.html#Syncfusion_Maui_Gantt_CloseAction_Icon" aria-label="Icon API reference">Icon</a></td>
     <td>Closed with the close icon.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.CloseAction.html#Syncfusion_Maui_Gantt_CloseAction_Cancel" aria-label="Cancel">Cancel</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.CloseAction.html#Syncfusion_Maui_Gantt_CloseAction_Cancel" aria-label="Cancel API reference">Cancel</a></td>
     <td>Closed with the Cancel button.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.CloseAction.html#Syncfusion_Maui_Gantt_CloseAction_Escape" aria-label="Escape">Escape</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.CloseAction.html#Syncfusion_Maui_Gantt_CloseAction_Escape" aria-label="Escape API reference">Escape</a></td>
     <td>Closed with the Escape key.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.CloseAction.html#Syncfusion_Maui_Gantt_CloseAction_Save" aria-label="Save">Save</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.CloseAction.html#Syncfusion_Maui_Gantt_CloseAction_Save" aria-label="Save API reference">Save</a></td>
     <td>Closed with the Save button.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.CloseAction.html#Syncfusion_Maui_Gantt_CloseAction_Enter" aria-label="Enter">Enter</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.CloseAction.html#Syncfusion_Maui_Gantt_CloseAction_Enter" aria-label="Enter API reference">Enter</a></td>
     <td>Closed with the Enter key.</td>
 </tr>
 </table>
@@ -1614,11 +1614,11 @@ Defines the type of the task dialog (`GanttDialogCloseEventArgs.DialogType`).
     <th>Description</th>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.DialogType.html#Syncfusion_Maui_Gantt_DialogType_Add" aria-label="Add">Add</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.DialogType.html#Syncfusion_Maui_Gantt_DialogType_Add" aria-label="Add API reference">Add</a></td>
     <td>Dialog used to add a task.</td>
 </tr>
 <tr valign="top">
-    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.DialogType.html#Syncfusion_Maui_Gantt_DialogType_Edit" aria-label="Edit">Edit</a></td>
+    <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.DialogType.html#Syncfusion_Maui_Gantt_DialogType_Edit" aria-label="Edit API reference">Edit</a></td>
     <td>Dialog used to edit a task.</td>
 </tr>
 </table>

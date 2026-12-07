@@ -30,22 +30,22 @@ Parent tasks (tasks that have child tasks) and child tasks have separate setting
 <th>Description</th>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_TaskBarBackground" aria-label="TaskBarBackground">TaskBarBackground</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_TaskBarBackground" aria-label="TaskBarBackground API reference">TaskBarBackground</a></td>
 <td>Parent and child settings</td>
 <td>Fill color of the task bar.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_ProgressBackground" aria-label="ProgressBackground">ProgressBackground</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_ProgressBackground" aria-label="ProgressBackground API reference">ProgressBackground</a></td>
 <td>Parent and child settings</td>
 <td>Fill color of the completed part of the task bar.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_ManualTaskBarBackground" aria-label="ManualTaskBarBackground">ManualTaskBarBackground</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_ManualTaskBarBackground" aria-label="ManualTaskBarBackground API reference">ManualTaskBarBackground</a></td>
 <td>Child settings</td>
 <td>Fill color of a manually scheduled child task bar.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttParentNodeSettings.html#Syncfusion_Maui_Gantt_GanttParentNodeSettings_ManualParentMarkerBackground" aria-label="ManualParentMarkerBackground">ManualParentMarkerBackground</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttParentNodeSettings.html#Syncfusion_Maui_Gantt_GanttParentNodeSettings_ManualParentMarkerBackground" aria-label="ManualParentMarkerBackground API reference">ManualParentMarkerBackground</a></td>
 <td>Parent settings</td>
 <td>Color of the marker of a manually scheduled parent task.</td>
 </tr>
@@ -187,20 +187,20 @@ Use the [LabelSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gant
 <th>Description</th>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_LeftLabel" aria-label="LeftLabel">LeftLabel</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_LeftLabel" aria-label="LeftLabel API reference">LeftLabel</a></td>
 <td>Name of the task property whose value is shown to the left of the task bar.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_RightLabel" aria-label="RightLabel">RightLabel</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_RightLabel" aria-label="RightLabel API reference">RightLabel</a></td>
 <td>Name of the task property whose value is shown to the right of the task bar.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_TaskLabel" aria-label="TaskLabel">TaskLabel</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_TaskLabel" aria-label="TaskLabel API reference">TaskLabel</a></td>
 <td>Name of the task property whose value is shown inside the task bar.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_LeftLabelTextStyle" aria-label="LeftLabelTextStyle">LeftLabelTextStyle</a>, <a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_RightLabelTextStyle" aria-label="RightLabelTextStyle">RightLabelTextStyle</a>, <a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_TaskLabelTextStyle" aria-label="TaskLabelTextStyle">TaskLabelTextStyle</a></td>
-<td>Text style of each label. A <a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTextStyle.html" aria-label="GanttTextStyle">GanttTextStyle</a> sets <code>TextColor</code>, <code>FontSize</code>, <code>FontFamily</code>, <code>FontAttributes</code> and <code>FontAutoScalingEnabled</code>.</td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_LeftLabelTextStyle" aria-label="LeftLabelTextStyle API reference">LeftLabelTextStyle</a>, <a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_RightLabelTextStyle" aria-label="RightLabelTextStyle API reference">RightLabelTextStyle</a>, <a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_TaskLabelTextStyle" aria-label="TaskLabelTextStyle API reference">TaskLabelTextStyle</a></td>
+<td>Text style of each label. A <a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTextStyle.html" aria-label="GanttTextStyle API reference">GanttTextStyle</a> sets <code>TextColor</code>, <code>FontSize</code>, <code>FontFamily</code>, <code>FontAttributes</code> and <code>FontAutoScalingEnabled</code>.</td>
 </tr>
 </table>
 

@@ -35,7 +35,7 @@ The [TaskMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt
 </tr>
 <tr>
 <td><code>Custom</code></td>
-<td>The mode is chosen for each task through the <a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Manual" aria-label="Manual">Manual</a> task field. A task with a <code>null</code> or unmapped value is scheduled as <code>Auto</code>.</td>
+<td>The mode is chosen for each task through the <a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Manual" aria-label="Manual API reference">Manual</a> task field. A task with a <code>null</code> or unmapped value is scheduled as <code>Auto</code>.</td>
 </tr>
 </table>
 

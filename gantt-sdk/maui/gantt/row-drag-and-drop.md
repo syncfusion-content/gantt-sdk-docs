@@ -92,18 +92,18 @@ The following events belong to the [GanttEvents](https://help.syncfusion.com/cr/
 <th>Description</th>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDragStarting" aria-label="RowDragStarting">RowDragStarting</a></td>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDragStartingEventArgs.html" aria-label="RowDragStartingEventArgs">RowDragStartingEventArgs</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDragStarting" aria-label="RowDragStarting API reference">RowDragStarting</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDragStartingEventArgs.html" aria-label="RowDragStartingEventArgs API reference">RowDragStartingEventArgs</a></td>
 <td>Occurs before a row drag begins. Set <code>Cancel</code> to <code>true</code> to cancel the drag.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDropping" aria-label="RowDropping">RowDropping</a></td>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDroppingEventArgs.html" aria-label="RowDroppingEventArgs">RowDroppingEventArgs</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDropping" aria-label="RowDropping API reference">RowDropping</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDroppingEventArgs.html" aria-label="RowDroppingEventArgs API reference">RowDroppingEventArgs</a></td>
 <td>Occurs before a drop is committed. Set <code>Cancel</code> to <code>true</code> to cancel the drop and keep the hierarchy unchanged.</td>
 </tr>
 <tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDropped" aria-label="RowDropped">RowDropped</a></td>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDroppedEventArgs.html" aria-label="RowDroppedEventArgs">RowDroppedEventArgs</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDropped" aria-label="RowDropped API reference">RowDropped</a></td>
+<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDroppedEventArgs.html" aria-label="RowDroppedEventArgs API reference">RowDroppedEventArgs</a></td>
 <td>Occurs after the hierarchy, the grid and the chart are synchronized.</td>
 </tr>
 </table>
