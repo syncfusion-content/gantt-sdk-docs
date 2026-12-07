@@ -127,22 +127,66 @@ Format the aggregate result using the `Format` property on `GanttAggregateColumn
 {% tabs %}
 {% highlight razor tabtitle="Home.razor" %}
 
-<GanttAggregates>
-    <GanttAggregate>
-        <GanttAggregateColumns>
-            <GanttAggregateColumn Field="Duration" Type="@(GanttAggregateType.Sum)" Format="n">
-                <FooterTemplate>
-                    @{
-                        var sumValue = (context as Syncfusion.Blazor.Grids.AggregateTemplateContext);
-                        <div>
-                            <p>Sum: @sumValue?.Sum</p>
-                        </div>
-                    }
-                </FooterTemplate>
-            </GanttAggregateColumn>
-        </GanttAggregateColumns>
-    </GanttAggregate>
-</GanttAggregates>
+@using Syncfusion.Blazor.Gantt
+@using Syncfusion.Blazor.Grids
+
+<SfGantt DataSource="@TaskCollection" Height="450px" Width="100%" TreeColumnIndex="1">
+    <GanttTaskFields Id="TaskId" Name="TaskName" StartDate="StartDate" EndDate="EndDate"
+                     Duration="Duration" Progress="Progress" ParentID="ParentId">
+    </GanttTaskFields>
+    <GanttColumns>
+        <GanttColumn Field="TaskId" HeaderText="ID" Width="80"></GanttColumn>
+        <GanttColumn Field="TaskName" HeaderText="Task Name" Width="250"></GanttColumn>
+        <GanttColumn Field="Duration" HeaderText="Duration" Width="120"></GanttColumn>
+        <GanttColumn Field="Progress" HeaderText="Progress" Width="120"></GanttColumn>
+    </GanttColumns>
+    <GanttAggregates>
+        <GanttAggregate>
+            <GanttAggregateColumns>
+                <GanttAggregateColumn Field="Duration" Type="@(GanttAggregateType.Sum)" Format="C2">
+                    <FooterTemplate>
+                        @{
+                            var sumValue = (context as AggregateTemplateContext);
+                            <div>
+                                <p>Total duration: @sumValue?.Sum</p>
+                            </div>
+                        }
+                    </FooterTemplate>
+                </GanttAggregateColumn>
+            </GanttAggregateColumns>
+        </GanttAggregate>
+    </GanttAggregates>
+</SfGantt>
+
+@code {
+    private List<TaskData> TaskCollection { get; set; } = new List<TaskData>();
+
+    protected override void OnInitialized()
+    {
+        TaskCollection = new List<TaskData>
+        {
+            new TaskData { TaskId = 1, TaskName = "Project initiation", StartDate = new DateTime(2026, 1, 5), EndDate = new DateTime(2026, 1, 16), Duration = 10, Progress = 100, ParentId = null },
+            new TaskData { TaskId = 2, TaskName = "Identify Site location", StartDate = new DateTime(2026, 1, 5), Duration = 2, Progress = 30, ParentId = 1 },
+            new TaskData { TaskId = 3, TaskName = "Perform soil test", StartDate = new DateTime(2026, 1, 5), Duration = 4, Progress = 40, ParentId = 1 },
+            new TaskData { TaskId = 4, TaskName = "Soil test approval", StartDate = new DateTime(2026, 1, 5), Duration = 1, Progress = 30, ParentId = 1 },
+            new TaskData { TaskId = 5, TaskName = "Project estimation", StartDate = new DateTime(2026, 1, 7), EndDate = new DateTime(2026, 1, 16), Duration = 8, Progress = 50, ParentId = null },
+            new TaskData { TaskId = 6, TaskName = "Develop floor plan for estimation", StartDate = new DateTime(2026, 1, 7), Duration = 3, Progress = 30, ParentId = 5 },
+            new TaskData { TaskId = 7, TaskName = "List materials", StartDate = new DateTime(2026, 1, 7), Duration = 3, Progress = 40, ParentId = 5 },
+            new TaskData { TaskId = 8, TaskName = "Estimation approval", StartDate = new DateTime(2026, 1, 7), Duration = 2, Progress = 30, ParentId = 5 }
+        };
+    }
+
+    public class TaskData
+    {
+        public int TaskId { get; set; }
+        public string TaskName { get; set; } = string.Empty;
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+        public int Duration { get; set; }
+        public double Progress { get; set; }
+        public int? ParentId { get; set; }
+    }
+}
 
 {% endhighlight %}
 {% endtabs %}

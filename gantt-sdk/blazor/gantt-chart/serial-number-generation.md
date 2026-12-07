@@ -34,7 +34,6 @@ Set `EnableSerialNumber` to **true** on `<SfGantt>` to enable automatic serial n
          AllowFiltering="true"
          AllowReordering="true"
          AllowResizing="true"
-         EnableVirtualMask="false"
          AllowSelection="true"
          EnableRowVirtualization="false"
          EnableTimelineVirtualization="false"
