@@ -744,12 +744,21 @@ This feature enables exploration of long project schedules without manually upda
 
     protected override void OnInitialized()
     {
-        TaskCollection = new List<TaskData>
+        TaskCollection = GetTaskCollection();
+    }
+
+    private static List<TaskData> GetTaskCollection()
+    {
+        return new List<TaskData>
         {
-            new TaskData { TaskId = 1, TaskName = "Project initiation", StartDate = new DateTime(2026, 1, 5), EndDate = new DateTime(2026, 1, 16) },
-            new TaskData { TaskId = 2, TaskName = "Identify site location", StartDate = new DateTime(2026, 1, 5), Duration = "5", Progress = 30, ParentId = 1 },
-            new TaskData { TaskId = 3, TaskName = "Perform soil test", StartDate = new DateTime(2026, 1, 5), EndDate = new DateTime(2026, 1, 8), Progress = 40, Predecessor = "2", ParentId = 1 },
-            new TaskData { TaskId = 4, TaskName = "Soil test approval", StartDate = new DateTime(2026, 1, 5), Duration = "9", Progress = 30, ParentId = 1 }
+            new TaskData { TaskId = 1, TaskName = "Project initiation", StartDate = new DateTime(2026, 1, 5) },
+            new TaskData { TaskId = 2, TaskName = "Identify Site location", StartDate = new DateTime(2026, 1, 5), Duration = "2", Progress = 30, ParentId = 1 },
+            new TaskData { TaskId = 3, TaskName = "Perform soil test", StartDate = new DateTime(2026, 1, 5), Duration = "4", Progress = 40, Predecessor = "2", ParentId = 1 },
+            new TaskData { TaskId = 4, TaskName = "Soil test approval", StartDate = new DateTime(2026, 1, 5), Duration = "1", Progress = 30, ParentId = 1 },
+            new TaskData { TaskId = 5, TaskName = "Project estimation", StartDate = new DateTime(2026, 1, 7) },
+            new TaskData { TaskId = 6, TaskName = "Develop floor plan for estimation", StartDate = new DateTime(2026, 1, 7), Duration = "3", Progress = 30, ParentId = 5 },
+            new TaskData { TaskId = 7, TaskName = "List materials", StartDate = new DateTime(2026, 1, 7), Duration = "3", Progress = 40, ParentId = 5 },
+            new TaskData { TaskId = 8, TaskName = "Estimation approval", StartDate = new DateTime(2026, 1, 7), Duration = "2", Progress = 30, Predecessor = "7", ParentId = 5 }
         };
     }
 
