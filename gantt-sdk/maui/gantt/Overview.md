@@ -12,9 +12,6 @@ appliesto: UI Component Suite, Gantt SDK
 
 The Syncfusion® .NET MAUI Gantt control (`SfGantt`) visualizes project schedules by combining a hierarchical task grid with a timeline chart. Each task is drawn as a task bar on the timeline, so you can see when work starts and ends, how much of it is complete, and how tasks depend on each other. It helps teams plan work, track progress, and identify scheduling relationships.
 
-<!-- TODO: Add the overview screenshot captured from the Sample Browser Gantt > Getting Started > Overview sample. -->
-![.NET MAUI Gantt overview](images/overview/gantt-overview.png)
-
 ## Business use cases
 
 - **Project planning** - applications that plan work as a hierarchy of phases, tasks, and milestones.
