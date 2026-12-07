@@ -13,7 +13,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 # Aggregate in Blazor Gantt Chart Component
 
-Aggregate values are displayed in the Gantt Chart footer. You can configure them using `<GanttAggregates>`, `<GanttAggregate>`, `<GanttAggregateColumns>`, and `<GanttAggregateColumn>`. The `Field` and `Type` properties are the minimum requirements to define an aggregate column.
+Aggregate values are displayed in the Gantt Chart footer. It can be configured using `<GanttAggregates>`, `<GanttAggregate>`, `<GanttAggregateColumns>`, and `<GanttAggregateColumn>`. The `Field` and `Type` properties are the minimum requirements to define an aggregate column.
 
 Use `<FooterTemplate>` to render the calculated aggregate value in the footer cell.
 
@@ -30,6 +30,7 @@ The built-in aggregate types are:
 - `Count`
 - `TrueCount`
 - `FalseCount`
+- `Custom`
 
 ## Footer aggregate
 
