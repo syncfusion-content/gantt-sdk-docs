@@ -22,32 +22,13 @@ The Gantt creates grid columns for the properties of your task class. The [AutoG
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoGenerateColumnsMode)
 
-<table>
-<tr>
-<th>Mode</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>None</code></td>
-<td>Shows only the columns that you add to the <code>Columns</code> collection.</td>
-</tr>
-<tr>
-<td><code>Reset</code></td>
-<td>Keeps the columns you define and generates columns for the remaining properties of the data source. This is the default value.</td>
-</tr>
-<tr>
-<td><code>ResetAll</code></td>
-<td>Clears all columns, including the ones you defined, when the data source changes and generates them again from the new data source.</td>
-</tr>
-<tr>
-<td><code>RetainOld</code></td>
-<td>Generates columns for all properties only when no columns are defined. If columns are defined, they are kept and no others are generated.</td>
-</tr>
-<tr>
-<td><code>SmartReset</code></td>
-<td>Keeps the columns you defined and the columns whose <code>MappingName</code> matches a property of the new data source. Columns for newly introduced properties are generated.</td>
-</tr>
-</table>
+| Mode | Description |
+| --- | --- |
+| <code>None</code> | Shows only the columns that you add to the <code>Columns</code> collection. |
+| <code>Reset</code> | Keeps the columns you define and generates columns for the remaining properties of the data source. This is the default value. |
+| <code>ResetAll</code> | Clears all columns, including the ones you defined, when the data source changes and generates them again from the new data source. |
+| <code>RetainOld</code> | Generates columns for all properties only when no columns are defined. If columns are defined, they are kept and no others are generated. |
+| <code>SmartReset</code> | Keeps the columns you defined and the columns whose <code>MappingName</code> matches a property of the new data source. Columns for newly introduced properties are generated. |
 
 The values come from the `AutoGenerateColumnsMode` enumeration of the Syncfusion® .NET MAUI TreeGrid.
 

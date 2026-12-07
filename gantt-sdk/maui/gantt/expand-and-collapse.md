@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Expand and Collapse in .NET MAUI Gantt | Syncfusion
-description: Learn how to expand and collapse parent tasks, collapse on load, use code and handle the related events in the Syncfusion® .NET MAUI Gantt.
+description: Expand and collapse parent tasks in the Syncfusion .NET MAUI Gantt control, set initial hierarchy states, control tasks in code, and handle related events.
 platform: gantt-sdk
 control: Gantt
 documentation: ug
@@ -130,33 +130,12 @@ N> The toolbar items `ExpandAll` and `CollapseAll` run the same actions. See `Ed
 
 The Gantt raises the following events when a parent task expands or collapses. The events belong to the [GanttEvents](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GanttEvents) object.
 
-<table>
-<tr>
-<th>Event</th>
-<th>Argument type</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanding" aria-label="Expanding API reference">Expanding</a></td>
-<td><code>TreeGridNodeExpandingEventArgs</code></td>
-<td>Occurs before a task expands. Set <code>Cancel</code> to <code>true</code> to keep the task collapsed.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanded" aria-label="Expanded API reference">Expanded</a></td>
-<td><code>TreeGridNodeExpandedEventArgs</code></td>
-<td>Occurs after a task expanded and the visible tasks are refreshed.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsing" aria-label="Collapsing API reference">Collapsing</a></td>
-<td><code>TreeGridNodeCollapsingEventArgs</code></td>
-<td>Occurs before a task collapses. Set <code>Cancel</code> to <code>true</code> to keep the task expanded.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsed" aria-label="Collapsed API reference">Collapsed</a></td>
-<td><code>TreeGridNodeCollapsedEventArgs</code></td>
-<td>Occurs after a task collapsed and the visible tasks are refreshed.</td>
-</tr>
-</table>
+| Event | Argument type | Description |
+| --- | --- | --- |
+| [Expanding](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanding) | <code>TreeGridNodeExpandingEventArgs</code> | Occurs before a task expands. Set <code>Cancel</code> to <code>true</code> to keep the task collapsed. |
+| [Expanded](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanded) | <code>TreeGridNodeExpandedEventArgs</code> | Occurs after a task expanded and the visible tasks are refreshed. |
+| [Collapsing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsing) | <code>TreeGridNodeCollapsingEventArgs</code> | Occurs before a task collapses. Set <code>Cancel</code> to <code>true</code> to keep the task expanded. |
+| [Collapsed](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsed) | <code>TreeGridNodeCollapsedEventArgs</code> | Occurs after a task collapsed and the visible tasks are refreshed. |
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanding)
 

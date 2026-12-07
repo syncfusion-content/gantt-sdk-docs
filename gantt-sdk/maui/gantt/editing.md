@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Editing in .NET MAUI Gantt | Syncfusion
-description: Learn how to edit task data in the grid, drag and resize task bars, add and delete tasks, and use the toolbar in the Syncfusion® .NET MAUI Gantt.
+description: Edit tasks in the Syncfusion .NET MAUI Gantt control by changing grid values, resizing task bars, adding or deleting tasks, and using the toolbar.
 platform: gantt-sdk
 control: Gantt
 documentation: ug
@@ -20,28 +20,12 @@ The samples on this page use the `GanttTask` and `GanttViewModel` classes create
 
 The following table lists the options of `GanttEditSettings`. All of them are `false` by default.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowEditing" aria-label="AllowEditing API reference">AllowEditing</a></td>
-<td>Allows editing the task data in the grid.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowTaskbarEditing" aria-label="AllowTaskbarEditing API reference">AllowTaskbarEditing</a></td>
-<td>Allows dragging, resizing and changing the progress of task bars in the chart. This option is independent of <code>AllowEditing</code>.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowAdding" aria-label="AllowAdding API reference">AllowAdding</a></td>
-<td>Allows adding new tasks.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowDeleting" aria-label="AllowDeleting API reference">AllowDeleting</a></td>
-<td>Allows deleting tasks.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| [AllowEditing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowEditing) | Allows editing the task data in the grid. |
+| [AllowTaskbarEditing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowTaskbarEditing) | Allows dragging, resizing and changing the progress of task bars in the chart. This option is independent of <code>AllowEditing</code>. |
+| [AllowAdding](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowAdding) | Allows adding new tasks. |
+| [AllowDeleting](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowDeleting) | Allows deleting tasks. |
 
 ### Steps
 
@@ -124,32 +108,13 @@ The dates and progress of the bound task object are updated when the interaction
 
 When `AllowAdding` is `true`, use the [AddRecordAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AddRecordAsync) method to add a task. Pass the new task object, and optionally the index of a visible row and a [RowPosition](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowPosition.html) that says where to insert it relative to that row.
 
-<table>
-<tr>
-<th>RowPosition</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>Top</code></td>
-<td>Adds the task at the top of all rows. This is the default value.</td>
-</tr>
-<tr>
-<td><code>Bottom</code></td>
-<td>Adds the task at the bottom of all rows.</td>
-</tr>
-<tr>
-<td><code>Above</code></td>
-<td>Adds the task above the given row.</td>
-</tr>
-<tr>
-<td><code>Below</code></td>
-<td>Adds the task below the given row.</td>
-</tr>
-<tr>
-<td><code>Child</code></td>
-<td>Adds the task as a child of the given row.</td>
-</tr>
-</table>
+| RowPosition | Description |
+| --- | --- |
+| <code>Top</code> | Adds the task at the top of all rows. This is the default value. |
+| <code>Bottom</code> | Adds the task at the bottom of all rows. |
+| <code>Above</code> | Adds the task above the given row. |
+| <code>Below</code> | Adds the task below the given row. |
+| <code>Child</code> | Adds the task as a child of the given row. |
 
 The `rowIndex` value is ignored for `Top` and `Bottom`.
 

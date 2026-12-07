@@ -1,7 +1,7 @@
 ---
 layout: post
 title: About Syncfusion .NET MAUI Gantt control | Syncfusion
-description: Learn about the introduction, key features and supported platforms of the Syncfusion® Essential Studio .NET MAUI Gantt control and more details.
+description: Explore the Syncfusion .NET MAUI Gantt control for project scheduling, visualizing tasks, tracking progress, and managing project timelines.
 platform: gantt-sdk
 control: Gantt
 documentation: ug

@@ -20,24 +20,11 @@ The [TaskMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_TaskMode)
 
-<table>
-<tr>
-<th>Mode</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>Auto</code></td>
-<td>The Gantt owns the task dates. The project calendar, dependencies and start date snapping apply, and the results are written back to the data source.</td>
-</tr>
-<tr>
-<td><code>Manual</code></td>
-<td>The task dates from the data source are used as they are, and the calendar is skipped.</td>
-</tr>
-<tr>
-<td><code>Custom</code></td>
-<td>The mode is chosen for each task through the <a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Manual" aria-label="Manual API reference">Manual</a> task field. A task with a <code>null</code> or unmapped value is scheduled as <code>Auto</code>.</td>
-</tr>
-</table>
+| Mode | Description |
+| --- | --- |
+| <code>Auto</code> | The Gantt owns the task dates. The project calendar, dependencies and start date snapping apply, and the results are written back to the data source. |
+| <code>Manual</code> | The task dates from the data source are used as they are, and the calendar is skipped. |
+| <code>Custom</code> | The mode is chosen for each task through the [Manual](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Manual) task field. A task with a <code>null</code> or unmapped value is scheduled as <code>Auto</code>. |
 
 ### Steps
 
