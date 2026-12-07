@@ -108,7 +108,7 @@ Layout virtualization works with the following features, and their behavior is t
 
 * Card drag and drop between columns and within a column.
 * Single and multiple card selection.
-* [Searching](/gantt-sdk/wpf/kanban/searching) and [filtering](/gantt-sdk/wpf/kanban/filtering) of cards.
+* `Searching` and `filtering` of cards.
 * [Sorting](/gantt-sdk/wpf/kanban/sorting) of cards.
 * Adding, removing, and updating items in the [ItemsSource](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_ItemsSource) collection.
 * Custom card templates.
