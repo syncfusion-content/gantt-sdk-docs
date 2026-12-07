@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Dependencies in .NET MAUI Gantt | Syncfusion
-description: Learn how to define task dependencies, dependency types and lag, validate predecessors and change connectors in the Syncfusion® .NET MAUI Gantt.
+description: Configure task dependencies in the Syncfusion .NET MAUI Gantt control with link types, lag and lead, predecessor validation, and connector editing.
 platform: gantt-sdk
 control: Gantt
 documentation: ug
@@ -71,38 +71,12 @@ Add the dependency type after the task id. When you do not add a type, the Gantt
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyType.html)
 
-<table>
-<tr>
-<th>Type</th>
-<th>Name</th>
-<th>Meaning</th>
-<th>Example</th>
-</tr>
-<tr>
-<td><code>FS</code></td>
-<td>Finish-to-Start</td>
-<td>The successor starts after the predecessor finishes.</td>
-<td><code>"2FS"</code> or <code>"2"</code></td>
-</tr>
-<tr>
-<td><code>SS</code></td>
-<td>Start-to-Start</td>
-<td>The successor starts after the predecessor starts.</td>
-<td><code>"2SS"</code></td>
-</tr>
-<tr>
-<td><code>FF</code></td>
-<td>Finish-to-Finish</td>
-<td>The successor finishes after the predecessor finishes.</td>
-<td><code>"2FF"</code></td>
-</tr>
-<tr>
-<td><code>SF</code></td>
-<td>Start-to-Finish</td>
-<td>The successor finishes after the predecessor starts.</td>
-<td><code>"2SF"</code></td>
-</tr>
-</table>
+| Type | Name | Meaning | Example |
+| --- | --- | --- | --- |
+| <code>FS</code> | Finish-to-Start | The successor starts after the predecessor finishes. | <code>"2FS"</code> or <code>"2"</code> |
+| <code>SS</code> | Start-to-Start | The successor starts after the predecessor starts. | <code>"2SS"</code> |
+| <code>FF</code> | Finish-to-Finish | The successor finishes after the predecessor finishes. | <code>"2FF"</code> |
+| <code>SF</code> | Start-to-Finish | The successor finishes after the predecessor starts. | <code>"2SF"</code> |
 
 ## Lag and lead
 
@@ -183,28 +157,11 @@ gantt.DependencyTypes = new List<GanttDependencyType>
 
 Dependencies move the successor tasks when you edit a predecessor. The following properties control this behavior.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Default</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnablePredecessorValidation" aria-label="EnablePredecessorValidation">EnablePredecessorValidation</a></td>
-<td><code>true</code></td>
-<td>Validates the predecessors and uses them to schedule tasks. When <code>false</code>, the predecessor values are kept and the connectors are drawn, but dependency scheduling and validation are skipped.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoUpdatePredecessorOffset" aria-label="AutoUpdatePredecessorOffset">AutoUpdatePredecessorOffset</a></td>
-<td><code>true</code></td>
-<td>Rewrites the offsets of the incoming predecessors of an edited task when its dates change. When <code>false</code>, the predecessor text is never changed by moving a task.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ValidateManualTasksOnLinking" aria-label="ValidateManualTasksOnLinking">ValidateManualTasksOnLinking</a></td>
-<td><code>false</code></td>
-<td>Includes manually scheduled tasks in predecessor validation and scheduling. See Scheduling.</td>
-</tr>
-</table>
+| Property | Default | Description |
+| --- | --- | --- |
+| [EnablePredecessorValidation](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnablePredecessorValidation) | <code>true</code> | Validates the predecessors and uses them to schedule tasks. When <code>false</code>, the predecessor values are kept and the connectors are drawn, but dependency scheduling and validation are skipped. |
+| [AutoUpdatePredecessorOffset](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoUpdatePredecessorOffset) | <code>true</code> | Rewrites the offsets of the incoming predecessors of an edited task when its dates change. When <code>false</code>, the predecessor text is never changed by moving a task. |
+| [ValidateManualTasksOnLinking](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ValidateManualTasksOnLinking) | <code>false</code> | Includes manually scheduled tasks in predecessor validation and scheduling. See `Scheduling`. |
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnablePredecessorValidation)
 
@@ -265,23 +222,10 @@ gantt.RemovePredecessor(4);
 
 The `TaskConnectorChanging` and `TaskConnectorChanged` events notify you when the predecessors of a task change through an edit. Use `TaskConnectorChanging` to reject a change by setting `Cancel` to `true`.
 
-<table>
-<tr>
-<th>Event</th>
-<th>Argument type</th>
-<th>Properties</th>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskConnectorChanging" aria-label="TaskConnectorChanging">TaskConnectorChanging</a></td>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskConnectorChangeEventArgs.html" aria-label="TaskConnectorChangeEventArgs">TaskConnectorChangeEventArgs</a></td>
-<td><code>IsStartPredecessor</code>, <code>PredecessorData</code>, <code>SuccessorData</code>, <code>Cancel</code></td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskConnectorChanged" aria-label="TaskConnectorChanged">TaskConnectorChanged</a></td>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskConnectorChangedEventArgs.html" aria-label="TaskConnectorChangedEventArgs">TaskConnectorChangedEventArgs</a></td>
-<td><code>IsStartPredecessor</code>, <code>IsStartSuccessor</code>, <code>PredecessorData</code>, <code>SuccessorData</code></td>
-</tr>
-</table>
+| Event | Argument type | Properties |
+| --- | --- | --- |
+| [TaskConnectorChanging](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskConnectorChanging) | [TaskConnectorChangeEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskConnectorChangeEventArgs.html) | <code>IsStartPredecessor</code>, <code>PredecessorData</code>, <code>SuccessorData</code>, <code>Cancel</code> |
+| [TaskConnectorChanged](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskConnectorChanged) | [TaskConnectorChangedEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskConnectorChangedEventArgs.html) | <code>IsStartPredecessor</code>, <code>IsStartSuccessor</code>, <code>PredecessorData</code>, <code>SuccessorData</code> |
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
