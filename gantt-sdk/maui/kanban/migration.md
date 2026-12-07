@@ -80,37 +80,17 @@ The following table illustrates the API migration for the kanban.
 
 ### KanbanModel
 
-<table>
-<tr>
-<th>Xamarin</th>
-<th>.NET MAUI</th>
-</tr>
-<tr>
-<td>ColorKey</td>
-<td>IndicatorFill</td>
-</tr>
-</table>
+| Xamarin | .NET MAUI |
+| --- | --- |
+| ColorKey | IndicatorFill |
 
 ### KanbanErrorBarSettings
 
-<table>
-<tr>
-<th>Xamarin</th>
-<th>.NET MAUI</th>
-</tr>
-<tr>
-<td>Color</td>
-<td>Fill</td>
-</tr>
-<tr>
-<td>MaxValidationColor</td>
-<td>MaxValidationFill</td>
-</tr>
-<tr>
-<td>MinValidationColor</td>
-<td>MinValidationFill</td>
-</tr>
-</table>
+| Xamarin | .NET MAUI |
+| --- | --- |
+| Color | Fill |
+| MaxValidationColor | MaxValidationFill |
+| MinValidationColor | MinValidationFill |
 
 ## Known issue
 

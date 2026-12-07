@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Events in .NET MAUI Gantt | Syncfusion
-description: Learn about the lifecycle, selection, hierarchy, editing, dialog, toolbar, dependency, row drag and drop and splitter events of the Syncfusion® .NET MAUI Gantt control.
+description: Explore Syncfusion .NET MAUI Gantt events for task selection, editing, hierarchy changes, dependencies, drag and drop, dialogs, toolbars, and splitters.
 platform: gantt-sdk
 control: Gantt
 documentation: ug
@@ -215,24 +215,11 @@ Occurs before the selection changes.
 
 The event provides the following data in `TreeGridSelectionChangingEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>AddedRows</code></td>
-<td>The items that are about to be added to the selection.</td>
-</tr>
-<tr>
-<td><code>RemovedRows</code></td>
-<td>The items that are about to be removed from the selection.</td>
-</tr>
-<tr>
-<td><code>Cancel</code></td>
-<td>Set it to true to cancel the selection change.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>AddedRows</code> | The items that are about to be added to the selection. |
+| <code>RemovedRows</code> | The items that are about to be removed from the selection. |
+| <code>Cancel</code> | Set it to true to cancel the selection change. |
 
 **Usage**
 
@@ -276,20 +263,10 @@ Occurs after the selection changes.
 
 The event provides the following data in `TreeGridSelectionChangedEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>AddedRows</code></td>
-<td>The items added to the selection.</td>
-</tr>
-<tr>
-<td><code>RemovedRows</code></td>
-<td>The items removed from the selection.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>AddedRows</code> | The items added to the selection. |
+| <code>RemovedRows</code> | The items removed from the selection. |
 
 **Usage**
 
@@ -335,20 +312,10 @@ Occurs before a parent task expands.
 
 The event provides the following data in `TreeGridNodeExpandingEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>Node</code></td>
-<td>The task that is expanding.</td>
-</tr>
-<tr>
-<td><code>Cancel</code></td>
-<td>Set it to true to keep the task collapsed.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>Node</code> | The task that is expanding. |
+| <code>Cancel</code> | Set it to true to keep the task collapsed. |
 
 **Usage**
 
@@ -392,16 +359,9 @@ Occurs after a parent task expanded and the visible tasks are refreshed.
 
 The event provides the following data in `TreeGridNodeExpandedEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>Node</code></td>
-<td>The task that expanded.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>Node</code> | The task that expanded. |
 
 **Usage**
 
@@ -445,20 +405,10 @@ Occurs before a parent task collapses.
 
 The event provides the following data in `TreeGridNodeCollapsingEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>Node</code></td>
-<td>The task that is collapsing.</td>
-</tr>
-<tr>
-<td><code>Cancel</code></td>
-<td>Set it to true to keep the task expanded.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>Node</code> | The task that is collapsing. |
+| <code>Cancel</code> | Set it to true to keep the task expanded. |
 
 **Usage**
 
@@ -502,16 +452,9 @@ Occurs after a parent task collapsed and the visible tasks are refreshed.
 
 The event provides the following data in `TreeGridNodeCollapsedEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>Node</code></td>
-<td>The task that collapsed.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>Node</code> | The task that collapsed. |
 
 **Usage**
 
@@ -557,32 +500,13 @@ Occurs before a task bar is dragged, resized or its progress is changed, and bef
 
 The event provides the following data in `TaskbarEditingEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>Data</code></td>
-<td>The task that is being edited.</td>
-</tr>
-<tr>
-<td><code>Action</code></td>
-<td>The editing action: ParentDrag, ChildDrag, MilestoneDrag, LeftResizing, RightResizing or ProgressResizing.</td>
-</tr>
-<tr>
-<td><code>EnablePredecessorValidation</code></td>
-<td>Set it to false to skip the predecessor validation for this edit. The default is the value of the EnablePredecessorValidation property of the Gantt.</td>
-</tr>
-<tr>
-<td><code>EnablePredecessorOffsetValidation</code></td>
-<td>Set it to true to stop the user from dragging a task bar beyond the date that its predecessors allow.</td>
-</tr>
-<tr>
-<td><code>Cancel</code></td>
-<td>Set it to true to cancel the edit and leave the data unchanged.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>Data</code> | The task that is being edited. |
+| <code>Action</code> | The editing action: ParentDrag, ChildDrag, MilestoneDrag, LeftResizing, RightResizing or ProgressResizing. |
+| <code>EnablePredecessorValidation</code> | Set it to false to skip the predecessor validation for this edit. The default is the value of the EnablePredecessorValidation property of the Gantt. |
+| <code>EnablePredecessorOffsetValidation</code> | Set it to true to stop the user from dragging a task bar beyond the date that its predecessors allow. |
+| <code>Cancel</code> | Set it to true to cancel the edit and leave the data unchanged. |
 
 **Usage**
 
@@ -626,32 +550,13 @@ Occurs after a task bar edit is committed to the data source.
 
 The event provides the following data in `TaskbarEditedEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>Data</code></td>
-<td>The task after the edit.</td>
-</tr>
-<tr>
-<td><code>PreviousData</code></td>
-<td>A copy of the task taken before the edit.</td>
-</tr>
-<tr>
-<td><code>Action</code></td>
-<td>The editing action: ParentDrag, ChildDrag, MilestoneDrag, LeftResizing, RightResizing or ProgressResizing.</td>
-</tr>
-<tr>
-<td><code>ColumnName</code></td>
-<td>The mapping name of the edited column, when the edit came from a grid cell.</td>
-</tr>
-<tr>
-<td><code>RecordIndex</code></td>
-<td>The index of the edited task in the data source, or -1 when it is unknown.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>Data</code> | The task after the edit. |
+| <code>PreviousData</code> | A copy of the task taken before the edit. |
+| <code>Action</code> | The editing action: ParentDrag, ChildDrag, MilestoneDrag, LeftResizing, RightResizing or ProgressResizing. |
+| <code>ColumnName</code> | The mapping name of the edited column, when the edit came from a grid cell. |
+| <code>RecordIndex</code> | The index of the edited task in the data source, or -1 when it is unknown. |
 
 **Usage**
 
@@ -695,24 +600,11 @@ Occurs before a grid cell enters edit mode.
 
 The event provides the following data in `TreeGridCurrentCellBeginEditEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>Column</code></td>
-<td>The column of the cell that is being edited.</td>
-</tr>
-<tr>
-<td><code>RowColumnIndex</code></td>
-<td>The row and column index of the cell.</td>
-</tr>
-<tr>
-<td><code>Cancel</code></td>
-<td>Set it to true to keep the cell out of edit mode.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>Column</code> | The column of the cell that is being edited. |
+| <code>RowColumnIndex</code> | The row and column index of the cell. |
+| <code>Cancel</code> | Set it to true to keep the cell out of edit mode. |
 
 **Usage**
 
@@ -756,32 +648,13 @@ Occurs after an edit from a grid cell or from the edit dialog is committed.
 
 The event provides the following data in `TaskbarEditedEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>Data</code></td>
-<td>The task after the edit.</td>
-</tr>
-<tr>
-<td><code>PreviousData</code></td>
-<td>A copy of the task taken before the edit.</td>
-</tr>
-<tr>
-<td><code>Action</code></td>
-<td>The editing action.</td>
-</tr>
-<tr>
-<td><code>ColumnName</code></td>
-<td>The mapping name of the edited column.</td>
-</tr>
-<tr>
-<td><code>RecordIndex</code></td>
-<td>The index of the edited task in the data source, or -1 when it is unknown.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>Data</code> | The task after the edit. |
+| <code>PreviousData</code> | A copy of the task taken before the edit. |
+| <code>Action</code> | The editing action. |
+| <code>ColumnName</code> | The mapping name of the edited column. |
+| <code>RecordIndex</code> | The index of the edited task in the data source, or -1 when it is unknown. |
 
 **Usage**
 
@@ -827,24 +700,11 @@ Occurs before the add or edit dialog opens.
 
 The event provides the following data in `GanttDialogOpenEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>Data</code></td>
-<td>The task that is being edited. It is null when a task is added.</td>
-</tr>
-<tr>
-<td><code>IsEditAction</code></td>
-<td>true when the dialog opens to edit a task, and false when it opens to add a task.</td>
-</tr>
-<tr>
-<td><code>Cancel</code></td>
-<td>Set it to true to stop the dialog from opening.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>Data</code> | The task that is being edited. It is null when a task is added. |
+| <code>IsEditAction</code> | true when the dialog opens to edit a task, and false when it opens to add a task. |
+| <code>Cancel</code> | Set it to true to stop the dialog from opening. |
 
 **Usage**
 
@@ -888,20 +748,10 @@ Occurs after the add or edit dialog opened.
 
 The event provides the following data in `GanttDialogOpenedEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>Action</code></td>
-<td>true when the dialog opened to edit a task, and false when it opened to add a task.</td>
-</tr>
-<tr>
-<td><code>Data</code></td>
-<td>The task that is associated with the dialog.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>Action</code> | true when the dialog opened to edit a task, and false when it opened to add a task. |
+| <code>Data</code> | The task that is associated with the dialog. |
 
 **Usage**
 
@@ -942,28 +792,12 @@ Occurs before the add or edit dialog closes.
 
 The event provides the following data in `GanttDialogCloseEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>CloseBy</code></td>
-<td>How the dialog is closed: Icon, Cancel, Escape, Save or Enter.</td>
-</tr>
-<tr>
-<td><code>Data</code></td>
-<td>The task that is edited or added.</td>
-</tr>
-<tr>
-<td><code>DialogType</code></td>
-<td>The type of the dialog: Add or Edit.</td>
-</tr>
-<tr>
-<td><code>Cancel</code></td>
-<td>Set it to true to keep the dialog open.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>CloseBy</code> | How the dialog is closed: Icon, Cancel, Escape, Save or Enter. |
+| <code>Data</code> | The task that is edited or added. |
+| <code>DialogType</code> | The type of the dialog: Add or Edit. |
+| <code>Cancel</code> | Set it to true to keep the dialog open. |
 
 **Usage**
 
@@ -1009,20 +843,10 @@ Occurs when a custom toolbar item is tapped. The built-in items, such as Add and
 
 The event provides the following data in `ToolbarTappedEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>NewToolbarItem</code></td>
-<td>The toolbar item that was tapped.</td>
-</tr>
-<tr>
-<td><code>PreviousToolbarItem</code></td>
-<td>The toolbar item that was tapped before.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>NewToolbarItem</code> | The toolbar item that was tapped. |
+| <code>PreviousToolbarItem</code> | The toolbar item that was tapped before. |
 
 **Usage**
 
@@ -1065,28 +889,12 @@ Occurs before a change of the predecessors of a task is committed.
 
 The event provides the following data in `TaskConnectorChangeEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>IsStartPredecessor</code></td>
-<td>true when the connection point of the predecessor is its start, and false when it is its finish.</td>
-</tr>
-<tr>
-<td><code>PredecessorData</code></td>
-<td>The predecessor task.</td>
-</tr>
-<tr>
-<td><code>SuccessorData</code></td>
-<td>The successor task.</td>
-</tr>
-<tr>
-<td><code>Cancel</code></td>
-<td>Set it to true to reject the change.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>IsStartPredecessor</code> | true when the connection point of the predecessor is its start, and false when it is its finish. |
+| <code>PredecessorData</code> | The predecessor task. |
+| <code>SuccessorData</code> | The successor task. |
+| <code>Cancel</code> | Set it to true to reject the change. |
 
 **Usage**
 
@@ -1130,28 +938,12 @@ Occurs after a change of the predecessors of a task is committed.
 
 The event provides the following data in `TaskConnectorChangedEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>IsStartPredecessor</code></td>
-<td>true when the connection point of the predecessor is its start.</td>
-</tr>
-<tr>
-<td><code>IsStartSuccessor</code></td>
-<td>true when the connection point of the successor is its start.</td>
-</tr>
-<tr>
-<td><code>PredecessorData</code></td>
-<td>The predecessor task.</td>
-</tr>
-<tr>
-<td><code>SuccessorData</code></td>
-<td>The successor task.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>IsStartPredecessor</code> | true when the connection point of the predecessor is its start. |
+| <code>IsStartSuccessor</code> | true when the connection point of the successor is its start. |
+| <code>PredecessorData</code> | The predecessor task. |
+| <code>SuccessorData</code> | The successor task. |
 
 **Usage**
 
@@ -1197,20 +989,10 @@ Occurs before a row drag begins.
 
 The event provides the following data in `RowDragStartingEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>Data</code></td>
-<td>The tasks of the rows that are about to be dragged.</td>
-</tr>
-<tr>
-<td><code>Cancel</code></td>
-<td>Set it to true to cancel the drag.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>Data</code> | The tasks of the rows that are about to be dragged. |
+| <code>Cancel</code> | Set it to true to cancel the drag. |
 
 **Usage**
 
@@ -1254,36 +1036,14 @@ Occurs before a drop is committed.
 
 The event provides the following data in `RowDroppingEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>Data</code></td>
-<td>The tasks of the dragged rows.</td>
-</tr>
-<tr>
-<td><code>TargetData</code></td>
-<td>The task of the target row.</td>
-</tr>
-<tr>
-<td><code>DropPosition</code></td>
-<td>DropAbove, DropBelow or DropAsChild.</td>
-</tr>
-<tr>
-<td><code>PreviousParentData</code></td>
-<td>The current parent of the first dragged row, or null for a root task.</td>
-</tr>
-<tr>
-<td><code>NewParentData</code></td>
-<td>The parent after the drop, or null for a root task.</td>
-</tr>
-<tr>
-<td><code>Cancel</code></td>
-<td>Set it to true to cancel the drop.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>Data</code> | The tasks of the dragged rows. |
+| <code>TargetData</code> | The task of the target row. |
+| <code>DropPosition</code> | DropAbove, DropBelow or DropAsChild. |
+| <code>PreviousParentData</code> | The current parent of the first dragged row, or null for a root task. |
+| <code>NewParentData</code> | The parent after the drop, or null for a root task. |
+| <code>Cancel</code> | Set it to true to cancel the drop. |
 
 **Usage**
 
@@ -1327,32 +1087,13 @@ Occurs after the hierarchy, the grid and the chart are synchronized.
 
 The event provides the following data in `RowDroppedEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>Data</code></td>
-<td>The tasks of the dragged rows.</td>
-</tr>
-<tr>
-<td><code>TargetData</code></td>
-<td>The task of the target row.</td>
-</tr>
-<tr>
-<td><code>DropPosition</code></td>
-<td>DropAbove, DropBelow or DropAsChild.</td>
-</tr>
-<tr>
-<td><code>PreviousParentData</code></td>
-<td>The previous parent of the first dragged row, or null for a root task.</td>
-</tr>
-<tr>
-<td><code>NewParentData</code></td>
-<td>The parent after the drop, or null for a root task.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>Data</code> | The tasks of the dragged rows. |
+| <code>TargetData</code> | The task of the target row. |
+| <code>DropPosition</code> | DropAbove, DropBelow or DropAsChild. |
+| <code>PreviousParentData</code> | The previous parent of the first dragged row, or null for a root task. |
+| <code>NewParentData</code> | The parent after the drop, or null for a root task. |
 
 **Usage**
 
@@ -1437,24 +1178,11 @@ Occurs when the user starts to drag the splitter.
 
 The event provides the following data in `GridSplitterResizeStartedEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>Cancel</code></td>
-<td>Set it to true to cancel the resize.</td>
-</tr>
-<tr>
-<td><code>Indexes</code></td>
-<td>The indexes of the panes that are resized.</td>
-</tr>
-<tr>
-<td><code>Panes</code></td>
-<td>The panes that are resized.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>Cancel</code> | Set it to true to cancel the resize. |
+| <code>Indexes</code> | The indexes of the panes that are resized. |
+| <code>Panes</code> | The panes that are resized. |
 
 **Usage**
 
@@ -1495,16 +1223,9 @@ Occurs while the user drags the splitter.
 
 The event provides the following data in `GridSplitterResizingEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>Indexes</code></td>
-<td>The indexes of the panes that are resized.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>Indexes</code> | The indexes of the panes that are resized. |
 
 **Usage**
 
@@ -1545,20 +1266,10 @@ Occurs when the user stops dragging the splitter.
 
 The event provides the following data in `GridSplitterResizeEndedEventArgs`.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><code>Indexes</code></td>
-<td>The indexes of the panes that were resized.</td>
-</tr>
-<tr>
-<td><code>Panes</code></td>
-<td>The panes that were resized.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| <code>Indexes</code> | The indexes of the panes that were resized. |
+| <code>Panes</code> | The panes that were resized. |
 
 **Usage**
 

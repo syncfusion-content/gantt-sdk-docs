@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Taskbar Customization in .NET MAUI Gantt | Syncfusion
-description: Learn how to customize task bars, progress, parent tasks, milestones, labels, baselines, row and task bar height and connector lines in the Syncfusion® .NET MAUI Gantt control.
+description: Customize task bars in the Syncfusion .NET MAUI Gantt control with progress, milestones, labels, baselines, adjustable heights, and connector line styling.
 platform: gantt-sdk
 control: Gantt
 documentation: ug
@@ -23,33 +23,12 @@ Parent tasks (tasks that have child tasks) and child tasks have separate setting
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ChildNodeSettings)
 
-<table>
-<tr>
-<th>Property</th>
-<th>Available in</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_TaskBarBackground">TaskBarBackground</a></td>
-<td>Parent and child settings</td>
-<td>Fill color of the task bar.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_ProgressBackground">ProgressBackground</a></td>
-<td>Parent and child settings</td>
-<td>Fill color of the completed part of the task bar.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_ManualTaskBarBackground">ManualTaskBarBackground</a></td>
-<td>Child settings</td>
-<td>Fill color of a manually scheduled child task bar.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttParentNodeSettings.html#Syncfusion_Maui_Gantt_GanttParentNodeSettings_ManualParentMarkerBackground">ManualParentMarkerBackground</a></td>
-<td>Parent settings</td>
-<td>Color of the marker of a manually scheduled parent task.</td>
-</tr>
-</table>
+| Property | Available in | Description |
+| --- | --- | --- |
+| [TaskBarBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_TaskBarBackground) | Parent and child settings | Fill color of the task bar. |
+| [ProgressBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_ProgressBackground) | Parent and child settings | Fill color of the completed part of the task bar. |
+| [ManualTaskBarBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_ManualTaskBarBackground) | Child settings | Fill color of a manually scheduled child task bar. |
+| [ManualParentMarkerBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttParentNodeSettings.html#Syncfusion_Maui_Gantt_GanttParentNodeSettings_ManualParentMarkerBackground) | Parent settings | Color of the marker of a manually scheduled parent task. |
 
 ### Steps
 
@@ -181,28 +160,12 @@ Use the [LabelSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gant
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_LabelSettings)
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_LeftLabel">LeftLabel</a></td>
-<td>Name of the task property whose value is shown to the left of the task bar.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_RightLabel">RightLabel</a></td>
-<td>Name of the task property whose value is shown to the right of the task bar.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_TaskLabel">TaskLabel</a></td>
-<td>Name of the task property whose value is shown inside the task bar.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_LeftLabelTextStyle">LeftLabelTextStyle</a>, <a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_RightLabelTextStyle">RightLabelTextStyle</a>, <a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_TaskLabelTextStyle">TaskLabelTextStyle</a></td>
-<td>Text style of each label. A <a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTextStyle.html">GanttTextStyle</a> sets <code>TextColor</code>, <code>FontSize</code>, <code>FontFamily</code>, <code>FontAttributes</code> and <code>FontAutoScalingEnabled</code>.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| [LeftLabel](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_LeftLabel) | Name of the task property whose value is shown to the left of the task bar. |
+| [RightLabel](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_RightLabel) | Name of the task property whose value is shown to the right of the task bar. |
+| [TaskLabel](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_TaskLabel) | Name of the task property whose value is shown inside the task bar. |
+| [LeftLabelTextStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_LeftLabelTextStyle), [RightLabelTextStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_RightLabelTextStyle), [TaskLabelTextStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_TaskLabelTextStyle) | Text style of each label. A [GanttTextStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTextStyle.html) sets <code>TextColor</code>, <code>FontSize</code>, <code>FontFamily</code>, <code>FontAttributes</code> and <code>FontAutoScalingEnabled</code>. |
 
 Each label value is the **name** of a property of your task class. The value of that property is formatted with the current culture and displayed. No label is shown while the name is empty.
 

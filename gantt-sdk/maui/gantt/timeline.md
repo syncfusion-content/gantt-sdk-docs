@@ -22,24 +22,11 @@ The [TimelineSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt
 
 Each tier has the following properties:
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineTierSettings.html#Syncfusion_Maui_Gantt_GanttTimelineTierSettings_Mode">Mode</a></td>
-<td>The unit of time of the tier. It accepts the values of the <a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TimelineViewMode.html">TimelineViewMode</a> enumeration: <code>None</code>, <code>Minutes</code>, <code>Hour</code>, <code>Day</code>, <code>Week</code>, <code>Month</code> and <code>Year</code>. Set the top tier to <code>None</code> to show a single tier.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineTierSettings.html#Syncfusion_Maui_Gantt_GanttTimelineTierSettings_Count">Count</a></td>
-<td>The number of units that each cell of the tier spans. The default is 1.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineTierSettings.html#Syncfusion_Maui_Gantt_GanttTimelineTierSettings_Format">Format</a></td>
-<td>The .NET date and time format string of the cell labels. When it is empty, a default format is chosen for the mode.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| [Mode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineTierSettings.html#Syncfusion_Maui_Gantt_GanttTimelineTierSettings_Mode) | The unit of time of the tier. It accepts the values of the [TimelineViewMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TimelineViewMode.html) enumeration: `None`, `Minutes`, `Hour`, `Day`, `Week`, `Month` and `Year`. Set the top tier to `None` to show a single tier. |
+| [Count](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineTierSettings.html#Syncfusion_Maui_Gantt_GanttTimelineTierSettings_Count) | The number of units that each cell of the tier spans. The default is 1. |
+| [Format](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineTierSettings.html#Syncfusion_Maui_Gantt_GanttTimelineTierSettings_Format) | The .NET date and time format string of the cell labels. When it is empty, a default format is chosen for the mode. |
 
 ### Steps
 
@@ -195,32 +182,13 @@ gantt.ScrollToTaskbarOnClick = true;
 
 The following properties of [GanttTimelineSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html) change how the timeline looks.
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_Background">Background</a></td>
-<td>The background of the timeline header.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_BorderBrush">BorderBrush</a> and <a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_BorderThickness">BorderThickness</a></td>
-<td>The color and thickness of the timeline border.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_TimelineTextStyle">TimelineTextStyle</a></td>
-<td>The text style of the header labels, as a <a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTextStyle.html">GanttTextStyle</a>.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_NonWorkingDayBackground">NonWorkingDayBackground</a></td>
-<td>The background of the non-working days.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_HolidayBackground">HolidayBackground</a></td>
-<td>The background of the holidays.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| [Background](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_Background) | The background of the timeline header. |
+| [BorderBrush](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_BorderBrush) and [BorderThickness](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_BorderThickness) | The color and thickness of the timeline border. |
+| [TimelineTextStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_TimelineTextStyle) | The text style of the header labels, as a [GanttTextStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTextStyle.html). |
+| [NonWorkingDayBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_NonWorkingDayBackground) | The background of the non-working days. |
+| [HolidayBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_HolidayBackground) | The background of the holidays. |
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -263,32 +231,13 @@ An event marker draws a vertical line with a label at a day in the chart. Add [G
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EventMarkers)
 
-<table>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEventMarker.html#Syncfusion_Maui_Gantt_GanttEventMarker_Day">Day</a></td>
-<td>The day of the marker. The time part is ignored. A marker with the default value is not drawn.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEventMarker.html#Syncfusion_Maui_Gantt_GanttEventMarker_Label">Label</a></td>
-<td>The label text. When it is empty, only the line is drawn.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEventMarker.html#Syncfusion_Maui_Gantt_GanttEventMarker_Top">Top</a></td>
-<td>The vertical offset of the label from the top of the chart. When it is <code>null</code>, the labels are stacked automatically.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEventMarker.html#Syncfusion_Maui_Gantt_GanttEventMarker_StrokeColor">StrokeColor</a></td>
-<td>The color of the marker line. When it is <code>null</code>, the theme color is used.</td>
-</tr>
-<tr>
-<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEventMarker.html#Syncfusion_Maui_Gantt_GanttEventMarker_LabelBackgroundColor">LabelBackgroundColor</a></td>
-<td>The background of the label. When it is <code>null</code>, the theme color is used.</td>
-</tr>
-</table>
+| Property | Description |
+| --- | --- |
+| [Day](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEventMarker.html#Syncfusion_Maui_Gantt_GanttEventMarker_Day) | The day of the marker. The time part is ignored. A marker with the default value is not drawn. |
+| [Label](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEventMarker.html#Syncfusion_Maui_Gantt_GanttEventMarker_Label) | The label text. When it is empty, only the line is drawn. |
+| [Top](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEventMarker.html#Syncfusion_Maui_Gantt_GanttEventMarker_Top) | The vertical offset of the label from the top of the chart. When it is `null`, the labels are stacked automatically. |
+| [StrokeColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEventMarker.html#Syncfusion_Maui_Gantt_GanttEventMarker_StrokeColor) | The color of the marker line. When it is `null`, the theme color is used. |
+| [LabelBackgroundColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEventMarker.html#Syncfusion_Maui_Gantt_GanttEventMarker_LabelBackgroundColor) | The background of the label. When it is `null`, the theme color is used. |
 
 The [EventMarkerLineColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_EventMarkerLineColor), [EventMarkerLabelBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_EventMarkerLabelBackground) and [EventMarkerLabelTextColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_EventMarkerLabelTextColor) properties of `TimelineSettings` set the default colors for all markers.
 
