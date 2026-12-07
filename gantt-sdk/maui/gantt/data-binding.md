@@ -14,7 +14,7 @@ The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_DataSource)
 
-The samples on this page use the `GanttTask` and `GanttViewModel` classes created in [Getting Started](https://help.syncfusion.com/gantt-sdk/maui/gantt/getting-started).
+The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
 ## Binding a hierarchical collection
 
@@ -322,5 +322,5 @@ await gantt.RefreshAsync();
 
 ## See Also
 
-* [Task Mapping](https://help.syncfusion.com/gantt-sdk/maui/gantt/task-mapping) explains how to map custom property names to Gantt task fields.
-* [Editing](https://help.syncfusion.com/gantt-sdk/maui/gantt/editing) explains how to add, update and delete tasks.
+* `Task Mapping` explains how to map custom property names to Gantt task fields.
+* `Editing` explains how to add, update and delete tasks.

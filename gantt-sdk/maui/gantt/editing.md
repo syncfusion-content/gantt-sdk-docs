@@ -14,7 +14,7 @@ The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html)
 
-The samples on this page use the `GanttTask` and `GanttViewModel` classes created in [Getting Started](https://help.syncfusion.com/gantt-sdk/maui/gantt/getting-started).
+The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
 ## Enabling editing
 
@@ -90,7 +90,7 @@ Content = gantt;
 
 ## Editing in the grid
 
-When `AllowEditing` is `true`, the values of a task can be edited in the grid cells. A committed edit updates the bound task object. Editing in the grid depends on the columns shown, so see [Columns](https://help.syncfusion.com/gantt-sdk/maui/gantt/columns) to choose which task properties are displayed.
+When `AllowEditing` is `true`, the values of a task can be edited in the grid cells. A committed edit updates the bound task object. Editing in the grid depends on the columns shown, so see `Columns` to choose which task properties are displayed.
 
 ## Editing task bars
 
@@ -337,9 +337,9 @@ private void OnTaskbarEdited(object? sender, TaskbarEditedEventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
-The dialog events [DialogOpening](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_DialogOpening), [DialogOpened](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_DialogOpened) and [DialogClosing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_DialogClosing) are raised around the add and edit dialogs. See [Events](https://help.syncfusion.com/gantt-sdk/maui/gantt/events) for the details of every event.
+The dialog events [DialogOpening](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_DialogOpening), [DialogOpened](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_DialogOpened) and [DialogClosing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_DialogClosing) are raised around the add and edit dialogs. See `Events` for the details of every event.
 
 ## See Also
 
-* [Dependencies](https://help.syncfusion.com/gantt-sdk/maui/gantt/dependencies) explains how editing a task bar updates its predecessors.
-* [Selection](https://help.syncfusion.com/gantt-sdk/maui/gantt/selection) explains how to select the task to edit.
+* `Dependencies` explains how editing a task bar updates its predecessors.
+* `Selection` explains how to select the task to edit.

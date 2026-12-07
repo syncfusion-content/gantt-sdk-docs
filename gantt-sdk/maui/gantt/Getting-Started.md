@@ -31,7 +31,7 @@ Before proceeding, ensure the following are set up:
 ## Step 2: Install the Syncfusion<sup>®</sup> MAUI Gantt NuGet package
 
 1. In **Solution Explorer**, right-click the project and choose **Manage NuGet Packages**.
-2. Search for [Syncfusion.Maui.Gantt](https://www.nuget.org/packages/Syncfusion.Maui.Gantt/) and install the latest version.
+2. Search for `Syncfusion.Maui.Gantt` and install the latest version.
 3. Ensure the necessary dependencies are installed correctly, and the project is restored.
 
 {% endtabcontent %}
@@ -79,7 +79,7 @@ Before proceeding, ensure the following are set up:
 ## Step 2: Install the Syncfusion<sup>®</sup> MAUI Gantt NuGet package
 
 1. In **Solution Explorer,** right-click the project and choose **Manage NuGet Packages.**
-2. Search for [Syncfusion.Maui.Gantt](https://www.nuget.org/packages/Syncfusion.Maui.Gantt/) and install the latest version.
+2. Search for `Syncfusion.Maui.Gantt` and install the latest version.
 3. Ensure the necessary dependencies are installed correctly, and the project is restored. If not, open the Terminal in Rider and manually run: `dotnet restore`
 
 {% endtabcontent %}
@@ -309,8 +309,5 @@ public class GanttViewModel
 
 {% endhighlight %}
 {% endtabs %}
-
-<!-- TODO: Add the Getting Started screenshot captured from the Sample Browser Gantt > Getting Started > Overview sample. -->
-<!-- ![.NET MAUI Gantt with hierarchy, progress, milestones and dependencies](images/getting-started/gantt-getting-started.png) -->
 
 <!-- TODO: Add the link to the Gantt Getting Started sample on GitHub once the sample repository is published. -->

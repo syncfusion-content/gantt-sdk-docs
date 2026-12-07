@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Row Drag and Drop in .NET MAUI Gantt | Syncfusion
-description: Learn how to reorder and reparent tasks by dragging rows in the grid, and how to cancel a drag or a drop with events in the Syncfusion® .NET MAUI Gantt control.
+description: Learn how to reorder and reparent tasks by dragging rows in the grid, and cancel a drag or a drop with events in the Syncfusion® .NET MAUI Gantt control.
 platform: gantt-sdk
 control: Gantt
 documentation: ug
@@ -14,7 +14,7 @@ The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.
 
 N> Row drag and drop changes only the hierarchy and the order of the rows. The dates, the progress and the predecessors of the tasks are not edited.
 
-The samples on this page use the `GanttTask` and `GanttViewModel` classes created in [Getting Started](https://help.syncfusion.com/gantt-sdk/maui/gantt/getting-started).
+The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
 ## Enabling row drag and drop
 
@@ -154,6 +154,6 @@ private void OnRowDropped(object? sender, RowDroppedEventArgs e)
 
 ## See also
 
-* [Data Binding](https://help.syncfusion.com/gantt-sdk/maui/gantt/data-binding)
-* [Expand and Collapse](https://help.syncfusion.com/gantt-sdk/maui/gantt/expand-and-collapse)
-* [Events](https://help.syncfusion.com/gantt-sdk/maui/gantt/events)
+* `Data Binding`
+* `Expand and Collapse`
+* `Events`

@@ -12,7 +12,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 A dependency links two tasks so that the schedule of one task depends on the schedule of another. The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control reads the predecessors of each task from a text property, validates them, and draws a connector line between the linked task bars.
 
-The samples on this page use the `GanttTask` and `GanttViewModel` classes created in [Getting Started](https://help.syncfusion.com/gantt-sdk/maui/gantt/getting-started).
+The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
 ## Defining predecessors
 
@@ -161,7 +161,7 @@ Dependencies move the successor tasks when you edit a predecessor. The following
 | --- | --- | --- |
 | [EnablePredecessorValidation](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnablePredecessorValidation) | <code>true</code> | Validates the predecessors and uses them to schedule tasks. When <code>false</code>, the predecessor values are kept and the connectors are drawn, but dependency scheduling and validation are skipped. |
 | [AutoUpdatePredecessorOffset](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoUpdatePredecessorOffset) | <code>true</code> | Rewrites the offsets of the incoming predecessors of an edited task when its dates change. When <code>false</code>, the predecessor text is never changed by moving a task. |
-| [ValidateManualTasksOnLinking](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ValidateManualTasksOnLinking) | <code>false</code> | Includes manually scheduled tasks in predecessor validation and scheduling. See [Scheduling](https://help.syncfusion.com/gantt-sdk/maui/gantt/scheduling). |
+| [ValidateManualTasksOnLinking](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ValidateManualTasksOnLinking) | <code>false</code> | Includes manually scheduled tasks in predecessor validation and scheduling. See `Scheduling`. |
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnablePredecessorValidation)
 
@@ -263,6 +263,6 @@ private void OnTaskConnectorChanged(object? sender, TaskConnectorChangedEventArg
 
 ## See also
 
-* [Task Mapping](https://help.syncfusion.com/gantt-sdk/maui/gantt/task-mapping)
-* [Scheduling](https://help.syncfusion.com/gantt-sdk/maui/gantt/scheduling)
-* [Events](https://help.syncfusion.com/gantt-sdk/maui/gantt/events)
+* `Task Mapping`
+* `Scheduling`
+* `Events`

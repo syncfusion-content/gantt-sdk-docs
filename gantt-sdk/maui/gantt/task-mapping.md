@@ -195,7 +195,7 @@ gantt.DataSource = viewModel.Tasks;
 {% endhighlight %}
 {% endtabs %}
 
-N> The task class used here needs a `Duration` property (for example, a `double`) in addition to the properties used in [Getting Started](https://help.syncfusion.com/gantt-sdk/maui/gantt/getting-started).
+N> The task class used here needs a `Duration` property (for example, a `double`) in addition to the properties used in `Getting Started`.
 
 ## Changing the mapping at run time
 
@@ -211,5 +211,5 @@ gantt.GanttTaskFields.Name = "Title";
 
 ## See Also
 
-* [Data Binding](https://help.syncfusion.com/gantt-sdk/maui/gantt/data-binding) explains hierarchical, flat and observable bindings.
-* [Taskbar Customization](https://help.syncfusion.com/gantt-sdk/maui/gantt/taskbar-customization) explains milestones, labels and baselines.
+* `Data Binding` explains hierarchical, flat and observable bindings.
+* `Taskbar Customization` explains milestones, labels and baselines.

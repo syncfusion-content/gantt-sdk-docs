@@ -14,7 +14,7 @@ The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_Columns)
 
-The samples on this page use the `GanttTask` and `GanttViewModel` classes created in [Getting Started](https://help.syncfusion.com/gantt-sdk/maui/gantt/getting-started).
+The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
 ## Auto-generated columns
 
@@ -202,5 +202,5 @@ gantt.FrozenColumns = 1;
 
 ## See Also
 
-* [Task Mapping](https://help.syncfusion.com/gantt-sdk/maui/gantt/task-mapping) explains how task properties are mapped to Gantt fields.
-* [Editing](https://help.syncfusion.com/gantt-sdk/maui/gantt/editing) explains how to edit the values shown in the columns.
+* `Task Mapping` explains how task properties are mapped to Gantt fields.
+* `Editing` explains how to edit the values shown in the columns.
