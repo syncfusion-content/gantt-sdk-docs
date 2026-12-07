@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 # Expand and Collapse in .NET MAUI Gantt
 
-Tasks that have child tasks are displayed as parent tasks. The user can tap the expander icon of a parent task to show or hide its child tasks. The grid and the timeline chart stay in sync, so the task bars of the hidden child tasks are hidden too. You can also expand and collapse tasks from code and handle the related events.
+Tasks that have child tasks are displayed as parent tasks. Tapping a parent task's expander icon shows or hides its child tasks. The grid and the timeline chart stay in sync, so the task bars of collapsed children are also hidden. Tasks can also be expanded or collapsed in code, and related events can be handled.
 
 The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
@@ -103,7 +103,7 @@ private async void OnCollapseAllClicked(object? sender, EventArgs e)
 
 ## Expanding and collapsing a task
 
-* [ExpandNode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandNode) and [CollapseNode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseNode) take the task object from your data source.
+* [ExpandNode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandNode) and [CollapseNode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseNode) take the task object from the data source.
 * [ExpandByKeyAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandByKeyAsync) and [CollapseByKeyAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseByKeyAsync) take the id of the task. They do nothing for an unknown id or when the `Id` field is not mapped.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandNode)
@@ -133,9 +133,9 @@ The Gantt raises the following events when a parent task expands or collapses. T
 | Event | Argument type | Description |
 | --- | --- | --- |
 | [Expanding](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanding) | <code>TreeGridNodeExpandingEventArgs</code> | Occurs before a task expands. Set <code>Cancel</code> to <code>true</code> to keep the task collapsed. |
-| [Expanded](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanded) | <code>TreeGridNodeExpandedEventArgs</code> | Occurs after a task expanded and the visible tasks are refreshed. |
+| [Expanded](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanded) | <code>TreeGridNodeExpandedEventArgs</code> | Occurs after a task is expanded and the visible tasks are refreshed. |
 | [Collapsing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsing) | <code>TreeGridNodeCollapsingEventArgs</code> | Occurs before a task collapses. Set <code>Cancel</code> to <code>true</code> to keep the task expanded. |
-| [Collapsed](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsed) | <code>TreeGridNodeCollapsedEventArgs</code> | Occurs after a task collapsed and the visible tasks are refreshed. |
+| [Collapsed](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsed) | <code>TreeGridNodeCollapsedEventArgs</code> | Occurs after a task is collapsed and the visible tasks are refreshed. |
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanding)
 

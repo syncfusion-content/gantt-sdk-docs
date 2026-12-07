@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 # Getting Started with .NET MAUI Gantt
 
-This section provides a quick overview for working with Essential<sup>®</sup> Gantt for .NET MAUI. It lets you plan and track a project as a hierarchy of tasks, with task bars, progress, milestones, and dependencies on a timeline.
+This section provides a quick overview for working with Essential<sup>®</sup> Gantt for .NET MAUI. The control supports project planning and tracking through a task hierarchy with task bars, progress, milestones, and dependencies on a timeline.
 
 {% tabcontents %}
 {% tabcontent Visual Studio %}
@@ -43,19 +43,19 @@ Before proceeding, ensure the following are set up:
 
 1. Install [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or later.
 2. Set up a .NET MAUI environment with Visual Studio Code.
-3. Ensure that the .NET MAUI workloads are installed and configured as described [here](https://learn.microsoft.com/en-us/dotnet/maui/get-started/installation?view=net-maui-9.0&tabs=visual-studio-code).
+3. Install and configure the .NET MAUI workloads as described in the [.NET MAUI installation guide](https://learn.microsoft.com/en-us/dotnet/maui/get-started/installation?view=net-maui-9.0&tabs=visual-studio-code).
 
 ## Step 1: Create a new .NET MAUI project
 
 1. Open the Command Palette by pressing **Ctrl+Shift+P** and type **.NET:New Project** and press Enter.
 2. Choose the **.NET MAUI App** template.
 3. Select the project location, type the project name and press Enter.
-4. Then choose **Create project**
+4. Choose **Create project**.
 
 ## Step 2: Install the Syncfusion<sup>®</sup> MAUI Gantt NuGet package
 
 1. Press <kbd>Ctrl</kbd> + <kbd>`</kbd> (backtick) to open the integrated terminal in Visual Studio Code.
-2. Ensure you are in the project root directory where your .csproj file is located.
+2. Ensure the terminal is in the project root directory containing the .csproj file.
 3. Run the command `dotnet add package Syncfusion.Maui.Gantt` to install the Syncfusion<sup>®</sup> .NET MAUI Gantt package.
 4. To ensure all dependencies are installed, run `dotnet restore`.
 
@@ -68,19 +68,19 @@ Before proceeding, ensure the following are set up:
 
 1. Install [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or later.
 2. Set up a .NET MAUI environment with JetBrains Rider 2024.3 or later.
-3. Make sure the MAUI workloads are installed and configured as described [here.](https://www.jetbrains.com/help/rider/MAUI.html#before-you-start)
+3. Install and configure the MAUI workloads as described in the [Rider MAUI setup guide](https://www.jetbrains.com/help/rider/MAUI.html#before-you-start).
 
 ## Step 1: Create a new .NET MAUI project
 
-1. Go to **File > New Solution,** Select .NET (C#) and choose the .NET MAUI App template.
-2. Enter the Project Name, Solution Name, and Location.
-3. Select the .NET framework version and click Create.
+1. Go to **File > New Solution**, select **.NET (C#)**, and choose the **.NET MAUI App** template.
+2. Enter the project name, solution name, and location.
+3. Select the .NET framework version and click **Create**.
 
 ## Step 2: Install the Syncfusion<sup>®</sup> MAUI Gantt NuGet package
 
-1. In **Solution Explorer,** right-click the project and choose **Manage NuGet Packages.**
+1. In **Solution Explorer**, right-click the project and choose **Manage NuGet Packages**.
 2. Search for `Syncfusion.Maui.Gantt` and install the latest version.
-3. Ensure the necessary dependencies are installed correctly, and the project is restored. If not, open the Terminal in Rider and manually run: `dotnet restore`
+3. Restore the project after installing the package. If Rider does not restore it automatically, open the terminal and run `dotnet restore`.
 
 {% endtabcontent %}
 {% endtabcontents %}
@@ -105,11 +105,11 @@ builder.ConfigureSyncfusionCore();
 
 ## Step 4: Register the Syncfusion license key
 
-Syncfusion<sup>®</sup> controls require a valid license key. Register the license key in your application as described in [How to Register Syncfusion License Key in Application](https://help.syncfusion.com/gantt-sdk/licensing/license-key-registration).
+Syncfusion<sup>®</sup> controls require a valid license key. Register the license key in the application as described in [How to Register Syncfusion License Key in Application](https://help.syncfusion.com/gantt-sdk/licensing/license-key-registration).
 
 ## Step 5: Import the Gantt namespace
 
-Add the following namespace in your XAML or C#.
+Add the following namespace in the XAML or C# file.
 
 {% tabs %}
 {% highlight xaml %}
@@ -126,7 +126,7 @@ using Syncfusion.Maui.Gantt;
 
 ## Step 6: Populate .NET MAUI Gantt data
 
-Initialize the .NET MAUI [`SfGantt`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control, bind your task data to it, and map the data properties to Gantt task fields.
+Initialize the .NET MAUI [`SfGantt`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control, bind task data to it, and map the data properties to Gantt task fields.
 
 ### Creating the task model and view model
 
@@ -140,7 +140,7 @@ Bind the task collection to the [`DataSource`](https://help.syncfusion.com/cr/ma
 
 ### Mapping task fields
 
-Set the [`GanttTaskFields`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html) property to tell the Gantt which data properties supply each task field. Each value is the **name** of a property in your task class.
+Set the [`GanttTaskFields`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html) property to tell the Gantt which data properties supply each task field. Each value is the **name** of a property in the task class.
 
 | GanttTaskFields property | Purpose |
 |---|---|

@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 # Scheduling in .NET MAUI Gantt
 
-The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control can schedule task dates for you. It uses the project calendar, which is made of the work week, the working hours and the holidays, together with the task dependencies. This page explains the scheduling modes and the calendar options.
+The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control can calculate task dates automatically. It uses the project calendar, which is made of the work week, the working hours and the holidays, together with the task dependencies. This page explains the scheduling modes and the calendar options.
 
 The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
@@ -29,7 +29,7 @@ The [TaskMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt
 ### Steps
 
 1. Set the `TaskMode` property.
-2. For the `Custom` mode, add a `bool` property such as `IsManual` to your task class and map it with `GanttTaskFields.Manual`.
+2. For the `Custom` mode, add a `bool` property such as `IsManual` to the task class and map it with `GanttTaskFields.Manual`.
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -275,7 +275,7 @@ To change the color of the highlighted days, set the [NonWorkingDayBackground](h
 The [Holidays](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_Holidays) property holds a collection of [GanttHoliday](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttHoliday.html) objects. A holiday is never a working day. Each holiday has the following properties:
 
 * `From` is the first day of the holiday.
-* `To` is the last day of the holiday. When you do not set it, the holiday lasts one day. The time part of the date is ignored.
+* `To` is the last day of the holiday. When no end date is specified, the holiday lasts one day. The time part of the date is ignored.
 * `Label` is the text shown for the holiday in the timeline.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_Holidays)

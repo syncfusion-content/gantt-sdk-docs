@@ -18,28 +18,28 @@ The samples on this page use the `GanttTask` and `GanttViewModel` classes create
 
 ## Auto-generated columns
 
-The Gantt creates grid columns for the properties of your task class. The [AutoGenerateColumnsMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoGenerateColumnsMode) property controls how this happens. The default value is `Reset`.
+The Gantt generates grid columns from the properties defined in the task class. The [AutoGenerateColumnsMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoGenerateColumnsMode) property controls how this happens. The default value is `Reset`.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoGenerateColumnsMode)
 
 | Mode | Description |
 | --- | --- |
-| <code>None</code> | Shows only the columns that you add to the <code>Columns</code> collection. |
-| <code>Reset</code> | Keeps the columns you define and generates columns for the remaining properties of the data source. This is the default value. |
-| <code>ResetAll</code> | Clears all columns, including the ones you defined, when the data source changes and generates them again from the new data source. |
-| <code>RetainOld</code> | Generates columns for all properties only when no columns are defined. If columns are defined, they are kept and no others are generated. |
-| <code>SmartReset</code> | Keeps the columns you defined and the columns whose <code>MappingName</code> matches a property of the new data source. Columns for newly introduced properties are generated. |
+| <code>None</code> | Displays only columns present in the <code>Columns</code> collection. |
+| <code>Reset</code> | Retains configured columns and generates columns for the remaining properties of the data source. This is the default value. |
+| <code>ResetAll</code> | Clears all columns, including configured columns, when the data source changes, then regenerates them from the new data source. |
+| <code>RetainOld</code> | Generates columns for all properties when no columns are defined. Otherwise, existing columns are retained and no additional columns are generated. |
+| <code>SmartReset</code> | Retains configured columns and columns whose <code>MappingName</code> matches a property of the new data source. Columns for newly introduced properties are generated. |
 
 The values come from the `AutoGenerateColumnsMode` enumeration of the Syncfusion® .NET MAUI TreeGrid.
 
 ## Custom columns
 
-To control exactly which columns are shown, set `AutoGenerateColumnsMode` to `None` and add a `GanttColumn` for each property. Set [MappingName](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.TreeGridColumn.html#Syncfusion_Maui_TreeGrid_TreeGridColumn_MappingName) to the name of the task property that the column shows.
+To display a specific set of columns, set `AutoGenerateColumnsMode` to `None` and add a `GanttColumn` for each required property. Set [MappingName](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.TreeGridColumn.html#Syncfusion_Maui_TreeGrid_TreeGridColumn_MappingName) to the name of the task property displayed in the column.
 
 ### Steps
 
 1. Set `AutoGenerateColumnsMode` to `None`.
-2. Add a `GanttColumn` to `SfGantt.Columns` for each property to show.
+2. Add a `GanttColumn` to `SfGantt.Columns` for each required property.
 3. Set `MappingName` and `HeaderText` on each column.
 
 {% tabs %}
@@ -100,7 +100,7 @@ Content = gantt;
 
 ![MAUI Gantt custom columns](images/maui-gantt-custom-columns.png)
 
-N> The `AutoGenerateColumnsMode` and `TreeGridColumnWidthMode` enumerations belong to the Syncfusion® .NET MAUI TreeGrid, so add `using Syncfusion.Maui.TreeGrid;` to the C# file. The `Columns` collection is a definition surface. It is not updated when the user reorders columns by dragging.
+N> The `AutoGenerateColumnsMode` and `TreeGridColumnWidthMode` enumerations are part of the Syncfusion® .NET MAUI TreeGrid. Include `using Syncfusion.Maui.TreeGrid;` in the C# file to access them. The `Columns` collection defines the displayed columns but does not track reordering by dragging.
 
 ## Hiding a column
 
@@ -142,7 +142,7 @@ gantt.Columns.Add(new GanttColumn { MappingName = "Id", HeaderText = "ID", Width
 
 ## Resizing columns
 
-Set [AllowResizing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowResizing) to `true` to let users resize a column by dragging the edge of its header. The default value is `false`.
+Setting [AllowResizing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowResizing) to `true` enables column resizing by dragging the edge of its header. The default value is `false`.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowResizing)
 
@@ -162,7 +162,7 @@ gantt.AllowResizing = true;
 
 ## Reordering columns
 
-Set [AllowReordering](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowReordering) to `true` to let users change the column order by dragging a header. The default value is `false`.
+Setting [AllowReordering](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowReordering) to `true` enables column reordering by dragging a header. The default value is `false`.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowReordering)
 

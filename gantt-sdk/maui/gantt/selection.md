@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 # Selection in .NET MAUI Gantt
 
-The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control lets users select tasks in the grid. The selection is synchronized between the grid and the timeline chart, so selecting a row also highlights its task bar. Selection options are configured through the [GanttSelectionSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GanttSelectionSettings) property.
+The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control supports task selection in the grid. The selection is synchronized between the grid and the timeline chart, so selecting a row also highlights its task bar. Selection options are configured through the [GanttSelectionSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GanttSelectionSettings) property.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSelectionSettings.html)
 
@@ -18,7 +18,7 @@ The samples on this page use the `GanttTask` and `GanttViewModel` classes create
 
 ## Enabling and disabling selection
 
-The [AllowSelection](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowSelection) property turns selection on or off. The default value is `true`. When it is `false`, no task can be selected. When you set it back to `true`, the previous selection mode is restored.
+The [AllowSelection](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowSelection) property turns selection on or off. The default value is `true`. When it is `false`, no task can be selected. When this property is set back to `true`, the previous selection mode is restored.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowSelection)
 

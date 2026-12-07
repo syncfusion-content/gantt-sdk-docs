@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 # Taskbar Customization in .NET MAUI Gantt
 
-The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control draws every task as a task bar in the timeline chart. You can change the colors of parent and child task bars and of their progress, show text labels around task bars, display milestones and baselines, and change the height of rows and task bars.
+The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control draws every task as a task bar in the timeline chart. The control supports customizing parent and child task bar and progress colors, displaying labels, showing milestones and baselines, and adjusting row and task bar heights.
 
 The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
@@ -33,7 +33,7 @@ Parent tasks (tasks that have child tasks) and child tasks have separate setting
 ### Steps
 
 1. Create a `GanttParentNodeSettings` and a `GanttChildNodeSettings` object.
-2. Set the brush properties that you want to change.
+2. Set the brush properties to customize.
 3. Assign them to the `ParentNodeSettings` and `ChildNodeSettings` properties of `SfGantt`.
 
 {% tabs %}
@@ -106,7 +106,7 @@ The completed part of a task bar is drawn from the value of the property mapped 
 
 A milestone is a task with no duration that marks an important date. A milestone is drawn as a diamond at the start date of the task.
 
-To mark a task as a milestone, map the [Milestone](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Milestone) property to a Boolean property of your task class.
+To mark a task as a milestone, map the [Milestone](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Milestone) property to a Boolean property of the task class.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Milestone)
 
@@ -167,7 +167,7 @@ Use the [LabelSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gant
 | [TaskLabel](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_TaskLabel) | Name of the task property whose value is shown inside the task bar. |
 | [LeftLabelTextStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_LeftLabelTextStyle), [RightLabelTextStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_RightLabelTextStyle), [TaskLabelTextStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_TaskLabelTextStyle) | Text style of each label. A [GanttTextStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTextStyle.html) sets <code>TextColor</code>, <code>FontSize</code>, <code>FontFamily</code>, <code>FontAttributes</code> and <code>FontAutoScalingEnabled</code>. |
 
-Each label value is the **name** of a property of your task class. The value of that property is formatted with the current culture and displayed. No label is shown while the name is empty.
+Each label value is the **name** of a property of the task class. The value of that property is formatted with the current culture and displayed. No label is shown while the name is empty.
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -207,7 +207,7 @@ gantt.LabelSettings = new GanttLabelSettings
 
 ## Baseline
 
-A baseline shows the originally planned dates of a task under its task bar, so you can compare the plan with the current schedule.
+A baseline shows the originally planned dates of a task under its task bar, to compare the plan with the current schedule.
 
 ### Steps
 

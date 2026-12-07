@@ -42,7 +42,7 @@ This page lists the public members of the [SfGantt](https://help.syncfusion.com/
 | [ProgressBarBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ProgressBarBackground) | Brush | Gets or sets the brush used to fill the progress portion of task bars. |
 | [Toolbar](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_Toolbar) | ObservableCollection&lt;object&gt; | Gets or sets the toolbar entries, rendered in collection order. |
 | [EventMarkers](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EventMarkers) | ObservableCollection&lt;GanttEventMarker&gt; | Gets or sets the event markers, drawn as vertical lines with labels at their days. |
-| [Columns](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_Columns) | ObservableCollection&lt;GanttColumn&gt; | Gets the collection of user-defined grid columns. |
+| [Columns](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_Columns) | ObservableCollection&lt;GanttColumn&gt; | Gets the collection of custom grid columns. |
 | [AutoGenerateColumnsMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoGenerateColumnsMode) | AutoGenerateColumnsMode | Gets or sets the mode that determines how grid columns are automatically generated from the data source. |
 | [AllowResizing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowResizing) | bool | Gets or sets a value indicating whether grid columns can be resized by dragging their header edges. |
 | [AllowReordering](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowReordering) | bool | Gets or sets a value indicating whether grid columns can be reordered by dragging their headers. |
@@ -141,9 +141,9 @@ The events of the Gantt are grouped in the [GanttEvents](https://help.syncfusion
 | [DialogClosing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_DialogClosing) | EventHandler&lt;[GanttDialogCloseEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDialogCloseEventArgs.html)&gt; | Occurs before the edit dialog closes. |
 | [OnToolbarClick](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_OnToolbarClick) | EventHandler&lt;ToolbarTappedEventArgs&gt; | Occurs when a custom SfToolbarItem in Toolbar is tapped. |
 | [Expanding](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanding) | EventHandler&lt;TreeGridNodeExpandingEventArgs&gt; | Occurs before a task node expands. |
-| [Expanded](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanded) | EventHandler&lt;TreeGridNodeExpandedEventArgs&gt; | Occurs after a task node expanded and the visible task collection has been refreshed. |
+| [Expanded](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanded) | EventHandler&lt;TreeGridNodeExpandedEventArgs&gt; | Occurs after a task node is expanded and the visible task collection has been refreshed. |
 | [Collapsing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsing) | EventHandler&lt;TreeGridNodeCollapsingEventArgs&gt; | Occurs before a task node collapses. |
-| [Collapsed](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsed) | EventHandler&lt;TreeGridNodeCollapsedEventArgs&gt; | Occurs after a task node collapsed and the visible task collection has been refreshed. |
+| [Collapsed](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsed) | EventHandler&lt;TreeGridNodeCollapsedEventArgs&gt; | Occurs after a task node is collapsed and the visible task collection has been refreshed. |
 | [TaskbarEditing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskbarEditing) | EventHandler&lt;[TaskbarEditingEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskbarEditingEventArgs.html)&gt; | Occurs before a taskbar interaction (drag, resize, progress edit) begins. |
 | [TaskbarEdited](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskbarEdited) | EventHandler&lt;[TaskbarEditedEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskbarEditedEventArgs.html)&gt; | Occurs after a taskbar interaction (drag, resize, progress edit) has been committed to the data source. |
 | [RowDragStarting](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDragStarting) | EventHandler&lt;[RowDragStartingEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDragStartingEventArgs.html)&gt; | Occurs before a row drag begins. |
@@ -188,7 +188,7 @@ Configures editing. Set it to the `EditSettings` property.
 | [AllowEditing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowEditing) | bool | Gets or sets a value indicating whether the grid cells (task name, start date, end date, duration, progress, predecessor) can be edited. |
 | [AllowTaskbarEditing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowTaskbarEditing) | bool | Gets or sets a value indicating whether chart interaction editing (taskbar drag, resize, progress resize and dependency edits) is enabled. |
 | [AllowAdding](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowAdding) | bool | Gets or sets a value indicating whether new records can be added to the Gantt chart. |
-| [AllowDeleting](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowDeleting) | bool | Gets or sets a value indicating whether the user is allowed to delete items from the Gantt chart. |
+| [AllowDeleting](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowDeleting) | bool | Gets or sets a value indicating whether items can be deleted from the Gantt chart. |
 
 
 ### GanttSelectionSettings
@@ -228,7 +228,7 @@ Configures the splitter between the grid and the chart. Set it to the `SplitterS
 | [View](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSplitterSettings.html#Syncfusion_Maui_Gantt_GanttSplitterSettings_View) | [GanttSplitterView](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSplitterView.html) | Gets or sets the predefined splitter layout. |
 | [MinimumPosition](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSplitterSettings.html#Syncfusion_Maui_Gantt_GanttSplitterSettings_MinimumPosition) | double | Gets or sets the minimum width of the TreeGrid pane in device-independent units. |
 | [MaximumPosition](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSplitterSettings.html#Syncfusion_Maui_Gantt_GanttSplitterSettings_MaximumPosition) | double | Gets or sets the maximum width of the TreeGrid pane in device-independent units. |
-| [AllowResize](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSplitterSettings.html#Syncfusion_Maui_Gantt_GanttSplitterSettings_AllowResize) | bool | Gets or sets a value indicating whether the user can drag the splitter. |
+| [AllowResize](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSplitterSettings.html#Syncfusion_Maui_Gantt_GanttSplitterSettings_AllowResize) | bool | Gets or sets a value indicating whether the splitter can be dragged. |
 | [SeparatorSize](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSplitterSettings.html#Syncfusion_Maui_Gantt_GanttSplitterSettings_SeparatorSize) | double | Gets or sets the thickness of the separator. |
 | [SeparatorBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSplitterSettings.html#Syncfusion_Maui_Gantt_GanttSplitterSettings_SeparatorBackground) | Brush? | Gets or sets the background of the separator. |
 | [ResizeIconColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSplitterSettings.html#Syncfusion_Maui_Gantt_GanttSplitterSettings_ResizeIconColor) | Color? | Gets or sets the color of the drag indicator. |
@@ -412,7 +412,7 @@ Describes one predecessor-to-successor dependency of a task, as returned in `Gan
 
 ### GanttColumn
 
-Represents a grid column. Add it to the `Columns` collection. `GanttColumn` inherits from `TreeGridColumn` and adds no members of its own. See `Columns` for the column properties that you can use.
+Represents a grid column. Add it to the `Columns` collection. `GanttColumn` inherits from `TreeGridColumn` and adds no members of its own. See `Columns` for the available column properties.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttColumn.html)
 

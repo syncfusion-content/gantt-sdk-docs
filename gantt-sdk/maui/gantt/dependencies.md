@@ -22,7 +22,7 @@ Map the property that holds the predecessors of a task to the [Dependency](https
 
 ### Steps
 
-1. Add a string property such as `Predecessors` to your task class.
+1. Add a string property such as `Predecessors` to the task class.
 2. Set it to the id of each predecessor task. Separate several predecessors with commas, for example `"3,4"`.
 3. Map the property with `GanttTaskFields.Dependency`.
 
@@ -67,7 +67,7 @@ Content = gantt;
 
 ## Dependency types
 
-Add the dependency type after the task id. When you do not add a type, the Gantt uses `FS`. The [GanttDependencyType](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyType.html) enumeration lists the supported types.
+Add the dependency type after the task id. When no type is specified, the Gantt uses `FS`. The [GanttDependencyType](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyType.html) enumeration lists the supported types.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyType.html)
 
@@ -80,7 +80,7 @@ Add the dependency type after the task id. When you do not add a type, the Gantt
 
 ## Lag and lead
 
-Add an offset after the type to delay or advance the successor. Use `+` for a delay (lag) and `-` for an advance (lead). The offset can use days, hours or minutes. Days are used when you do not add a unit.
+Add an offset after the type to delay or advance the successor. Use `+` for a delay (lag) and `-` for an advance (lead). The offset can use days, hours or minutes. Days are the default when no unit is specified.
 
 | Predecessor text | Meaning |
 |---|---|
@@ -155,7 +155,7 @@ gantt.DependencyTypes = new List<GanttDependencyType>
 
 ## Validation and scheduling
 
-Dependencies move the successor tasks when you edit a predecessor. The following properties control this behavior.
+Dependencies move the successor tasks when a predecessor is edited. The following properties control this behavior.
 
 | Property | Default | Description |
 | --- | --- | --- |
@@ -220,7 +220,7 @@ gantt.RemovePredecessor(4);
 
 ## Dependency events
 
-The `TaskConnectorChanging` and `TaskConnectorChanged` events notify you when the predecessors of a task change through an edit. Use `TaskConnectorChanging` to reject a change by setting `Cancel` to `true`.
+The `TaskConnectorChanging` and `TaskConnectorChanged` events indicate when the predecessors of a task change through an edit. Use `TaskConnectorChanging` to reject a change by setting `Cancel` to `true`.
 
 | Event | Argument type | Properties |
 | --- | --- | --- |

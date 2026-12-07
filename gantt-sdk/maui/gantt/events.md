@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 # Events in .NET MAUI Gantt
 
-The events of the [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control are grouped in the [GanttEvents](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html) class. Access the group through the [GanttEvents](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GanttEvents) property of the Gantt. The `GanttEvents` object is created for you, so you only attach handlers to it.
+The events of the [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control are grouped in the [GanttEvents](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html) class. Access the group through the [GanttEvents](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GanttEvents) property of the Gantt. The `GanttEvents` object is created automatically, and event handlers can be attached directly.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html)
 
@@ -38,7 +38,7 @@ gantt.GanttEvents.RowSelected += OnRowSelected;
 {% endhighlight %}
 {% endtabs %}
 
-Some event argument classes belong to other Syncfusion® .NET MAUI controls that the Gantt uses internally. Add the matching `using` directive to your C# file: `Syncfusion.Maui.TreeGrid` for the selection, hierarchy and cell editing events, `Syncfusion.Maui.Toolbar` for the toolbar event, and `Syncfusion.Maui.GridSplitter` for the splitter events.
+Some event argument classes belong to other Syncfusion® .NET MAUI controls that the Gantt uses internally. Add the matching `using` directive to the C# file: `Syncfusion.Maui.TreeGrid` for the selection, hierarchy and cell editing events, `Syncfusion.Maui.Toolbar` for the toolbar event, and `Syncfusion.Maui.GridSplitter` for the splitter events.
 
 The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
@@ -97,7 +97,7 @@ The event uses `EventArgs`, which has no extra data.
 
 **Usage**
 
-Use it to run actions that need a rendered Gantt, such as scrolling to a date.
+Use it to run actions that require a rendered Gantt, such as scrolling to a date.
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -176,7 +176,7 @@ The event uses `EventArgs`, which has no extra data.
 
 **Usage**
 
-Use it to release the resources that you created for the Gantt.
+Use it to release resources held by the Gantt.
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -351,7 +351,7 @@ private void OnExpanding(object? sender, TreeGridNodeExpandingEventArgs e)
 
 ### Expanded
 
-Occurs after a parent task expanded and the visible tasks are refreshed.
+Occurs after a parent task is expanded and the visible tasks are refreshed.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanded)
 
@@ -444,7 +444,7 @@ private void OnCollapsing(object? sender, TreeGridNodeCollapsingEventArgs e)
 
 ### Collapsed
 
-Occurs after a parent task collapsed and the visible tasks are refreshed.
+Occurs after a parent task is collapsed and the visible tasks are refreshed.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsed)
 
@@ -505,7 +505,7 @@ The event provides the following data in `TaskbarEditingEventArgs`.
 | <code>Data</code> | The task that is being edited. |
 | <code>Action</code> | The editing action: ParentDrag, ChildDrag, MilestoneDrag, LeftResizing, RightResizing or ProgressResizing. |
 | <code>EnablePredecessorValidation</code> | Set it to false to skip the predecessor validation for this edit. The default is the value of the EnablePredecessorValidation property of the Gantt. |
-| <code>EnablePredecessorOffsetValidation</code> | Set it to true to stop the user from dragging a task bar beyond the date that its predecessors allow. |
+| <code>EnablePredecessorOffsetValidation</code> | Set it to true to prevent a task bar from being dragged beyond the date allowed by its predecessors. |
 | <code>Cancel</code> | Set it to true to cancel the edit and leave the data unchanged. |
 
 **Usage**
@@ -740,7 +740,7 @@ private void OnDialogOpening(object? sender, GanttDialogOpenEventArgs e)
 
 ### DialogOpened
 
-Occurs after the add or edit dialog opened.
+Occurs after the add or edit dialog has opened.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_DialogOpened)
 
@@ -750,7 +750,7 @@ The event provides the following data in `GanttDialogOpenedEventArgs`.
 
 | Property | Description |
 | --- | --- |
-| <code>Action</code> | true when the dialog opened to edit a task, and false when it opened to add a task. |
+| <code>Action</code> | True when the dialog is opened to edit a task, and false when it is opened to add a task. |
 | <code>Data</code> | The task that is associated with the dialog. |
 
 **Usage**
@@ -850,7 +850,7 @@ The event provides the following data in `ToolbarTappedEventArgs`.
 
 **Usage**
 
-Use it to run your own command from a custom `SfToolbarItem` that you add to the `Toolbar` collection.
+Use it to run a custom command from an `SfToolbarItem` in the `Toolbar` collection.
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -1170,7 +1170,7 @@ private async void OnSplitterCreated(object? sender, EventArgs e)
 
 ### SplitterResizeStarted
 
-Occurs when the user starts to drag the splitter.
+Occurs when splitter dragging starts.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_SplitterResizeStarted)
 
@@ -1186,7 +1186,7 @@ The event provides the following data in `GridSplitterResizeStartedEventArgs`.
 
 **Usage**
 
-Use it to stop the user from resizing the panes.
+Use it to prevent pane resizing.
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -1215,7 +1215,7 @@ private void OnSplitterResizeStarted(object? sender, GridSplitterResizeStartedEv
 
 ### SplitterResizing
 
-Occurs while the user drags the splitter.
+Occurs while the splitter is being dragged.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_SplitterResizing)
 
@@ -1258,7 +1258,7 @@ private void OnSplitterResizing(object? sender, GridSplitterResizingEventArgs e)
 
 ### SplitterResized
 
-Occurs when the user stops dragging the splitter.
+Occurs when splitter dragging ends.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_SplitterResized)
 

@@ -10,9 +10,9 @@ appliesto: UI Component Suite, Gantt SDK
 
 # Row Drag and Drop in .NET MAUI Gantt
 
-The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control lets the user drag a task row in the grid to change its position or its parent task. When the row is dropped, the Gantt writes the new hierarchy and row order back to your data source, and the grid and the timeline chart are updated.
+The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control supports dragging a task row in the grid to change its position or its parent task. When the row is dropped, the Gantt writes the new hierarchy and row order back to the data source, and the grid and the timeline chart are updated.
 
-N> Row drag and drop changes only the hierarchy and the order of the rows. The dates, the progress and the predecessors of the tasks are not edited.
+N> Row drag and drop changes only the hierarchy and row order. Task dates, progress, and predecessors remain unchanged.
 
 The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
@@ -25,8 +25,8 @@ Set the [AllowRowDragAndDrop](https://help.syncfusion.com/cr/maui/Syncfusion.Mau
 ### Steps
 
 1. Set `AllowRowDragAndDrop` to `true`.
-2. Run the application. On touch platforms, long press a row and then drag it. On desktop platforms, click a row and drag it.
-3. Drop the row on another row. The area of the target row where you drop decides the result:
+2. Run the application. On touch platforms, long-press a row before dragging it. On desktop platforms, click and drag a row.
+3. Drop the row on another row. The drop location on the target row determines the result:
 
 | Area of the target row | Result |
 |---|---|
@@ -89,7 +89,7 @@ The following events belong to the [GanttEvents](https://help.syncfusion.com/cr/
 | --- | --- | --- |
 | [RowDragStarting](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDragStarting) | [RowDragStartingEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDragStartingEventArgs.html) | Occurs before a row drag begins. Set <code>Cancel</code> to <code>true</code> to cancel the drag. |
 | [RowDropping](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDropping) | [RowDroppingEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDroppingEventArgs.html) | Occurs before a drop is committed. Set <code>Cancel</code> to <code>true</code> to cancel the drop and keep the hierarchy unchanged. |
-| [RowDropped](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDropped) | [RowDroppedEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDroppedEventArgs.html) | Occurs after the hierarchy, the grid and the chart are synchronized. |
+| [RowDropped](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDropped) | [RowDroppedEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDroppedEventArgs.html) | Occurs after the row drop updates the hierarchy, grid, and chart. |
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDropping)
 
@@ -97,14 +97,14 @@ The following events belong to the [GanttEvents](https://help.syncfusion.com/cr/
 
 | Property | Available in | Description |
 | --- | --- | --- |
-| <code>Data</code> | All three | The task objects of the dragged rows. |
+| <code>Data</code> | All three | The dragged task objects. |
 | <code>TargetData</code> | <code>RowDropping</code>, <code>RowDropped</code> | The task object of the target row. |
-| <code>DropPosition</code> | <code>RowDropping</code>, <code>RowDropped</code> | Where the rows land relative to the target row: <code>DropAbove</code>, <code>DropBelow</code> or <code>DropAsChild</code>. |
+| <code>DropPosition</code> | <code>RowDropping</code>, <code>RowDropped</code> | The drop location relative to the target row: <code>DropAbove</code>, <code>DropBelow</code> or <code>DropAsChild</code>. |
 | <code>PreviousParentData</code> | <code>RowDropping</code>, <code>RowDropped</code> | The current parent task of the first dragged row, or <code>null</code> for a root task. |
-| <code>NewParentData</code> | <code>RowDropping</code>, <code>RowDropped</code> | The parent task the rows have after the drop, or <code>null</code> for a root task. |
-| <code>Cancel</code> | <code>RowDragStarting</code>, <code>RowDropping</code> | Set it to <code>true</code> to cancel the operation. |
+| <code>NewParentData</code> | <code>RowDropping</code>, <code>RowDropped</code> | The parent task after the drop, or <code>null</code> for a root task. |
+| <code>Cancel</code> | <code>RowDragStarting</code>, <code>RowDropping</code> | Set <code>Cancel</code> to <code>true</code> to cancel the operation. |
 
-The following sample does not allow milestones to be dragged, and does not allow any task to be dropped as a child of a milestone:
+The following sample prevents milestone rows from being dragged and tasks from being dropped as children of milestones:
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}

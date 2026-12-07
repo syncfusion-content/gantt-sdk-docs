@@ -16,7 +16,7 @@ The samples on this page use the `GanttTask` and `GanttViewModel` classes create
 
 ## Sorting by a single column
 
-Set the [AllowSorting](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowSorting) property to `true`. The user can then tap a column header to sort the tasks by that column. Tap the header again to change the sort direction. The default value is `false`.
+Set the [AllowSorting](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowSorting) property to `true`. A column header can then be tapped to sort the tasks by that column. Tap the header again to change the sort direction. The default value is `false`.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowSorting)
 
@@ -89,12 +89,12 @@ gantt.AllowMultiSorting = true;
 
 ## Sorting from code
 
-The [SortSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_SortSettings) property holds a [GanttSortSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSortSettings.html) object. Add `SortColumnDescription` objects to its [Columns](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSortSettings.html#Syncfusion_Maui_Gantt_GanttSortSettings_Columns) collection to sort the tasks without any user action. A `SortColumnDescription` has two properties:
+The [SortSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_SortSettings) property holds a [GanttSortSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSortSettings.html) object. Add `SortColumnDescription` objects to its [Columns](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSortSettings.html#Syncfusion_Maui_Gantt_GanttSortSettings_Columns) collection to sort the tasks automatically. A `SortColumnDescription` has two properties:
 
-* `ColumnName` is the mapping name of the column, which is the name of the property in your task class.
+* `ColumnName` is the mapping name of the column, which is the name of the property in the task class.
 * `SortDirection` is the sort direction, `Ascending` or `Descending`.
 
-When the user taps a header, the new sort also appears in this collection.
+A header tap also adds the new sort to this collection.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSortSettings.html)
 
@@ -135,11 +135,11 @@ gantt.SortSettings.Columns.Add(new SortColumnDescription
 {% endhighlight %}
 {% endtabs %}
 
-N> Sorting is applied only when sorting is allowed and at least one sort column exists. Set `AllowSorting` or `AllowMultiSorting` to `true` before you add the sort columns.
+N> Sorting is applied only when sorting is allowed and at least one sort column exists. Set `AllowSorting` or `AllowMultiSorting` to `true` before adding the sort columns.
 
 ## Returning to the unsorted order
 
-Set the [AllowUnSort](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSortSettings.html#Syncfusion_Maui_Gantt_GanttSortSettings_AllowUnSort) property of `SortSettings` to `true` to let the user tap a header a third time to remove the sort. A column then cycles through ascending, descending and unsorted. The default value is `false`.
+Set the [AllowUnSort](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSortSettings.html#Syncfusion_Maui_Gantt_GanttSortSettings_AllowUnSort) property of `SortSettings` to `true` to allow a third header tap to remove the sort. A column then cycles through ascending, descending and unsorted. The default value is `false`.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSortSettings.html#Syncfusion_Maui_Gantt_GanttSortSettings_AllowUnSort)
 

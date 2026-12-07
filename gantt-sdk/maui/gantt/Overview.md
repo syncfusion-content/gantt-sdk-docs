@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 # About Syncfusion .NET MAUI Gantt control
 
-The Syncfusion® .NET MAUI Gantt control (`SfGantt`) visualizes project schedules by combining a hierarchical task grid with a timeline chart. Each task is drawn as a task bar on the timeline, so you can see when work starts and ends, how much of it is complete, and how tasks depend on each other. It helps teams plan work, track progress, and identify scheduling relationships.
+The Syncfusion® .NET MAUI Gantt control (`SfGantt`) visualizes project schedules by combining a hierarchical task grid with a timeline chart. Each task appears as a bar on the timeline, showing its start and end dates, completion progress, and dependencies. It helps teams plan work, track progress, and identify scheduling relationships.
 
 ## Business use cases
 
@@ -21,18 +21,18 @@ The Syncfusion® .NET MAUI Gantt control (`SfGantt`) visualizes project schedule
 
 ## Key features
 
-- **Data binding** allows binding a collection of business objects to the [DataSource](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_DataSource) property and mapping its properties to Gantt task fields using `GanttTaskFields`.
-- **Hierarchical tasks** allows organizing tasks as parent and child tasks, with expand and collapse support.
-- **Task bars with progress** allows displaying the schedule of each task along with its completion percentage.
-- **Parent (summary) tasks** allows rolling up the schedule of child tasks into their parent task.
-- **Milestones** allows marking key events in the schedule.
-- **Task dependencies** allows linking tasks using Finish-to-Start (FS), Start-to-Start (SS), Finish-to-Finish (FF), and Start-to-Finish (SF) relationships with optional lag.
-- **Timeline** allows displaying the schedule in different view modes such as hour, day, week, month, and year.
-- **Selection** allows selecting tasks in the grid and the chart, in single or multiple modes.
-- **Editing** allows changing tasks by dragging and resizing task bars or by editing grid cells.
-- **Scheduling** allows task dates to be calculated automatically or supplied manually, with support for working hours, work week, weekends, and holidays.
-- **Event markers** allows highlighting important dates on the timeline.
-- **Appearance customization** allows customizing the timeline, task bars, grid lines, and row height, and follows the application theme.
+- **Data binding** binds a collection of business objects to the [DataSource](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_DataSource) property and maps their properties to Gantt task fields through `GanttTaskFields`.
+- **Hierarchical tasks** organize tasks into parent and child tasks, with expand and collapse support.
+- **Task bars with progress** display each task's schedule and completion percentage.
+- **Parent (summary) tasks** show the rolled-up schedule of their child tasks.
+- **Milestones** mark key events in the schedule.
+- **Task dependencies** link tasks through Finish-to-Start (FS), Start-to-Start (SS), Finish-to-Finish (FF), and Start-to-Finish (SF) relationships, with optional lag.
+- **Timeline** displays the schedule in view modes such as hour, day, week, month, and year.
+- **Selection** supports single or multiple task selection in the grid and chart.
+- **Editing** supports changing tasks by dragging and resizing task bars or editing grid cells.
+- **Scheduling** calculates task dates automatically or uses manually supplied dates, with support for working hours, work week, weekends, and holidays.
+- **Event markers** highlight important dates on the timeline.
+- **Appearance customization** applies custom styles to the timeline, task bars, grid lines, and row height while following the application theme.
 
 ## Supported platforms
 

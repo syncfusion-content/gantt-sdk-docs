@@ -30,7 +30,7 @@ The following table lists the options of `GanttEditSettings`. All of them are `f
 ### Steps
 
 1. Create a `GanttEditSettings` object.
-2. Set the options that you need to `true`.
+2. Set the required options to `true`.
 3. Assign it to the `EditSettings` property of `SfGantt`.
 
 {% tabs %}
@@ -94,7 +94,7 @@ When `AllowEditing` is `true`, the values of a task can be edited in the grid ce
 
 ## Editing task bars
 
-When `AllowTaskbarEditing` is `true`, users can change a task directly in the chart:
+When `AllowTaskbarEditing` is `true`, a task can be edited directly in the chart:
 
 * Drag a task bar to move the task to other dates.
 * Drag the left or right edge of a task bar to change the start or end date.
@@ -150,7 +150,7 @@ await gantt.AddRecordAsync(
 {% endhighlight %}
 {% endtabs %}
 
-To let the user enter the details, call [OpenAddDialogAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_OpenAddDialogAsync). It opens the add task dialog and does nothing when `AllowAdding` is `false`.
+To enter task details, call [OpenAddDialogAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_OpenAddDialogAsync). It opens the add task dialog and does nothing when `AllowAdding` is `false`.
 
 {% tabs %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
@@ -217,7 +217,7 @@ await gantt.OutdentAsync();
 
 ## Toolbar
 
-The [Toolbar](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_Toolbar) property shows a toolbar above the Gantt. Add the names of the built-in commands as strings: `Add`, `Edit`, `Delete`, `Update`, `Cancel`, `Indent`, `Outdent`, `ExpandAll` and `CollapseAll`. The names are not case-sensitive, and the items are shown in the order that you add them.
+The [Toolbar](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_Toolbar) property shows a toolbar above the Gantt. Add the names of the built-in commands as strings: `Add`, `Edit`, `Delete`, `Update`, `Cancel`, `Indent`, `Outdent`, `ExpandAll` and `CollapseAll`. The names are not case-sensitive, and the items are shown in the specified order.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_Toolbar)
 

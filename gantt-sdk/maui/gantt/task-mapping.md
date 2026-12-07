@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 # Task Mapping in .NET MAUI Gantt
 
-Your task class can use any property names. The [GanttTaskFields](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html) class tells the [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control which property of your class supplies each task field. Every value you set is the **name** of a property in your task class, not the value itself. Assign the object to the [GanttTaskFields](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GanttTaskFields) property of `SfGantt`.
+Task classes can use any property names. The [GanttTaskFields](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html) class tells the [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control which task-class property supplies each task field. Each mapping value is the **name** of a task-class property, not the value itself. Assign the object to the [GanttTaskFields](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GanttTaskFields) property of `SfGantt`.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html)
 
@@ -41,7 +41,7 @@ The following steps map a task class whose property names differ from the defaul
 
 ### Steps
 
-1. Create the task class with your own property names.
+1. Create the task class with the required property names.
 2. Expose the tasks from a view model.
 3. Set each `GanttTaskFields` property to the name of the matching property in the task class.
 
@@ -159,7 +159,7 @@ public class ProjectViewModel
 
 ## Mapping the duration
 
-Map [Duration](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Duration) when your data stores the length of a task instead of its end date. The duration is measured in days, and fractions are allowed. When a task has a start date and a duration, the Gantt calculates the end date. By default, the [AutoCalculateDateScheduling](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoCalculateDateScheduling) property is `true`, so the missing value among the start date, end date and duration is calculated from the other two.
+Map [Duration](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Duration) when the data source stores the length of a task instead of its end date. The duration is measured in days, and fractions are allowed. When a task has a start date and a duration, the Gantt calculates the end date. By default, the [AutoCalculateDateScheduling](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoCalculateDateScheduling) property is `true`, so the missing value among the start date, end date and duration is calculated from the other two.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Duration)
 

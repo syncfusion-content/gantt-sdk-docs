@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 # Timeline in .NET MAUI Gantt
 
-The timeline is the header and the chart area on the right side of the [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control. The header is made of two tiers, a top tier that groups the cells of a bottom tier. You can change the unit of each tier, the project date range, the appearance, and add event markers and task indicators.
+The timeline is the header and the chart area on the right side of the [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control. The header is made of two tiers, a top tier that groups the cells of a bottom tier. Tier units, the project date range, and appearance can be changed; event markers and task indicators can also be added.
 
 The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
@@ -163,7 +163,7 @@ gantt.UpdateProjectDates(new DateTime(2021, 4, 1), new DateTime(2021, 7, 31));
 
 * [ScrollToTimelineAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTimelineAsync) scrolls the chart horizontally so that a date is in view. The vertical position is kept.
 * [ScrollToTaskbarAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTaskbarAsync) scrolls the chart so that the task bar of a task, identified by its id, is in view. Collapsed parent tasks are expanded first.
-* [ScrollToTaskbarOnClick](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTaskbarOnClick) scrolls the chart to the task bar when the user selects a row. The default is `false`.
+* [ScrollToTaskbarOnClick](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTaskbarOnClick) scrolls the chart to the task bar when a row is selected. The default is `false`.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTimelineAsync)
 
@@ -274,7 +274,7 @@ public ObservableCollection<GanttEventMarker> Markers { get; } = new ObservableC
 
 ## Indicators
 
-An indicator draws a name at a date in the row of a task. Add a collection of [GanttIndicator](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttIndicator.html) objects, which have a `Date` and a `Name`, to your task class, and map it with the [Indicators](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Indicators) field. Set the [IndicatorTextColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_IndicatorTextColor) property of `TimelineSettings` to change the text color.
+An indicator draws a name at a date in the row of a task. Add a collection of [GanttIndicator](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttIndicator.html) objects, which have a `Date` and a `Name`, to the task class, and map it to the [Indicators](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Indicators) field. Set the [IndicatorTextColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_IndicatorTextColor) property of `TimelineSettings` to change the text color.
 
 > [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttIndicator.html)
 
