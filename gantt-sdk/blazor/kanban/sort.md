@@ -348,6 +348,7 @@ Set `AllowSorting` to `true` on `SfKanban` to enable sorting across the board. S
         <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
         <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
     </KanbanColumns>
+    <KanbanCardSettings ContentField="Summary" HeaderField="Title"> </KanbanCardSettings>
     <KanbanSortSettings Fields="@(new List<KanbanSortModel>
     {
         new() { Field = "Priority", Label = "Priority" },
@@ -371,6 +372,7 @@ Use the `Template` property of `KanbanSortModel` to customize how a sorting opti
         <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
         <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
     </KanbanColumns>
+    <KanbanCardSettings ContentField="Summary" HeaderField="Title"> </KanbanCardSettings>
     <KanbanSortSettings Fields="@(new List<KanbanSortModel>
     {
         new() { Field = "Assignee", Label = "Assignee", Template = AssigneeSortTemplate }
@@ -383,6 +385,25 @@ Use the `Template` property of `KanbanSortModel` to customize how a sorting opti
         <span class="e-icons e-user"></span>
         <span>@column.HeaderText</span>
     </div>;
+        public class TasksModel
+    {
+        public string? Id { get; set; }
+        public string? Title { get; set; }
+        public string? Status { get; set; }
+        public string? Summary { get; set; }
+    }
+
+    public List<TasksModel> Tasks = new List<TasksModel>()
+    {
+        new TasksModel { Id = "Task 1", Title = "BLAZ-29001", Status = "Open", Summary = "Analyze the new requirements gathered from the customer." },
+        new TasksModel { Id = "Task 2", Title = "BLAZ-29002", Status = "Open", Summary = "Show the retrieved data from the server in grid control." },
+        new TasksModel { Id = "Task 3", Title = "BLAZ-29003", Status = "InProgress", Summary = "Improve application performance" },
+        new TasksModel { Id = "Task 4", Title = "BLAZ-29004", Status = "Testing", Summary = "Fix the issues reported by the customer." },
+        new TasksModel { Id = "Task 5", Title = "BLAZ-29005", Status = "Testing", Summary = "Fix the issues reported in Safari browser." },
+        new TasksModel { Id = "Task 6", Title = "BLAZ-29006", Status = "Close", Summary = "Analyze SQL server 2008 connection." },
+        new TasksModel { Id = "Task 7", Title = "BLAZ-29007", Status = "Close", Summary = "Analyze grid control." },
+        new TasksModel { Id = "Task 8", Title = "BLAZ-29008", Status = "Close", Summary = "Stored procedure for initial data binding of the grid." }
+    };
 }
 ```
 
@@ -400,16 +421,18 @@ Both event argument types provide the affected `Column`, `Field`, and `Direction
 ```cshtml
 @using Syncfusion.Blazor.Kanban
 
-<SfKanban TValue="TasksModel" KeyField="Status" DataSource="@Tasks" AllowSorting="true">
+<SfKanban  TValue="TasksModel" KeyField="Status" DataSource="@Tasks" AllowSorting="true">
     <KanbanColumns>
         <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })"></KanbanColumn>
         <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
         <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
     </KanbanColumns>
+    <KanbanCardSettings ContentField="Summary" HeaderField="Title"> </KanbanCardSettings>
     <KanbanEvents TValue="TasksModel"
                   ColumnSorting="@OnColumnSorting"
                   ColumnSorted="@OnColumnSorted">
     </KanbanEvents>
+    <KanbanSortSettings Fields="@SortFields" />
 </SfKanban>
 
 @code {
@@ -420,13 +443,39 @@ Both event argument types provide the affected `Column`, `Field`, and `Direction
             args.Cancel = true;
         }
     }
-
+    private List<KanbanSortModel> SortFields = new()
+    {
+        new KanbanSortModel
+        {
+            Field = nameof(TasksModel.Summary),
+            Label = "Summary"
+        }
+    };
     private void OnColumnSorted(ColumnSortedEventArgs args)
     {
         var column = args.Column;
         var field = args.Field;
         var direction = args.Direction;
     }
+    public class TasksModel
+    {
+        public string? Id { get; set; }
+        public string? Title { get; set; }
+        public string? Status { get; set; }
+        public string? Summary { get; set; }
+    }
+
+    public List<TasksModel> Tasks = new List<TasksModel>()
+    {
+        new TasksModel { Id = "Task 1", Title = "BLAZ-29001", Status = "Open", Summary = "Analyze the new requirements gathered from the customer." },
+        new TasksModel { Id = "Task 2", Title = "BLAZ-29002", Status = "Open", Summary = "Show the retrieved data from the server in grid control." },
+        new TasksModel { Id = "Task 3", Title = "BLAZ-29003", Status = "InProgress", Summary = "Improve application performance" },
+        new TasksModel { Id = "Task 4", Title = "BLAZ-29004", Status = "Testing", Summary = "Fix the issues reported by the customer." },
+        new TasksModel { Id = "Task 5", Title = "BLAZ-29005", Status = "Testing", Summary = "Fix the issues reported in Safari browser." },
+        new TasksModel { Id = "Task 6", Title = "BLAZ-29006", Status = "Close", Summary = "Analyze SQL server 2008 connection." },
+        new TasksModel { Id = "Task 7", Title = "BLAZ-29007", Status = "Close", Summary = "Analyze grid control." },
+        new TasksModel { Id = "Task 8", Title = "BLAZ-29008", Status = "Close", Summary = "Stored procedure for initial data binding of the grid." }
+    };
 }
 ```
 
@@ -446,6 +495,8 @@ Call `SortColumnAsync` to sort cards in a specific column by a data field and di
         <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
         <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
     </KanbanColumns>
+    <KanbanCardSettings ContentField="Summary" HeaderField="Title"> </KanbanCardSettings>
+    <KanbanSortSettings Fields="@SortFields" />
 </SfKanban>
 
 @code {
@@ -458,6 +509,32 @@ Call `SortColumnAsync` to sort cards in a specific column by a data field and di
             await KanbanRef.SortColumnAsync("Open", "Priority", SortDirection.Ascending);
         }
     }
+    public class TasksModel
+    {
+        public string? Id { get; set; }
+        public string? Title { get; set; }
+        public string? Status { get; set; }
+        public string? Summary { get; set; }
+    }
+    private List<KanbanSortModel> SortFields = new()
+    {
+        new KanbanSortModel
+        {
+            Field = nameof(TasksModel.Summary),
+            Label = "Summary"
+        }
+    };
+    public List<TasksModel> Tasks = new List<TasksModel>()
+    {
+        new TasksModel { Id = "Task 1", Title = "BLAZ-29001", Status = "Open", Summary = "Analyze the new requirements gathered from the customer." },
+        new TasksModel { Id = "Task 2", Title = "BLAZ-29002", Status = "Open", Summary = "Show the retrieved data from the server in grid control." },
+        new TasksModel { Id = "Task 3", Title = "BLAZ-29003", Status = "InProgress", Summary = "Improve application performance" },
+        new TasksModel { Id = "Task 4", Title = "BLAZ-29004", Status = "Testing", Summary = "Fix the issues reported by the customer." },
+        new TasksModel { Id = "Task 5", Title = "BLAZ-29005", Status = "Testing", Summary = "Fix the issues reported in Safari browser." },
+        new TasksModel { Id = "Task 6", Title = "BLAZ-29006", Status = "Close", Summary = "Analyze SQL server 2008 connection." },
+        new TasksModel { Id = "Task 7", Title = "BLAZ-29007", Status = "Close", Summary = "Analyze grid control." },
+        new TasksModel { Id = "Task 8", Title = "BLAZ-29008", Status = "Close", Summary = "Stored procedure for initial data binding of the grid." }
+    };
 }
 ```
 
@@ -471,12 +548,14 @@ Call `ClearColumnSortAsync` with a column key to clear sorting from that column.
 <button @onclick="ClearOpenColumnSort">Clear Open column sort</button>
 <button @onclick="ClearAllColumnSorts">Clear all column sorts</button>
 
-<SfKanban @ref="KanbanRef" TValue="TasksModel" KeyField="Status" DataSource="@Tasks">
+<SfKanban AllowSorting="true" @ref="KanbanRef" TValue="TasksModel" KeyField="Status" DataSource="@Tasks">
     <KanbanColumns>
         <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })"></KanbanColumn>
         <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
         <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
     </KanbanColumns>
+    <KanbanCardSettings ContentField="Summary" HeaderField="Title"> </KanbanCardSettings>
+    <KanbanSortSettings Fields="@SortFields" />
 </SfKanban>
 
 @code {
@@ -489,7 +568,14 @@ Call `ClearColumnSortAsync` with a column key to clear sorting from that column.
             await KanbanRef.ClearColumnSortAsync("Open");
         }
     }
-
+    private List<KanbanSortModel> SortFields = new()
+    {
+        new KanbanSortModel
+        {
+            Field = nameof(TasksModel.Summary),
+            Label = "Summary"
+        }
+    };
     private async Task ClearAllColumnSorts()
     {
         if (KanbanRef is not null)
@@ -497,6 +583,25 @@ Call `ClearColumnSortAsync` with a column key to clear sorting from that column.
             await KanbanRef.ClearColumnSortAsync();
         }
     }
+    public class TasksModel
+    {
+        public string? Id { get; set; }
+        public string? Title { get; set; }
+        public string? Status { get; set; }
+        public string? Summary { get; set; }
+    }
+
+    public List<TasksModel> Tasks = new List<TasksModel>()
+    {
+        new TasksModel { Id = "Task 1", Title = "BLAZ-29001", Status = "Open", Summary = "Analyze the new requirements gathered from the customer." },
+        new TasksModel { Id = "Task 2", Title = "BLAZ-29002", Status = "Open", Summary = "Show the retrieved data from the server in grid control." },
+        new TasksModel { Id = "Task 3", Title = "BLAZ-29003", Status = "InProgress", Summary = "Improve application performance" },
+        new TasksModel { Id = "Task 4", Title = "BLAZ-29004", Status = "Testing", Summary = "Fix the issues reported by the customer." },
+        new TasksModel { Id = "Task 5", Title = "BLAZ-29005", Status = "Testing", Summary = "Fix the issues reported in Safari browser." },
+        new TasksModel { Id = "Task 6", Title = "BLAZ-29006", Status = "Close", Summary = "Analyze SQL server 2008 connection." },
+        new TasksModel { Id = "Task 7", Title = "BLAZ-29007", Status = "Close", Summary = "Analyze grid control." },
+        new TasksModel { Id = "Task 8", Title = "BLAZ-29008", Status = "Close", Summary = "Stored procedure for initial data binding of the grid." }
+    };
 }
 ```
 
@@ -515,12 +620,14 @@ Call `GetColumnSortState` with a column key to retrieve its current sorting stat
 
 <button @onclick="ReadOpenColumnSort">Get Open column sort state</button>
 
-<SfKanban @ref="KanbanRef" TValue="TasksModel" KeyField="Status" DataSource="@Tasks">
+<SfKanban @ref="KanbanRef" AllowSorting="true" TValue="TasksModel" KeyField="Status" DataSource="@Tasks">
     <KanbanColumns>
         <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })"></KanbanColumn>
         <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
         <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
     </KanbanColumns>
+    <KanbanCardSettings ContentField="Summary" HeaderField="Title"> </KanbanCardSettings>
+    <KanbanSortSettings Fields="@SortFields" />
 </SfKanban>
 
 @code {
@@ -534,5 +641,32 @@ Call `GetColumnSortState` with a column key to retrieve its current sorting stat
             OpenColumnSortState = KanbanRef.GetColumnSortState("Open");
         }
     }
+    private List<KanbanSortModel> SortFields = new()
+    {
+        new KanbanSortModel
+        {
+            Field = nameof(TasksModel.Summary),
+            Label = "Summary"
+        }
+    };
+    public class TasksModel
+    {
+        public string? Id { get; set; }
+        public string? Title { get; set; }
+        public string? Status { get; set; }
+        public string? Summary { get; set; }
+    }
+
+    public List<TasksModel> Tasks = new List<TasksModel>()
+    {
+        new TasksModel { Id = "Task 1", Title = "BLAZ-29001", Status = "Open", Summary = "Analyze the new requirements gathered from the customer." },
+        new TasksModel { Id = "Task 2", Title = "BLAZ-29002", Status = "Open", Summary = "Show the retrieved data from the server in grid control." },
+        new TasksModel { Id = "Task 3", Title = "BLAZ-29003", Status = "InProgress", Summary = "Improve application performance" },
+        new TasksModel { Id = "Task 4", Title = "BLAZ-29004", Status = "Testing", Summary = "Fix the issues reported by the customer." },
+        new TasksModel { Id = "Task 5", Title = "BLAZ-29005", Status = "Testing", Summary = "Fix the issues reported in Safari browser." },
+        new TasksModel { Id = "Task 6", Title = "BLAZ-29006", Status = "Close", Summary = "Analyze SQL server 2008 connection." },
+        new TasksModel { Id = "Task 7", Title = "BLAZ-29007", Status = "Close", Summary = "Analyze grid control." },
+        new TasksModel { Id = "Task 8", Title = "BLAZ-29008", Status = "Close", Summary = "Stored procedure for initial data binding of the grid." }
+    };
 }
 ```

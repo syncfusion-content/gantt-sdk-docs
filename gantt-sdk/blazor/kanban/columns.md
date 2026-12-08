@@ -562,7 +562,7 @@ Set `ReadOnly` to `true` to make a column read-only. This prevents editing and d
 
 ### AllowResizing
 
-Set `AllowResizing` to `true` on `SfKanban` to enable column resizing. Set it to `false` on a `KanbanColumn` to disable resizing for that column. The `Resizing` event occurs before the resize; `Resized` occurs after the new width is applied. Their event argument types are `ColumnResizingEventArgs` and `ColumnResizedEventArgs`, respectively. `ColumnResizedEventArgs` provides the updated width and identifies the resized column.
+Set `AllowResizing` to `true` on `SfKanban` to enable column resizing. Set it to `false` on a `KanbanColumn` to disable resizing for that column.
 
 ```cshtml
 @using Syncfusion.Blazor.Kanban
@@ -572,7 +572,34 @@ Set `AllowResizing` to `true` on `SfKanban` to enable column resizing. Set it to
         <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" AllowResizing="false"></KanbanColumn>
         <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
     </KanbanColumns>
-    <KanbanEvents TValue="TasksModel" Resizing="@OnColumnResizing" Resized="@OnColumnResized"></KanbanEvents>
+    <KanbanCardSettings ContentField="Summary" HeaderField="Title"> </KanbanCardSettings>
+</SfKanban>
+```
+
+### Column resizing events
+
+Use the `Resizing` and `Resized` events to respond before and after a column resize:
+
+| Event | Event arguments | Description |
+| --- | --- | --- |
+| `Resizing` | `ColumnResizingEventArgs` | Occurs before a column is resized. |
+| `Resized` | `ColumnResizedEventArgs` | Occurs after resizing is complete and the new column width has been applied. The event arguments provide the updated width and identify the resized column. |
+
+Handle these events through `KanbanEvents`:
+
+```cshtml
+@using Syncfusion.Blazor.Kanban
+
+<SfKanban TValue="TasksModel" KeyField="Status" DataSource="@Tasks" AllowResizing="true">
+    <KanbanColumns>
+        <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })"></KanbanColumn>
+        <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
+    </KanbanColumns>
+    <KanbanEvents TValue="TasksModel"
+                  Resizing="@OnColumnResizing"
+                  Resized="@OnColumnResized">
+    </KanbanEvents>
+    <KanbanCardSettings ContentField="Summary" HeaderField="Title"> </KanbanCardSettings>
 </SfKanban>
 
 @code {
@@ -585,6 +612,26 @@ Set `AllowResizing` to `true` on `SfKanban` to enable column resizing. Set it to
     {
         // Use the event arguments to inspect the resized column and its new width.
     }
+
+    public class TasksModel
+    {
+        public string? Id { get; set; }
+        public string? Title { get; set; }
+        public string? Status { get; set; }
+        public string? Summary { get; set; }
+    }
+
+    public List<TasksModel> Tasks = new List<TasksModel>()
+    {
+        new TasksModel { Id = "Task 1", Title = "BLAZ-29001", Status = "Open", Summary = "Analyze the new requirements gathered from the customer." },
+        new TasksModel { Id = "Task 2", Title = "BLAZ-29002", Status = "Open", Summary = "Show the retrieved data from the server in grid control." },
+        new TasksModel { Id = "Task 3", Title = "BLAZ-29003", Status = "InProgress", Summary = "Improve application performance" },
+        new TasksModel { Id = "Task 4", Title = "BLAZ-29004", Status = "Testing", Summary = "Fix the issues reported by the customer." },
+        new TasksModel { Id = "Task 5", Title = "BLAZ-29005", Status = "Testing", Summary = "Fix the issues reported in Safari browser." },
+        new TasksModel { Id = "Task 6", Title = "BLAZ-29006", Status = "Close", Summary = "Analyze SQL server 2008 connection." },
+        new TasksModel { Id = "Task 7", Title = "BLAZ-29007", Status = "Close", Summary = "Analyze grid control." },
+        new TasksModel { Id = "Task 8", Title = "BLAZ-29008", Status = "Close", Summary = "Stored procedure for initial data binding of the grid." }
+    };
 }
 ```
 
@@ -600,6 +647,7 @@ Set `AllowColumnScroll` to `true` on `SfKanban` to enable scrolling within colum
         <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" AllowColumnScroll="false"></KanbanColumn>
         <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
     </KanbanColumns>
+    <KanbanCardSettings ContentField="Summary" HeaderField="Title"> </KanbanCardSettings>
 </SfKanban>
 ```
 
