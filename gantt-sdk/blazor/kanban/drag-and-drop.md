@@ -14,20 +14,143 @@ appliesto: UI Component Suite, Gantt SDK
 # Drag and Drop Operations in Blazor Kanban
 
 Cards in the [Blazor Kanban Board](https://www.syncfusion.com/gantt-sdk/blazor-kanban-board) can be dragged and dropped across columns, within columns, across swimlane rows, or between Kanban boards and external components.
+For guidance on configuring column properties, see [Columns](https://help.syncfusion.com/gantt-sdk/blazor/kanban/columns).
 
 ## Types of drag and drop in kanban
 
 * Internal drag and drop
 * External drag and drop
 
+## Reorder columns
+
+Column reordering is separate from dragging cards between columns. Set `AllowColumnDragAndDrop` to `true` on `SfKanban` to let users reorder column headers. Set it to `false` on a `KanbanColumn` to prevent that column from being dragged.
+
+```cshtml
+@using Syncfusion.Blazor.Kanban
+
+<SfKanban TValue="TasksModel" KeyField="Status" DataSource="@Tasks" AllowColumnDragAndDrop="true">
+    <KanbanColumns>
+        <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" AllowColumnDragAndDrop="false"></KanbanColumn>
+        <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
+        <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
+    </KanbanColumns>
+</SfKanban>
+```
+
+### Column drag-and-drop events
+
+Use the column drag-and-drop events to respond at different stages of a column reorder:
+
+| Event | Event arguments | Description |
+| --- | --- | --- |
+| `ColumnDragStart` | `ColumnDragStartEventArgs` | Triggers when the user starts dragging a column. |
+| `ColumnDropping` | `ColumnDroppingEventArgs` | Triggers while the dragged column is being dropped. |
+| `ColumnDropped` | `ColumnDroppedEventArgs` | Triggers after the column drop operation completes. |
+
+Handle these events through `KanbanEvents`:
+
+```cshtml
+@using Syncfusion.Blazor.Kanban
+
+<SfKanban TValue="TasksModel" KeyField="Status" DataSource="@Tasks" AllowColumnDragAndDrop="true">
+    <KanbanColumns>
+        <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })"></KanbanColumn>
+        <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
+        <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
+    </KanbanColumns>
+    <KanbanEvents TValue="TasksModel"
+                  ColumnDragStart="@OnColumnDragStart"
+                  ColumnDropping="@OnColumnDropping"
+                  ColumnDropped="@OnColumnDropped">
+    </KanbanEvents>
+</SfKanban>
+
+@code {
+    private void OnColumnDragStart(ColumnDragStartEventArgs args)
+    {
+        // Handle the start of a column drag.
+    }
+
+    private void OnColumnDropping(ColumnDroppingEventArgs args)
+    {
+        // Handle a column while it is being dropped.
+    }
+
+    private void OnColumnDropped(ColumnDroppedEventArgs args)
+    {
+        // Handle the completed column drop.
+    }
+}
+```
+
+### Reorder a column programmatically
+
+Call `ReorderColumnAsync` to move a column from its current index to another index:
+
+```cshtml
+@using Syncfusion.Blazor.Kanban
+
+<button @onclick="MoveColumn">Move column</button>
+
+<SfKanban @ref="KanbanRef" TValue="TasksModel" KeyField="Status" DataSource="@Tasks" AllowColumnDragAndDrop="true">
+    <KanbanColumns>
+        <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })"></KanbanColumn>
+        <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
+        <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
+    </KanbanColumns>
+</SfKanban>
+
+@code {
+    private SfKanban<TasksModel>? KanbanRef;
+
+    private async Task MoveColumn()
+    {
+        if (KanbanRef is not null)
+        {
+            await KanbanRef.ReorderColumnAsync(0, 1);
+        }
+    }
+}
+```
+
+### Reorder multiple columns programmatically
+
+Call `ReorderColumnsAsync` with the indices of the columns to move and the target index:
+
+```cshtml
+@using Syncfusion.Blazor.Kanban
+
+<button @onclick="MoveColumns">Move columns</button>
+
+<SfKanban @ref="KanbanRef" TValue="TasksModel" KeyField="Status" DataSource="@Tasks" AllowColumnDragAndDrop="true">
+    <KanbanColumns>
+        <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })"></KanbanColumn>
+        <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
+        <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
+    </KanbanColumns>
+</SfKanban>
+
+@code {
+    private SfKanban<TasksModel>? KanbanRef;
+
+    private async Task MoveColumns()
+    {
+        if (KanbanRef is not null)
+        {
+            await KanbanRef.ReorderColumnsAsync(new List<int> { 0, 1 }, 2);
+        }
+    }
+}
+```
+
 ## Internal drag and drop
 
 Allows the user to drag and drop the cards within the Kanban board. Internal drag-and-drop operations can be categorized into the following types:
 
-* Column drag and drop
+* Card drag and drop
 * Swimlane drag and drop
 
-### Column drag and drop
+### Moving cards between columns
 
 Users can reposition cards using drag-and-drop functionality. By default, the [AllowDragAndDrop](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Kanban.SfKanban-1.html#Syncfusion_Blazor_Kanban_SfKanban_1_AllowDragAndDrop) property is enabled on the Kanban board, which is used to change the card position from column to column or within the column.
 

@@ -328,3 +328,211 @@ In the following sample, cards are aligned in `Descending` order.
 ```
 
 ![Changing Sort Direction in Blazor Kanban](./images/blazor-kanban-sort-direction.webp)
+
+## Sorting cards within individual columns
+
+Set `AllowSorting` to `true` on `SfKanban` to enable sorting across the board. Set `AllowSorting` to `false` on a `KanbanColumn` to disable sorting for that column. Use `KanbanSortSettings.Fields` to define the card fields available for sorting. Each `KanbanSortModel` specifies the data-source `Field` and an optional menu `Label`.
+
+| Setting | Description |
+| --- | --- |
+| `KanbanSortSettings.Fields` | Collection of `KanbanSortModel` items that define the available sort fields. |
+| `KanbanSortModel.Field` | Data-source field used to sort cards. It must match a property in the card data. |
+| `KanbanSortModel.Label` | Optional display label for the sorting option. |
+
+```cshtml
+@using Syncfusion.Blazor.Kanban
+
+<SfKanban TValue="TasksModel" KeyField="Status" DataSource="@Tasks" AllowSorting="true">
+    <KanbanColumns>
+        <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" AllowSorting="false"></KanbanColumn>
+        <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
+        <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
+    </KanbanColumns>
+    <KanbanSortSettings Fields="@(new List<KanbanSortModel>
+    {
+        new() { Field = "Priority", Label = "Priority" },
+        new() { Field = "Assignee", Label = "Assignee" },
+        new() { Field = "RankId", Label = "Rank" }
+    })">
+    </KanbanSortSettings>
+</SfKanban>
+```
+
+### Customize sorting menu options
+
+Use the `Template` property of `KanbanSortModel` to customize how a sorting option is displayed. The template receives the associated `KanbanColumn` as its context.
+
+```cshtml
+@using Syncfusion.Blazor.Kanban
+
+<SfKanban TValue="TasksModel" KeyField="Status" DataSource="@Tasks" AllowSorting="true">
+    <KanbanColumns>
+        <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })"></KanbanColumn>
+        <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
+        <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
+    </KanbanColumns>
+    <KanbanSortSettings Fields="@(new List<KanbanSortModel>
+    {
+        new() { Field = "Assignee", Label = "Assignee", Template = AssigneeSortTemplate }
+    })">
+    </KanbanSortSettings>
+</SfKanban>
+
+@code {
+    private RenderFragment<KanbanColumn> AssigneeSortTemplate => column => @<div>
+        <span class="e-icons e-user"></span>
+        <span>@column.HeaderText</span>
+    </div>;
+}
+```
+
+## Column sorting events
+
+Use `ColumnSorting` to inspect or cancel a sort request before it is applied. Use `ColumnSorted` to respond after cards have been sorted within a column. Both event arguments identify the column, field, and sort direction.
+
+| Event | Event arguments | Description |
+| --- | --- | --- |
+| `ColumnSorting` | `ColumnSortingEventArgs` | Occurs before sorting. Set `Cancel` to `true` to prevent the requested sort. |
+| `ColumnSorted` | `ColumnSortedEventArgs` | Occurs after sorting is applied. |
+
+Both event argument types provide the affected `Column`, `Field`, and `Direction`. `ColumnSortingEventArgs` also provides `Cancel`, which you can set to `true` to stop the pending sort.
+
+```cshtml
+@using Syncfusion.Blazor.Kanban
+
+<SfKanban TValue="TasksModel" KeyField="Status" DataSource="@Tasks" AllowSorting="true">
+    <KanbanColumns>
+        <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })"></KanbanColumn>
+        <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
+        <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
+    </KanbanColumns>
+    <KanbanEvents TValue="TasksModel"
+                  ColumnSorting="@OnColumnSorting"
+                  ColumnSorted="@OnColumnSorted">
+    </KanbanEvents>
+</SfKanban>
+
+@code {
+    private void OnColumnSorting(ColumnSortingEventArgs args)
+    {
+        if (args.Field == "Priority")
+        {
+            args.Cancel = true;
+        }
+    }
+
+    private void OnColumnSorted(ColumnSortedEventArgs args)
+    {
+        var column = args.Column;
+        var field = args.Field;
+        var direction = args.Direction;
+    }
+}
+```
+
+## Sort a column programmatically
+
+Call `SortColumnAsync` to sort cards in a specific column by a data field and direction. The operation changes only the specified column's sorting state.
+
+```cshtml
+@using Syncfusion.Blazor.Kanban
+
+<button @onclick="SortOpenColumn">Sort Open column</button>
+
+<SfKanban @ref="KanbanRef" TValue="TasksModel" KeyField="Status"
+          DataSource="@Tasks" AllowSorting="true">
+    <KanbanColumns>
+        <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })"></KanbanColumn>
+        <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
+        <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
+    </KanbanColumns>
+</SfKanban>
+
+@code {
+    private SfKanban<TasksModel>? KanbanRef;
+
+    private async Task SortOpenColumn()
+    {
+        if (KanbanRef is not null)
+        {
+            await KanbanRef.SortColumnAsync("Open", "Priority", SortDirection.Ascending);
+        }
+    }
+}
+```
+
+## Clear column sorting
+
+Call `ClearColumnSortAsync` with a column key to clear sorting from that column. Call it without a key to clear sorting from all columns.
+
+```cshtml
+@using Syncfusion.Blazor.Kanban
+
+<button @onclick="ClearOpenColumnSort">Clear Open column sort</button>
+<button @onclick="ClearAllColumnSorts">Clear all column sorts</button>
+
+<SfKanban @ref="KanbanRef" TValue="TasksModel" KeyField="Status" DataSource="@Tasks">
+    <KanbanColumns>
+        <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })"></KanbanColumn>
+        <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
+        <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
+    </KanbanColumns>
+</SfKanban>
+
+@code {
+    private SfKanban<TasksModel>? KanbanRef;
+
+    private async Task ClearOpenColumnSort()
+    {
+        if (KanbanRef is not null)
+        {
+            await KanbanRef.ClearColumnSortAsync("Open");
+        }
+    }
+
+    private async Task ClearAllColumnSorts()
+    {
+        if (KanbanRef is not null)
+        {
+            await KanbanRef.ClearColumnSortAsync();
+        }
+    }
+}
+```
+
+## Get a column's sorting state
+
+Call `GetColumnSortState` with a column key to retrieve its current sorting state. The returned `ColumnSortState` includes `IsSorted`, `Field`, and `Direction`. When the column is not sorted, `Field` is `null`.
+
+| Property | Description |
+| --- | --- |
+| `IsSorted` | Indicates whether sorting is applied to the column. |
+| `Field` | Data field currently used for sorting, or `null` when the column is not sorted. |
+| `Direction` | Current `SortDirection`; defaults to `Ascending`. |
+
+```cshtml
+@using Syncfusion.Blazor.Kanban
+
+<button @onclick="ReadOpenColumnSort">Get Open column sort state</button>
+
+<SfKanban @ref="KanbanRef" TValue="TasksModel" KeyField="Status" DataSource="@Tasks">
+    <KanbanColumns>
+        <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })"></KanbanColumn>
+        <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
+        <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
+    </KanbanColumns>
+</SfKanban>
+
+@code {
+    private SfKanban<TasksModel>? KanbanRef;
+    private ColumnSortState? OpenColumnSortState;
+
+    private void ReadOpenColumnSort()
+    {
+        if (KanbanRef is not null)
+        {
+            OpenColumnSortState = KanbanRef.GetColumnSortState("Open");
+        }
+    }
+}
+```
