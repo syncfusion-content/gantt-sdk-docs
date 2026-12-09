@@ -536,30 +536,6 @@ In the following code, the kanban columns 'InProgress, Review' are grouped under
 
 The following properties configure editing, resizing, scrolling, dimensions, and presentation for individual Kanban columns.
 
-### AllowEditing
-
-Set `AllowEditing` to `true` on a `KanbanColumn` to allow cards in that column to be edited. Set it to `false` to prevent card editing; drag and drop can still be enabled independently.
-
-```cshtml
-<KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" AllowEditing="false"></KanbanColumn>
-```
-
-### AllowDeleting
-
-Set `AllowDeleting` to `true` on a `KanbanColumn` to allow cards in that column to be deleted. Set it to `false` to prevent deletion.
-
-```cshtml
-<KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" AllowDeleting="false"></KanbanColumn>
-```
-
-### ReadOnly
-
-Set `ReadOnly` to `true` to make a column read-only. This prevents editing and drag-and-drop operations for its cards.
-
-```cshtml
-<KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" ReadOnly="true"></KanbanColumn>
-```
-
 ### AllowResizing
 
 Set `AllowResizing` to `true` on `SfKanban` to enable column resizing. Set it to `false` on a `KanbanColumn` to disable resizing for that column.
@@ -576,7 +552,7 @@ Set `AllowResizing` to `true` on `SfKanban` to enable column resizing. Set it to
 </SfKanban>
 ```
 
-### Column resizing events
+#### Column resizing events
 
 Use the `Resizing` and `Resized` events to respond before and after a column resize:
 
@@ -651,7 +627,35 @@ Set `AllowColumnScroll` to `true` on `SfKanban` to enable scrolling within colum
 </SfKanban>
 ```
 
-### Width
+N> The `AllowColumnScroll` property is not supported when swimlane is enabled.
+
+### Edit and modify columns
+
+#### AllowEditing
+
+Set `AllowEditing` to `true` on a `KanbanColumn` to allow cards in that column to be edited. Set it to `false` to prevent card editing; drag and drop can still be enabled independently.
+
+```cshtml
+<KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" AllowEditing="false"></KanbanColumn>
+```
+
+#### AllowDeleting
+
+Set `AllowDeleting` to `true` on a `KanbanColumn` to allow cards in that column to be deleted. Set it to `false` to prevent deletion.
+
+```cshtml
+<KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" AllowDeleting="false"></KanbanColumn>
+```
+
+#### ReadOnly
+
+Set `ReadOnly` to `true` to make a column read-only. This prevents editing and drag-and-drop operations for its cards.
+
+```cshtml
+<KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" ReadOnly="true"></KanbanColumn>
+```
+
+#### Width
 
 Set `Width` on a `KanbanColumn` to specify its width.
 
@@ -659,7 +663,7 @@ Set `Width` on a `KanbanColumn` to specify its width.
 <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" Width="250px"></KanbanColumn>
 ```
 
-### MinWidth
+#### MinWidth
 
 Set `MinWidth` to specify the smallest allowed width for a column.
 
@@ -667,7 +671,7 @@ Set `MinWidth` to specify the smallest allowed width for a column.
 <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" MinWidth="150px"></KanbanColumn>
 ```
 
-### MaxWidth
+#### MaxWidth
 
 Set `MaxWidth` to specify the largest allowed width for a column.
 
@@ -675,15 +679,16 @@ Set `MaxWidth` to specify the largest allowed width for a column.
 <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" MaxWidth="400px"></KanbanColumn>
 ```
 
-### AutoFit
+#### AutoFit
 
-Set `AutoFit` to `true` to automatically fit the column width to its content. `AutoFit` takes precedence over `Width`.
+Set `AutoFit` to `true` to automatically fit the column width to its content. 
 
 ```cshtml
 <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" AutoFit="true"></KanbanColumn>
 ```
+N> `AutoFit` takes precedence over `Width`.
 
-### CssClass
+#### CssClass
 
 Set `CssClass` to apply a custom CSS class to a column and style it.
 
@@ -697,7 +702,7 @@ Set `CssClass` to apply a custom CSS class to a column and style it.
 </style>
 ```
 
-### ClipMode
+#### ClipMode
 
 Set `ClipMode` to control how overflowing content is displayed. Use `Clip` to truncate content, `Ellipsis` to show an ellipsis, or `EllipsisWithTooltip` to show an ellipsis and display the full content in a tooltip.
 
@@ -706,7 +711,7 @@ Set `ClipMode` to control how overflowing content is displayed. Use `Clip` to tr
               ClipMode="Syncfusion.Blazor.Grids.ClipMode.EllipsisWithTooltip"></KanbanColumn>
 ```
 
-### CustomAttributes
+#### CustomAttributes
 
 Use `CustomAttributes` to add HTML attributes to the column element. Provide the attributes as a dictionary of names and values.
 
