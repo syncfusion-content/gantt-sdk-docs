@@ -1,0 +1,182 @@
+---
+layout: post
+title: Expand and Collapse in .NET MAUI Gantt | Syncfusion
+description: Expand and collapse parent tasks in the Syncfusion .NET MAUI Gantt control, set initial hierarchy states, control tasks in code, and handle related events.
+platform: gantt-sdk
+control: Gantt
+documentation: ug
+appliesto: UI Component Suite, Gantt SDK
+---
+
+# Expand and Collapse in .NET MAUI Gantt
+
+Tasks that have child tasks are displayed as parent tasks. Tapping a parent task's expander icon shows or hides its child tasks. The grid and the timeline chart stay in sync, so the task bars of collapsed children are also hidden. Tasks can also be expanded or collapsed in code, and related events can be handled.
+
+The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
+
+## Collapsing parent tasks on load
+
+By default, all tasks are expanded when the data is loaded. Set the [CollapseAllParentTasks](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseAllParentTasks) property to `true` to collapse the parent tasks, so that only the root tasks are visible.
+
+> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseAllParentTasks)
+
+{% tabs %}
+{% highlight xaml tabtitle="MainPage.xaml" %}
+
+<gantt:SfGantt x:Name="gantt"
+               DataSource="{Binding Tasks}"
+               CollapseAllParentTasks="True">
+    <gantt:SfGantt.GanttTaskFields>
+        <gantt:GanttTaskFields Id="Id"
+                               Name="Name"
+                               StartDate="StartDate"
+                               EndDate="EndDate"
+                               Progress="Progress"
+                               Child="Children"
+                               Dependency="Predecessors"
+                               Milestone="IsMilestone" />
+    </gantt:SfGantt.GanttTaskFields>
+</gantt:SfGantt>
+
+{% endhighlight %}
+{% highlight c# tabtitle="MainPage.xaml.cs" %}
+
+SfGantt gantt = new SfGantt();
+GanttViewModel viewModel = new GanttViewModel();
+
+gantt.CollapseAllParentTasks = true;
+gantt.GanttTaskFields = new GanttTaskFields
+{
+    Id = "Id",
+    Name = "Name",
+    StartDate = "StartDate",
+    EndDate = "EndDate",
+    Progress = "Progress",
+    Child = "Children",
+    Dependency = "Predecessors",
+    Milestone = "IsMilestone"
+};
+
+gantt.DataSource = viewModel.Tasks;
+Content = gantt;
+
+{% endhighlight %}
+{% endtabs %}
+
+## Output
+
+![MAUI Gantt collapsed parent tasks](images/maui-gantt-collapsed-tasks.png)
+
+## Expanding and collapsing all tasks
+
+Use the following methods to expand or collapse every task. The synchronous methods, [ExpandAll](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandAll) and [CollapseAll](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseAll), and the asynchronous methods, [ExpandAllAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandAllAsync) and [CollapseAllAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseAllAsync), give the same result. The asynchronous methods complete without waiting for the chart to be rebuilt.
+
+> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandAll)
+
+{% tabs %}
+{% highlight xaml tabtitle="MainPage.xaml" %}
+
+<StackLayout>
+    <HorizontalStackLayout Spacing="8">
+        <Button Text="Expand all" Clicked="OnExpandAllClicked" />
+        <Button Text="Collapse all" Clicked="OnCollapseAllClicked" />
+    </HorizontalStackLayout>
+    <gantt:SfGantt x:Name="gantt"
+                   DataSource="{Binding Tasks}" />
+</StackLayout>
+
+{% endhighlight %}
+{% highlight c# tabtitle="MainPage.xaml.cs" %}
+
+private void OnExpandAllClicked(object? sender, EventArgs e)
+{
+    gantt.ExpandAll();
+}
+
+private async void OnCollapseAllClicked(object? sender, EventArgs e)
+{
+    await gantt.CollapseAllAsync();
+}
+
+{% endhighlight %}
+{% endtabs %}
+
+## Expanding and collapsing a task
+
+* [ExpandNode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandNode) and [CollapseNode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseNode) take the task object from the data source.
+* [ExpandByKeyAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandByKeyAsync) and [CollapseByKeyAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseByKeyAsync) take the id of the task. They do nothing for an unknown id or when the `Id` field is not mapped.
+
+> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandNode)
+
+{% tabs %}
+{% highlight c# tabtitle="MainPage.xaml.cs" %}
+
+// Expand and collapse by task object.
+GanttViewModel viewModel = (GanttViewModel)BindingContext;
+GanttTask marketStudy = viewModel.Tasks[1];
+gantt.ExpandNode(marketStudy);
+gantt.CollapseNode(marketStudy);
+
+// Expand and collapse by task id.
+await gantt.ExpandByKeyAsync(6);
+await gantt.CollapseByKeyAsync(6);
+
+{% endhighlight %}
+{% endtabs %}
+
+N> The toolbar items `ExpandAll` and `CollapseAll` run the same actions. See `Editing` for the toolbar.
+
+## Expand and collapse events
+
+The Gantt raises the following events when a parent task expands or collapses. The events belong to the [GanttEvents](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GanttEvents) object.
+
+| Event | Argument type | Description |
+| --- | --- | --- |
+| [Expanding](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanding) | <code>TreeGridNodeExpandingEventArgs</code> | Occurs before a task expands. Set <code>Cancel</code> to <code>true</code> to keep the task collapsed. |
+| [Expanded](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanded) | <code>TreeGridNodeExpandedEventArgs</code> | Occurs after a task is expanded and the visible tasks are refreshed. |
+| [Collapsing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsing) | <code>TreeGridNodeCollapsingEventArgs</code> | Occurs before a task collapses. Set <code>Cancel</code> to <code>true</code> to keep the task expanded. |
+| [Collapsed](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsed) | <code>TreeGridNodeCollapsedEventArgs</code> | Occurs after a task is collapsed and the visible tasks are refreshed. |
+
+> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanding)
+
+The following sample keeps the task with the id `1` always expanded:
+
+{% tabs %}
+{% highlight xaml tabtitle="MainPage.xaml" %}
+
+<gantt:SfGantt x:Name="gantt"
+               DataSource="{Binding Tasks}">
+    <gantt:SfGantt.GanttEvents>
+        <gantt:GanttEvents Collapsing="OnCollapsing"
+                           Expanded="OnExpanded" />
+    </gantt:SfGantt.GanttEvents>
+</gantt:SfGantt>
+
+{% endhighlight %}
+{% highlight c# tabtitle="MainPage.xaml.cs" %}
+
+using Syncfusion.Maui.TreeGrid;
+
+private void OnCollapsing(object? sender, TreeGridNodeCollapsingEventArgs e)
+{
+    if (e.Node is GanttTask task && task.Id == 1)
+    {
+        e.Cancel = true;
+    }
+}
+
+private void OnExpanded(object? sender, TreeGridNodeExpandedEventArgs e)
+{
+    if (e.Node is GanttTask task)
+    {
+        System.Diagnostics.Debug.WriteLine($"{task.Name} expanded");
+    }
+}
+
+{% endhighlight %}
+{% endtabs %}
+
+## See also
+
+* `Data Binding`
+* `Events`

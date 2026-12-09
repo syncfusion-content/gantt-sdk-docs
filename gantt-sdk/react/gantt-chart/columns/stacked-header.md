@@ -25,7 +25,7 @@ The following example demonstrates grouping task-related columns under common st
 {% highlight js tabtitle="index.jsx" %}
 {% include code-snippet/gantt-sdk/react/gantt-chart/stackedheader-cs1/app/index.jsx %}
 {% endhighlight %}
-{% highlight tsx tabtitle="index.tsx" %}
+{% highlight ts tabtitle="index.tsx" %}
 {% include code-snippet/gantt-sdk/react/gantt-chart/stackedheader-cs1/app/index.tsx %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
@@ -46,7 +46,7 @@ The following example demonstrates behavior of stacked header columns.
 {% highlight js tabtitle="index.jsx" %}
 {% include code-snippet/gantt-sdk/react/gantt-chart/stackedheader-cs2/app/index.jsx %}
 {% endhighlight %}
-{% highlight tsx tabtitle="index.tsx" %}
+{% highlight ts tabtitle="index.tsx" %}
 {% include code-snippet/gantt-sdk/react/gantt-chart/stackedheader-cs2/app/index.tsx %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}

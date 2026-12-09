@@ -11,7 +11,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 # Migration from Xamarin to .NET MAUI Kanban Board
 
-The Kanban Board was created from the scratch using the upgraded APIs and performance of the .NET MAUI graphics library and framework layouts. However, to maintain the consistency of the API naming in MAUI [SfKanban](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Kanban.SfKanban.html), we renamed some of the APIs. The APIs changed in MAUI [SfKanban](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Kanban.SfKanban.html) from Xamarin [SfKanban](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Kanban.SfKanban.html) are detailed as follows:
+The Kanban Board was rebuilt from scratch using updated APIs and the .NET MAUI graphics library and framework layouts. To maintain consistent API naming in MAUI [SfKanban](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Kanban.SfKanban.html), several API names were changed. The Xamarin-to-MAUI API changes are listed below:
 
 ## API migration
 
@@ -80,37 +80,17 @@ The following table illustrates the API migration for the kanban.
 
 ### KanbanModel
 
-<table>
-<tr>
-<th>Xamarin</th>
-<th>.NET MAUI</th>
-</tr>
-<tr>
-<td>ColorKey</td>
-<td>IndicatorFill</td>
-</tr>
-</table>
+| Xamarin | .NET MAUI |
+| --- | --- |
+| ColorKey | IndicatorFill |
 
 ### KanbanErrorBarSettings
 
-<table>
-<tr>
-<th>Xamarin</th>
-<th>.NET MAUI</th>
-</tr>
-<tr>
-<td>Color</td>
-<td>Fill</td>
-</tr>
-<tr>
-<td>MaxValidationColor</td>
-<td>MaxValidationFill</td>
-</tr>
-<tr>
-<td>MinValidationColor</td>
-<td>MinValidationFill</td>
-</tr>
-</table>
+| Xamarin | .NET MAUI |
+| --- | --- |
+| Color | Fill |
+| MaxValidationColor | MaxValidationFill |
+| MinValidationColor | MinValidationFill |
 
 ## Known issue
 
@@ -130,4 +110,4 @@ The following table illustrates the API migration for the kanban.
 
 ## Support and feedback
 
-If you are unable to find the migration information you require in the self-help resources listed above, please contact us by creating a [support ticket](https://internalsupport.bolddesk.com/agent/tickets/create). Do not see what you need? Please request it in our [feedback portal](https://www.syncfusion.com/feedback/maui). 
+For migration information not covered by the self-help resources above, submit a [support ticket](https://internalsupport.bolddesk.com/agent/tickets/create) or send a request through the [feedback portal](https://www.syncfusion.com/feedback/maui).
