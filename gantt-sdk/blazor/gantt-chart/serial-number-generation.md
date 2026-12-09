@@ -116,3 +116,7 @@ public static List<GanttTask> GetTaskCollection()
 | Property | Type | Description | Default Value |
 | :--- | :--- | :--- | :--- |
 | `EnableSerialNumber` | `bool` | Enables automatic serial number generation for Gantt task rows. | `false` |
+
+## Limitations
+
+The Serial Number column does not support filtering and sorting operations.
