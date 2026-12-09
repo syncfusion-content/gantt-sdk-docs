@@ -517,7 +517,7 @@ The following code example shows how to customize the top tier to display the we
         new TaskData() { TaskId = 5, TaskName = "Concept approval", StartDate = new DateTime(2026, 04, 08), EndDate = new DateTime(2026, 04, 08), Duration="0",Predecessor="3,4" },
         new TaskData() { TaskId = 6, TaskName = "Market research", StartDate = new DateTime(2026, 04, 09), EndDate = new DateTime(2026, 04, 14), Predecessor="2", Duration = "4", Progress = 30 },
         new TaskData() { TaskId = 7, TaskName = "Demand analysis", StartDate = new DateTime(2026, 04, 09), EndDate = new DateTime(2026, 04, 12), Duration = "4", Progress = 40, ParentId = 6 },
-        new TaskData() { TaskId = 8, TaskName = "Customer strength", StartDate = new DateTime(2026, 04, 09), EndDate = new DateTime(2026, 04, 12), Duration = "4", Progress = 30, ParentId = 7, Predecessor="5" },
+        new TaskData() { TaskId = 8, TaskName = "Structural strength", StartDate = new DateTime(2026, 04, 09), EndDate = new DateTime(2026, 04, 12), Duration = "4", Progress = 30, ParentId = 7, Predecessor="5" },
     };
         return Tasks;
     }
@@ -704,12 +704,12 @@ The following example hides weekends in the Gantt Chart timeline by setting `Sho
 
 ## Infinite timeline scrolling
 
-The `EnableInfiniteTimelineScroll` property enables infinite horizontal scrolling by dynamically extending the visible timeline range as the user navigates. Set `EnableInfiniteTimelineScroll` to **true** to enable this behavior.
+The `EnableInfiniteTimelineScroll` property enables infinite horizontal scrolling by dynamically extending the visible timeline range during horizontal navigation. Set `EnableInfiniteTimelineScroll` to **true** to enable this behavior.
 
 **Key behaviors**
 
-- When `EnableInfiniteTimelineScroll` is enabled, the timeline automatically extends in the forward direction as the user scrolls using the horizontal scrollbar or clicks the forward scroll arrow.
-- In the backward direction, the timeline extends only when the user clicks the backward scroll arrow. Scrolling or dragging the scrollbar backward does not trigger timeline extension.
+- When `EnableInfiniteTimelineScroll` is enabled, the timeline automatically extends in the forward direction during navigation using the horizontal scrollbar or forward scroll arrow.
+- In the backward direction, the timeline extends only when the backward scroll arrow is selected. Scrolling or dragging the scrollbar backward does not trigger timeline extension.
 - Infinite scrolling extends only the visible timeline range and does not modify the project dates.
 
 This feature enables exploration of long project schedules without manually updating the timeline range.

@@ -13,7 +13,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 # Serial Number Generation in Blazor Gantt Chart
 
-Serial Number Generation displays an automatically generated sequential number for each task row in the Blazor Gantt Chart. This helps users identify, reference, and track task records across hierarchical schedules without relying on underlying data source IDs.
+Serial Number Generation displays an automatically generated sequential number for each task row in the Blazor Gantt Chart. This feature displays sequential identifiers for task records across hierarchical schedules independently of the underlying data source IDs.
 
 ## Enable serial number generation
 
