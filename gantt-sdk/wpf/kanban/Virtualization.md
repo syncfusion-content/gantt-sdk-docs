@@ -16,8 +16,6 @@ Layout virtualization is enabled using the following property:
 
 * `EnableVirtualization` - Used to enable or disable layout virtualization in the Kanban Board. The default value is `false`, in which case all the cards are laid out as usual.
 
-API Reference:
-TODO_API_URL
 
 ## Prerequisites
 
@@ -29,8 +27,6 @@ To enable layout virtualization, set the `EnableVirtualization` property to `tru
 
 The `EnableVirtualization` property is used to enable or disable layout virtualization.
 
-API Reference:
-TODO_API_URL
 
 {% tabs %}
 {% highlight XAML hl_lines="2" %}
@@ -139,24 +135,4 @@ The Kanban Board does not provide any event for virtualization.
 
 Gets or sets a value indicating whether layout virtualization is enabled. The default value is `false`. Virtualization is applied only when swimlanes are not configured.
 
-API Reference:
-TODO_API_URL
 
-### Methods
-
-The Kanban Board does not expose any public method for virtualization.
-
-### Events
-
-The Kanban Board does not expose any event for virtualization.
-
-## Related Topics
-
-- [Getting Started](/gantt-sdk/wpf/kanban/getting-started)
-- [Columns](/gantt-sdk/wpf/kanban/column)
-- [Card Customization](/gantt-sdk/wpf/kanban/cards)
-- [Swimlane](/gantt-sdk/wpf/kanban/swimlane)
-- [Sorting](/gantt-sdk/wpf/kanban/sorting)
-- [Searching](/gantt-sdk/wpf/kanban/searching)
-- [Filtering](/gantt-sdk/wpf/kanban/filtering)
-- [Virtualization](/gantt-sdk/wpf/kanban/virtualization)

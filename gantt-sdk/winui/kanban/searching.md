@@ -18,9 +18,6 @@ Searching is configured using the following properties and method:
 * `SearchFields` - Used to specify the card fields that take part in the search. The default value is a collection that contains `Title` and `Description`.
 * `ClearSearch` - Used to clear the search text and display all the cards again.
 
-API Reference:
-TODO_API_URL
-
 ## Prerequisites
 
 Before using searching, create a Kanban Board with the columns and the data source by following the [Getting Started](/gantt-sdk/winui/kanban/getting-started) topic.
@@ -30,9 +27,6 @@ Before using searching, create a Kanban Board with the columns and the data sour
 To search the cards, assign the text to the `SearchText` property. The cards are filtered each time the value changes.
 
 The `SearchText` property is used to specify the search value.
-
-API Reference:
-TODO_API_URL
 
 {% tabs %}
 {% highlight XAML hl_lines="12 15" %}
@@ -134,9 +128,6 @@ this.kanban.SearchText = "payment";
 
 The `ClearSearch` method is used to clear the search text. It resets the `SearchText` property to `string.Empty` and displays all the cards again. Assigning `string.Empty` to the `SearchText` property gives the same result.
 
-API Reference:
-TODO_API_URL
-
 {% tabs %}
 {% highlight C# hl_lines="2" %}
 
@@ -151,9 +142,6 @@ this.kanban.ClearSearch();
 By default, the search is performed on the `Title` and `Description` fields. To search on other fields, such as `Assignee` or `Tags`, assign the field names to the `SearchFields` property. The field names must match the property names of the data model in the [ItemsSource](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_ItemsSource), and they are read from both the [KanbanModel](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanModel.html) and custom data models.
 
 The `SearchFields` property is used to specify the fields that take part in the search.
-
-API Reference:
-TODO_API_URL
 
 {% tabs %}
 {% highlight C# hl_lines="2 3" %}
@@ -231,15 +219,9 @@ The Kanban Board does not provide any event for searching. To react to a change 
 
 Gets or sets the text used to search the cards. The default value is `string.Empty`.
 
-API Reference:
-TODO_API_URL
-
 #### SearchFields
 
 Gets or sets the fields that take part in the search. The default value is a collection that contains `Title` and `Description`.
-
-API Reference:
-TODO_API_URL
 
 ### Methods
 
@@ -248,23 +230,3 @@ TODO_API_URL
 Signature: `public void ClearSearch()`
 
 Clears the search text and displays all the cards again.
-
-API Reference:
-TODO_API_URL
-
-### Events
-
-The Kanban Board does not expose any event for searching.
-
-N> [View sample in GitHub](https://github.com/SyncfusionExamples/winui-kanban-examples)
-
-## Related Topics
-
-- [Getting Started](/gantt-sdk/winui/kanban/getting-started)
-- [Columns](/gantt-sdk/winui/kanban/columns)
-- [Card Customization](/gantt-sdk/winui/kanban/cards)
-- [Swimlane](/gantt-sdk/winui/kanban/swimlane)
-- [Sorting](/gantt-sdk/winui/kanban/sorting)
-- [Searching](/gantt-sdk/winui/kanban/searching)
-- [Filtering](/gantt-sdk/winui/kanban/filtering)
-- [Virtualization](/gantt-sdk/winui/kanban/virtualization)

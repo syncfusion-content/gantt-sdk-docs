@@ -45,10 +45,7 @@ The .NET MAUI Gantt control is supported on the following platforms:
 
 ## Related controls
 
-- [DataGrid](https://help.syncfusion.com/maui/datagrid/overview) for managing structured task data in tabular format.
 - [TreeGrid](https://help.syncfusion.com/maui/treegrid/overview) for displaying hierarchical data.
-- [Scheduler](https://help.syncfusion.com/maui/scheduler/overview) for managing timelines and scheduling tasks.
-- [Kanban](https://help.syncfusion.com/maui/kanban-board/overview) for visualizing task status across workflow stages.
 
 ## See Also
 
