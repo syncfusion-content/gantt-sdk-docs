@@ -176,11 +176,11 @@ The Syncfusion<sup style="font-size:70%">&reg;</sup> Blazor Gantt component lets
 
 {% previewsample "https://blazorplayground.syncfusion.com/embed/LjLRjdsTyuTrylpp?appbar=false&editor=true&result=true&errorlist=false&theme=fluent2" %}
 
-# Serial Number Column
+## Serial Number Column
 
 Serial Number Generation displays an automatically generated sequential number for each task row in the Blazor Gantt Chart. This feature displays sequential identifiers for task records across hierarchical schedules independently of the underlying data source IDs.
 
-## Enable serial number generation
+### Enable serial number generation
 
 Set `EnableSerialNumber` to **true** on `<SfGantt>` to enable automatic serial number generation.
 
@@ -944,7 +944,7 @@ The Syncfusion<sup style="font-size:70%">&reg;</sup> Blazor Gantt Chart componen
 
 ## Responsive columns
 
-The Syncfusion<sup style="font-size:70%">&reg;</sup>  Blazor Gantt Chart component provides a built-in feature to control column visibility based on media queries using the [HideAtMedia](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Gantt.GanttColumn.html#Syncfusion_Blazor_Gantt_GanttColumn_HideAtMedia) property in the column object. This method can be used to hide columns automatically when the screen width matches specified [media query](http://cssmediaqueries.com/what-are-css-media-queries.html) conditions.
+The Syncfusion<sup style="font-size:70%">&reg;</sup> Blazor Gantt Chart component provides a built-in feature to control column visibility based on media queries using the [HideAtMedia](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Gantt.GanttColumn.html#Syncfusion_Blazor_Gantt_GanttColumn_HideAtMedia) property in the column object. This property hides columns automatically when the screen width matches specified [media query](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries) conditions.
 
 The following example demonstrates a Blazor Gantt Chart where the **Job Name** column is set to `(min-width: 700px)`, meaning it will be hidden when the browser width is less than or equal to 700px. Similarly, the **Duration** column is set to `(max-width: 500px)`, so it will be hidden when the browser width exceeds 500px.
 

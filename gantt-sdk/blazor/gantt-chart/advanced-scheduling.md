@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Advanced Scheduling Calculations Support in Blazor Gantt Chart | Syncfusion
+title: Advanced Scheduling in Blazor Gantt Chart | Syncfusion
 description: Learn how to configure HoursPerDay, DaysPerWeek, and DaysPerMonth in Syncfusion Blazor Gantt Chart to control task duration and work calculations.
 keywords: blazor gantt hoursperday, daysperweek, dayspermonth, scheduling calculations, duration unit, syncfusion gantt
 canonical: https://help.syncfusion.com/gantt-sdk/blazor/gantt-chart/advanced-scheduling
