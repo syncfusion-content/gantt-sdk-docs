@@ -1,10 +1,21 @@
-<ejs-gantt id="Gantt" dataSource="@ViewBag.DataSource" height="450px" projectStartDate="04/05/2026"
-    projectEndDate="04/30/2026">
-    <e-gantt-taskfields id="TaskID" name="TaskName" startDate="StartDate" duration="Duration" progress="Progress"
-        parentID="ParentID">
+<ejs-gantt id="ProgressLine" dataSource="@Model.GanttDataSourceCollection" height="650px"
+    rowHeight="46" taskbarHeight="25" treeColumnIndex="1"
+    projectStartDate="05/31/2026" projectEndDate="08/01/2026">
+    <e-gantt-taskfields id="TaskId" name="TaskName" parentID="ParentID" startDate="StartDate"
+        duration="Duration" progress="Progress" milestone="Milestone" dependency="Predecessor">
     </e-gantt-taskfields>
-    <e-gantt-editsettings allowAdding="true" allowEditing="true" allowTaskbarEditing="true">
+    <e-gantt-editsettings allowAdding="true" allowEditing="true" allowDeleting="true"
+        allowTaskbarEditing="true" showDeleteConfirmDialog="true">
     </e-gantt-editsettings>
-    <e-gantt-progressline statusDate="04/07/2026" lineColor="#e3165b" lineWidth="2">
-    </e-gantt-progressline>
+    <e-gantt-progressline statusDate="06/16/2026"></e-gantt-progressline>
+    <e-gantt-labelsettings taskLabel="${Progress}%"></e-gantt-labelsettings>
+    <e-gantt-splittersettings columnIndex="2"></e-gantt-splittersettings>
+    <e-gantt-columns>
+        <e-gantt-column field="TaskId" width="80"></e-gantt-column>
+        <e-gantt-column field="TaskName" headerText="Name" width="260"></e-gantt-column>
+        <e-gantt-column field="StartDate"></e-gantt-column>
+        <e-gantt-column field="Duration"></e-gantt-column>
+        <e-gantt-column field="Predecessor"></e-gantt-column>
+        <e-gantt-column field="Progress"></e-gantt-column>
+    </e-gantt-columns>
 </ejs-gantt>
