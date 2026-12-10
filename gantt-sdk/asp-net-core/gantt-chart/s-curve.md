@@ -24,16 +24,16 @@ The Gantt Chart supports the following S-Curve types:
 
 ## Configure S-Curve rendering
 
-Configure S-Curve rendering using the `<e-gantt-scurvesettings>` Tag Helper. Define each dataset using the `<e-scurvesettings-dataset>` Tag Helper.
+Configure S-Curve rendering using the `<e-gantt-scurvesettings>` Tag Helper. Define each dataset using the `<e-gantt-scurvedatas>` and `<e-gantt-scurvedata>` Tag Helpers.
 
 The following properties are available for configuring S-Curve rendering.
 
 | Property | Description |
 |-----------|-------------|
 | `visible` | Enables or disables S-Curve rendering. |
-| `dataSet` | Defines one or more S-Curve datasets for rendering. |
-| `dataSet.field` | Specifies the dataset type. Supported values are `Progress` and `Duration`. |
-| `dataSet.color` | Specifies the line and marker color of the dataset. |
+| `scurveDatas` | Defines one or more S-Curve datasets for rendering. |
+| `scurveData.field` | Specifies the dataset type. Supported values are `Progress` and `Duration`. |
+| `scurveData.color` | Specifies the line and marker color of the dataset. |
 
 The following example demonstrates how to display both Progress and Duration S-Curves.
 
@@ -69,8 +69,10 @@ The following example demonstrates how to customize the S-Curve tooltip using th
 
 <ejs-gantt id="Gantt" dataSource="@Model.GanttDataSourceCollection" height="450px">
     <e-gantt-scurvesettings visible="true">
-        <e-scurvesettings-dataset field="Progress" color="#4CAF50"></e-scurvesettings-dataset>
-        <e-scurvesettings-dataset field="Duration" color="#2196F3"></e-scurvesettings-dataset>
+        <e-gantt-scurvedatas>
+            <e-gantt-scurvedata field="@Syncfusion.EJ2.Gantt.SCurveField.Progress" color="#4CAF50"></e-gantt-scurvedata>
+            <e-gantt-scurvedata field="@Syncfusion.EJ2.Gantt.SCurveField.Duration" color="#2196F3"></e-gantt-scurvedata>
+        </e-gantt-scurvedatas>
     </e-gantt-scurvesettings>
     <e-gantt-taskfields id="TaskID" name="TaskName" startDate="StartDate"
         duration="Duration" progress="Progress">
