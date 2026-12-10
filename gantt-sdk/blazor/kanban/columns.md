@@ -532,13 +532,12 @@ In the following code, the kanban columns 'InProgress, Review' are grouped under
 
 ![Blazor Kanban with Stacked Header](./images/blazor-kanban-stacked-header.webp)
 
-## Column behavior, sizing, and appearance
 
-The following properties configure editing, resizing, scrolling, dimensions, and presentation for individual Kanban columns.
+## Column Resizing
 
-### AllowResizing
+The Syncfusion Blazor Kanban supports column resizing, allowing users to adjust the width of a column by dragging the edge of its header.
 
-Set `AllowResizing` to `true` on `SfKanban` to enable column resizing. Set it to `false` on a `KanbanColumn` to disable resizing for that column.
+To enable column resizing, set the `AllowResizing` property to `true` on the `SfKanban` component. To prevent a specific column from being resized, set the `AllowResizing` property to `false` on the corresponding `KanbanColumn`.
 
 ```cshtml
 @using Syncfusion.Blazor.Kanban
@@ -610,10 +609,363 @@ Handle these events through `KanbanEvents`:
     };
 }
 ```
+## Column Sorting
+
+Kanban Column sorting helps users organize cards within each column by a data field, such as priority or assignee. When enabled, users can choose a sort field and direction from the column header.
+
+### Sorting cards within individual columns
+
+In the Blazor Kanban, enable sorting across the board by setting the `AllowSorting` property to `true` on the `SfKanban` component. Disable sorting for a specific column by setting the `AllowSorting` property to `false` on the corresponding `KanbanColumn`. Use the `Fields` property of `KanbanSortSettings` to define the data fields available for sorting. Each `KanbanSortModel` specifies a data-source field and can optionally provide a display label for the sorting option.
+
+| Setting | Description |
+| --- | --- |
+| `KanbanSortSettings.Fields` | Collection of `KanbanSortModel` items that defines the fields users can choose to sort cards. |
+| `KanbanSortModel.Field` | Name of the card data-source field used to order cards. It must match a property in the card data. |
+| `KanbanSortModel.Label` | Text displayed for the field in the sorting options. |
+
+```cshtml
+@using Syncfusion.Blazor.Kanban
+
+<SfKanban TValue="TasksModel" KeyField="Status" DataSource="@Tasks" AllowSorting="true">
+    <KanbanColumns>
+        <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" AllowSorting="false"></KanbanColumn>
+        <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
+        <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
+    </KanbanColumns>
+    <KanbanCardSettings ContentField="Summary" HeaderField="Title"> </KanbanCardSettings>
+    <KanbanSortSettings Fields="@(new List<KanbanSortModel>
+    {
+        new() { Field = "Priority", Label = "Priority" },
+        new() { Field = "Assignee", Label = "Assignee" },
+        new() { Field = "RankId", Label = "Rank" }
+    })">
+    </KanbanSortSettings>
+</SfKanban>
+```
+
+### Customize sorting menu options
+
+Use a custom sorting-option template when the default label does not provide enough context. Set the `Template` property of `KanbanSortModel` to define the option's appearance. The template receives the associated `KanbanColumn` as its context.
+
+```cshtml
+@using Syncfusion.Blazor.Kanban
+
+<SfKanban TValue="TasksModel" KeyField="Status" DataSource="@Tasks" AllowSorting="true">
+    <KanbanColumns>
+        <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })"></KanbanColumn>
+        <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
+        <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
+    </KanbanColumns>
+    <KanbanCardSettings ContentField="Summary" HeaderField="Title"> </KanbanCardSettings>
+    <KanbanSortSettings Fields="@(new List<KanbanSortModel>
+    {
+        new() { Field = "Assignee", Label = "Assignee", Template = AssigneeSortTemplate }
+    })">
+    </KanbanSortSettings>
+</SfKanban>
+
+@code {
+    private RenderFragment<KanbanColumn> AssigneeSortTemplate => column => @<div>
+        <span class="e-icons e-user"></span>
+        <span>@column.HeaderText</span>
+    </div>;
+        public class TasksModel
+    {
+        public string? Id { get; set; }
+        public string? Title { get; set; }
+        public string? Status { get; set; }
+        public string? Summary { get; set; }
+    }
+
+    public List<TasksModel> Tasks = new List<TasksModel>()
+    {
+        new TasksModel { Id = "Task 1", Title = "BLAZ-29001", Status = "Open", Summary = "Analyze the new requirements gathered from the customer." },
+        new TasksModel { Id = "Task 2", Title = "BLAZ-29002", Status = "Open", Summary = "Show the retrieved data from the server in grid control." },
+        new TasksModel { Id = "Task 3", Title = "BLAZ-29003", Status = "InProgress", Summary = "Improve application performance" },
+        new TasksModel { Id = "Task 4", Title = "BLAZ-29004", Status = "Testing", Summary = "Fix the issues reported by the customer." },
+        new TasksModel { Id = "Task 5", Title = "BLAZ-29005", Status = "Testing", Summary = "Fix the issues reported in Safari browser." },
+        new TasksModel { Id = "Task 6", Title = "BLAZ-29006", Status = "Close", Summary = "Analyze SQL server 2008 connection." },
+        new TasksModel { Id = "Task 7", Title = "BLAZ-29007", Status = "Close", Summary = "Analyze grid control." },
+        new TasksModel { Id = "Task 8", Title = "BLAZ-29008", Status = "Close", Summary = "Stored procedure for initial data binding of the grid." }
+    };
+}
+```
+
+### Column sorting events
+
+Sorting events let the application respond to a sort request at the appropriate point in the operation. Handle `ColumnSorting` to inspect a request before it is applied and optionally cancel it. Handle `ColumnSorted` after the cards have been sorted. Both event arguments identify the column, field, and sort direction.
+
+| Event | Event arguments | Description |
+| --- | --- | --- |
+| `ColumnSorting` | `ColumnSortingEventArgs` | Occurs before sorting is applied. Set `Cancel` to `true` to prevent the requested sort. |
+| `ColumnSorted` | `ColumnSortedEventArgs` | Occurs after sorting is applied, so the application can respond to the updated order. |
+
+Both event argument types provide the affected `Column`, `Field`, and `Direction`. `ColumnSortingEventArgs` also provides `Cancel`, which you can set to `true` to stop the pending sort.
+
+```cshtml
+@using Syncfusion.Blazor.Kanban
+
+<SfKanban  TValue="TasksModel" KeyField="Status" DataSource="@Tasks" AllowSorting="true">
+    <KanbanColumns>
+        <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })"></KanbanColumn>
+        <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
+        <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
+    </KanbanColumns>
+    <KanbanCardSettings ContentField="Summary" HeaderField="Title"> </KanbanCardSettings>
+    <KanbanEvents TValue="TasksModel"
+                  ColumnSorting="@OnColumnSorting"
+                  ColumnSorted="@OnColumnSorted">
+    </KanbanEvents>
+    <KanbanSortSettings Fields="@SortFields" />
+</SfKanban>
+
+@code {
+    private void OnColumnSorting(ColumnSortingEventArgs args)
+    {
+        if (args.Field == "Priority")
+        {
+            args.Cancel = true;
+        }
+    }
+    private List<KanbanSortModel> SortFields = new()
+    {
+        new KanbanSortModel
+        {
+            Field = nameof(TasksModel.Summary),
+            Label = "Summary"
+        }
+    };
+    private void OnColumnSorted(ColumnSortedEventArgs args)
+    {
+        var column = args.Column;
+        var field = args.Field;
+        var direction = args.Direction;
+    }
+    public class TasksModel
+    {
+        public string? Id { get; set; }
+        public string? Title { get; set; }
+        public string? Status { get; set; }
+        public string? Summary { get; set; }
+    }
+
+    public List<TasksModel> Tasks = new List<TasksModel>()
+    {
+        new TasksModel { Id = "Task 1", Title = "BLAZ-29001", Status = "Open", Summary = "Analyze the new requirements gathered from the customer." },
+        new TasksModel { Id = "Task 2", Title = "BLAZ-29002", Status = "Open", Summary = "Show the retrieved data from the server in grid control." },
+        new TasksModel { Id = "Task 3", Title = "BLAZ-29003", Status = "InProgress", Summary = "Improve application performance" },
+        new TasksModel { Id = "Task 4", Title = "BLAZ-29004", Status = "Testing", Summary = "Fix the issues reported by the customer." },
+        new TasksModel { Id = "Task 5", Title = "BLAZ-29005", Status = "Testing", Summary = "Fix the issues reported in Safari browser." },
+        new TasksModel { Id = "Task 6", Title = "BLAZ-29006", Status = "Close", Summary = "Analyze SQL server 2008 connection." },
+        new TasksModel { Id = "Task 7", Title = "BLAZ-29007", Status = "Close", Summary = "Analyze grid control." },
+        new TasksModel { Id = "Task 8", Title = "BLAZ-29008", Status = "Close", Summary = "Stored procedure for initial data binding of the grid." }
+    };
+}
+```
+
+### Sorting through method
+
+Use the `SortColumnAsync` method when the application needs to sort a column in response to an action outside the built-in sorting menu. This method provides a programmatic way to apply sorting to a specific column by passing the column key, data field, and sort direction.
+
+In the following code snippet, clicking an external button sorts the cards in a specific column using the `SortColumnAsync` method.
+
+```cshtml
+@using Syncfusion.Blazor.Kanban
+
+<button @onclick="SortOpenColumn">Sort Open column</button>
+
+<SfKanban @ref="KanbanRef" TValue="TasksModel" KeyField="Status"
+          DataSource="@Tasks" AllowSorting="true">
+    <KanbanColumns>
+        <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })"></KanbanColumn>
+        <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
+        <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
+    </KanbanColumns>
+    <KanbanCardSettings ContentField="Summary" HeaderField="Title"> </KanbanCardSettings>
+    <KanbanSortSettings Fields="@SortFields" />
+</SfKanban>
+
+@code {
+    private SfKanban<TasksModel>? KanbanRef;
+
+    private async Task SortOpenColumn()
+    {
+        if (KanbanRef is not null)
+        {
+            await KanbanRef.SortColumnAsync("Open", "Priority", SortDirection.Ascending);
+        }
+    }
+    public class TasksModel
+    {
+        public string? Id { get; set; }
+        public string? Title { get; set; }
+        public string? Status { get; set; }
+        public string? Summary { get; set; }
+    }
+    private List<KanbanSortModel> SortFields = new()
+    {
+        new KanbanSortModel
+        {
+            Field = nameof(TasksModel.Summary),
+            Label = "Summary"
+        }
+    };
+    public List<TasksModel> Tasks = new List<TasksModel>()
+    {
+        new TasksModel { Id = "Task 1", Title = "BLAZ-29001", Status = "Open", Summary = "Analyze the new requirements gathered from the customer." },
+        new TasksModel { Id = "Task 2", Title = "BLAZ-29002", Status = "Open", Summary = "Show the retrieved data from the server in grid control." },
+        new TasksModel { Id = "Task 3", Title = "BLAZ-29003", Status = "InProgress", Summary = "Improve application performance" },
+        new TasksModel { Id = "Task 4", Title = "BLAZ-29004", Status = "Testing", Summary = "Fix the issues reported by the customer." },
+        new TasksModel { Id = "Task 5", Title = "BLAZ-29005", Status = "Testing", Summary = "Fix the issues reported in Safari browser." },
+        new TasksModel { Id = "Task 6", Title = "BLAZ-29006", Status = "Close", Summary = "Analyze SQL server 2008 connection." },
+        new TasksModel { Id = "Task 7", Title = "BLAZ-29007", Status = "Close", Summary = "Analyze grid control." },
+        new TasksModel { Id = "Task 8", Title = "BLAZ-29008", Status = "Close", Summary = "Stored procedure for initial data binding of the grid." }
+    };
+}
+```
+
+### Clear Sorting through method
+
+Use the `ClearColumnSortAsync` method to remove a previously applied sort from a column. This method provides a programmatic way to clear sorting from a specific column or from all columns.
+
+In the following code snippet, clicking an external button clears the sorting applied to a specific column or removes sorting from all columns using the `ClearColumnSortAsync` method.
+
+```cshtml
+@using Syncfusion.Blazor.Kanban
+
+<button @onclick="ClearOpenColumnSort">Clear Open column sort</button>
+<button @onclick="ClearAllColumnSorts">Clear all column sorts</button>
+
+<SfKanban AllowSorting="true" @ref="KanbanRef" TValue="TasksModel" KeyField="Status" DataSource="@Tasks">
+    <KanbanColumns>
+        <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })"></KanbanColumn>
+        <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
+        <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
+    </KanbanColumns>
+    <KanbanCardSettings ContentField="Summary" HeaderField="Title"> </KanbanCardSettings>
+    <KanbanSortSettings Fields="@SortFields" />
+</SfKanban>
+
+@code {
+    private SfKanban<TasksModel>? KanbanRef;
+
+    private async Task ClearOpenColumnSort()
+    {
+        if (KanbanRef is not null)
+        {
+            await KanbanRef.ClearColumnSortAsync("Open");
+        }
+    }
+    private List<KanbanSortModel> SortFields = new()
+    {
+        new KanbanSortModel
+        {
+            Field = nameof(TasksModel.Summary),
+            Label = "Summary"
+        }
+    };
+    private async Task ClearAllColumnSorts()
+    {
+        if (KanbanRef is not null)
+        {
+            await KanbanRef.ClearColumnSortAsync();
+        }
+    }
+    public class TasksModel
+    {
+        public string? Id { get; set; }
+        public string? Title { get; set; }
+        public string? Status { get; set; }
+        public string? Summary { get; set; }
+    }
+
+    public List<TasksModel> Tasks = new List<TasksModel>()
+    {
+        new TasksModel { Id = "Task 1", Title = "BLAZ-29001", Status = "Open", Summary = "Analyze the new requirements gathered from the customer." },
+        new TasksModel { Id = "Task 2", Title = "BLAZ-29002", Status = "Open", Summary = "Show the retrieved data from the server in grid control." },
+        new TasksModel { Id = "Task 3", Title = "BLAZ-29003", Status = "InProgress", Summary = "Improve application performance" },
+        new TasksModel { Id = "Task 4", Title = "BLAZ-29004", Status = "Testing", Summary = "Fix the issues reported by the customer." },
+        new TasksModel { Id = "Task 5", Title = "BLAZ-29005", Status = "Testing", Summary = "Fix the issues reported in Safari browser." },
+        new TasksModel { Id = "Task 6", Title = "BLAZ-29006", Status = "Close", Summary = "Analyze SQL server 2008 connection." },
+        new TasksModel { Id = "Task 7", Title = "BLAZ-29007", Status = "Close", Summary = "Analyze grid control." },
+        new TasksModel { Id = "Task 8", Title = "BLAZ-29008", Status = "Close", Summary = "Stored procedure for initial data binding of the grid." }
+    };
+}
+```
+
+### Get a column's sorting state
+
+Use `GetColumnSortState` to check whether a column is sorted and identify the sort currently applied. Pass the column key to retrieve a `ColumnSortState` containing `IsSorted`, `Field`, and `Direction`. When the column is not sorted, `Field` is `null`.
+
+| Property | Description |
+| --- | --- |
+| `IsSorted` | Indicates whether sorting is applied to the column. |
+| `Field` | Data field currently used for sorting, or `null` when the column is not sorted. |
+| `Direction` | Current `SortDirection`; defaults to `Ascending`. |
+
+```cshtml
+@using Syncfusion.Blazor.Kanban
+
+<button @onclick="ReadOpenColumnSort">Get Open column sort state</button>
+
+<SfKanban @ref="KanbanRef" AllowSorting="true" TValue="TasksModel" KeyField="Status" DataSource="@Tasks">
+    <KanbanColumns>
+        <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })"></KanbanColumn>
+        <KanbanColumn HeaderText="In Progress" KeyField="@(new List<string>() { "InProgress" })"></KanbanColumn>
+        <KanbanColumn HeaderText="Done" KeyField="@(new List<string>() { "Done" })"></KanbanColumn>
+    </KanbanColumns>
+    <KanbanCardSettings ContentField="Summary" HeaderField="Title"> </KanbanCardSettings>
+    <KanbanSortSettings Fields="@SortFields" />
+</SfKanban>
+
+@code {
+    private SfKanban<TasksModel>? KanbanRef;
+    private ColumnSortState? OpenColumnSortState;
+
+    private void ReadOpenColumnSort()
+    {
+        if (KanbanRef is not null)
+        {
+            OpenColumnSortState = KanbanRef.GetColumnSortState("Open");
+        }
+    }
+    private List<KanbanSortModel> SortFields = new()
+    {
+        new KanbanSortModel
+        {
+            Field = nameof(TasksModel.Summary),
+            Label = "Summary"
+        }
+    };
+    public class TasksModel
+    {
+        public string? Id { get; set; }
+        public string? Title { get; set; }
+        public string? Status { get; set; }
+        public string? Summary { get; set; }
+    }
+
+    public List<TasksModel> Tasks = new List<TasksModel>()
+    {
+        new TasksModel { Id = "Task 1", Title = "BLAZ-29001", Status = "Open", Summary = "Analyze the new requirements gathered from the customer." },
+        new TasksModel { Id = "Task 2", Title = "BLAZ-29002", Status = "Open", Summary = "Show the retrieved data from the server in grid control." },
+        new TasksModel { Id = "Task 3", Title = "BLAZ-29003", Status = "InProgress", Summary = "Improve application performance" },
+        new TasksModel { Id = "Task 4", Title = "BLAZ-29004", Status = "Testing", Summary = "Fix the issues reported by the customer." },
+        new TasksModel { Id = "Task 5", Title = "BLAZ-29005", Status = "Testing", Summary = "Fix the issues reported in Safari browser." },
+        new TasksModel { Id = "Task 6", Title = "BLAZ-29006", Status = "Close", Summary = "Analyze SQL server 2008 connection." },
+        new TasksModel { Id = "Task 7", Title = "BLAZ-29007", Status = "Close", Summary = "Analyze grid control." },
+        new TasksModel { Id = "Task 8", Title = "BLAZ-29008", Status = "Close", Summary = "Stored procedure for initial data binding of the grid." }
+    };
+}
+```
+
+## Additional Column Properties
+
+Kanban columns can be configured individually to control card operations, scrolling, dimensions, and appearance. Use the following `KanbanColumn` properties to tailor each column to its role in the workflow.
 
 ### AllowColumnScroll
 
-Set `AllowColumnScroll` to `true` on `SfKanban` to enable scrolling within columns. Set it to `false` on a `KanbanColumn` to disable scrolling for that column. Column scrolling is not supported when swimlanes are enabled.
+Column scrolling lets users navigate cards inside a column when they extend beyond its visible area. Set `AllowColumnScroll` to `true` on `SfKanban` to enable scrolling, or set it to `false` on a `KanbanColumn` to disable scrolling for that column. Column scrolling is not supported when swimlanes are enabled.
 
 ```cshtml
 @using Syncfusion.Blazor.Kanban
@@ -629,68 +981,78 @@ Set `AllowColumnScroll` to `true` on `SfKanban` to enable scrolling within colum
 
 N> The `AllowColumnScroll` property is not supported when swimlane is enabled.
 
-### Edit and modify columns
+### AllowEditing
 
-#### AllowEditing
-
-Set `AllowEditing` to `true` on a `KanbanColumn` to allow cards in that column to be edited. Set it to `false` to prevent card editing; drag and drop can still be enabled independently.
+The Syncfusion Blazor Kanban allows card editing to be enabled or disabled for each column. Set `AllowEditing` to `true` to allow editing or `false` to prevent it; this setting is independent of drag-and-drop behavior.
 
 ```cshtml
 <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" AllowEditing="false"></KanbanColumn>
 ```
 
-#### AllowDeleting
+### AllowDeleting
 
-Set `AllowDeleting` to `true` on a `KanbanColumn` to allow cards in that column to be deleted. Set it to `false` to prevent deletion.
+The Syncfusion Blazor Kanban allows card deletion to be enabled or disabled for each column. Set `AllowDeleting` to `true` to allow deletion or `false` to prevent it.
 
 ```cshtml
 <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" AllowDeleting="false"></KanbanColumn>
 ```
 
-#### ReadOnly
+### ReadOnly
 
-Set `ReadOnly` to `true` to make a column read-only. This prevents editing and drag-and-drop operations for its cards.
+A read-only column is useful when cards should remain visible but must not be modified through Kanban interactions. When a column is marked as read-only, users cannot edit its cards and cannot drag cards into or out of the column.
+
+To make a column read-only, set the `ReadOnly` property to `true` on the corresponding `KanbanColumn`.
 
 ```cshtml
 <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" ReadOnly="true"></KanbanColumn>
 ```
 
-#### Width
+### Width
 
-Set `Width` on a `KanbanColumn` to specify its width.
+The column width feature allows you to control how much horizontal space each column occupies in the Kanban board. This helps accommodate different amounts of content and create a layout that fits your application's requirements.
+
+To set the width of an individual column, use the `Width` property on the corresponding `KanbanColumn`.
 
 ```cshtml
 <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" Width="250px"></KanbanColumn>
 ```
 
-#### MinWidth
+### MinWidth
 
-Set `MinWidth` to specify the smallest allowed width for a column.
+The minimum column width feature ensures that a column remains usable and readable when the Kanban board is resized. It prevents a column from shrinking below a specified width, helping maintain the visibility of its content and controls.
+
+To set a minimum width for a column, use the `MinWidth` property on the corresponding `KanbanColumn`.
 
 ```cshtml
 <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" MinWidth="150px"></KanbanColumn>
 ```
 
-#### MaxWidth
+### MaxWidth
 
-Set `MaxWidth` to specify the largest allowed width for a column.
+The maximum column width feature helps maintain a balanced board layout by preventing columns from expanding beyond a specified width. This is useful when column content varies in size and you want to ensure columns do not occupy excessive horizontal space.
+
+To limit how wide a column can become, use the `MaxWidth` property on the corresponding `KanbanColumn`.
 
 ```cshtml
 <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" MaxWidth="400px"></KanbanColumn>
 ```
 
-#### AutoFit
+### AutoFit
 
-Set `AutoFit` to `true` to automatically fit the column width to its content. 
+The auto-fit feature automatically adjusts a column's width based on its content, helping ensure that card information is displayed without unnecessary truncation. When auto-fit is enabled, the column size is determined by its content rather than a fixed width setting.
+
+To automatically size a column according to its content, set the `AutoFit` property to `true` on the corresponding `KanbanColumn`. When `AutoFit` is enabled, it takes precedence over the `Width` property.
 
 ```cshtml
 <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" AutoFit="true"></KanbanColumn>
 ```
 N> `AutoFit` takes precedence over `Width`.
 
-#### CssClass
+### CssClass
 
-Set `CssClass` to apply a custom CSS class to a column and style it.
+The custom CSS class feature allows you to apply your own styles to individual Kanban columns. This enables you to customize the appearance of specific columns, such as changing colors, borders, spacing, or other visual elements to match your application's design requirements.
+
+To apply custom styles to a column, use the `CssClass` property on the corresponding `KanbanColumn` and define the required styles for that CSS class.
 
 ```cshtml
 <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" CssClass="open-column"></KanbanColumn>
@@ -702,18 +1064,22 @@ Set `CssClass` to apply a custom CSS class to a column and style it.
 </style>
 ```
 
-#### ClipMode
+### ClipMode
 
-Set `ClipMode` to control how overflowing content is displayed. Use `Clip` to truncate content, `Ellipsis` to show an ellipsis, or `EllipsisWithTooltip` to show an ellipsis and display the full content in a tooltip.
+The clip mode feature controls how column content is displayed when it exceeds the available space. Depending on the selected mode, the content can be truncated, displayed with an ellipsis, or shown with an ellipsis and a tooltip containing the full text.
+
+To control how overflowing content is displayed, use the `ClipMode` property on the corresponding `KanbanColumn`. The `Clip` option truncates the content, `Ellipsis` displays an ellipsis (`...`), and `EllipsisWithTooltip` displays an ellipsis and shows the full content in a tooltip.
 
 ```cshtml
 <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })"
               ClipMode="Syncfusion.Blazor.Grids.ClipMode.EllipsisWithTooltip"></KanbanColumn>
 ```
 
-#### CustomAttributes
+### CustomAttributes
 
-Use `CustomAttributes` to add HTML attributes to the column element. Provide the attributes as a dictionary of names and values.
+The custom attributes feature allows you to add additional HTML attributes to a column element. This is useful for scenarios such as adding custom data attributes, accessibility labels, testing identifiers, or other metadata required by your application.
+ 
+To attach custom HTML attributes to a column, use the `CustomAttributes` property on the corresponding `KanbanColumn` and provide the attribute names and values as a dictionary.
 
 ```cshtml
 <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })"
