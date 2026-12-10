@@ -69,11 +69,23 @@ The following example demonstrates how to customize the S-Curve tooltip using th
     .Height("450px")
     .TaskFields(ts => ts.Id("TaskID").Name("TaskName").StartDate("StartDate")
         .Duration("Duration").Progress("Progress"))
-    .SCurveSettings(sCurve => sCurve.Visible(true).DataSet(dataSet =>
+    .SCurveSettings(new Syncfusion.EJ2.Gantt.GanttSCurveSettings()
     {
-        dataSet.Field("Progress").Color("#4CAF50").Add();
-        dataSet.Field("Duration").Color("#2196F3").Add();
-    }))
+        Visible = true,
+        DataSet = new List<Syncfusion.EJ2.Gantt.GanttSCurveData>()
+        {
+            new Syncfusion.EJ2.Gantt.GanttSCurveData
+            {
+                Field = Syncfusion.EJ2.Gantt.SCurveField.Progress,
+                Color = "#4CAF50"
+            },
+            new Syncfusion.EJ2.Gantt.GanttSCurveData
+            {
+                Field = Syncfusion.EJ2.Gantt.SCurveField.Duration,
+                Color = "#2196F3"
+            }
+        }
+    })
     .TooltipSettings(t => t.ShowTooltip(true).SCurve(
         "<div>${field}<br/>Date: ${this.getFormatedDate(date)}<br/>Percentage: ${percentage}%</div>"))
     .Render()
