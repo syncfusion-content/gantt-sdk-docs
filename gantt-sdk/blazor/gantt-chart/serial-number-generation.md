@@ -1,23 +1,23 @@
 ---
 layout: post
-title: Serial Number Generation in Blazor Gantt Chart | Syncfusion
+title: Serial Number Column in Blazor Gantt Chart | Syncfusion
 description: Learn how to display automatically generated serial numbers for task rows in the Syncfusion Blazor Gantt Chart.
 keywords: blazor gantt serial number, enable serial number, row numbering, syncfusion gantt
 canonical: https://help.syncfusion.com/gantt-sdk/blazor/gantt-chart/serial-number-generation
 platform: gantt-sdk
-control: Serial Number Generation - Gantt Chart
+control: Serial Number Column - Gantt Chart
 documentation: ug
 domainurl: https://help.syncfusion.com/gantt-sdk
 appliesto: UI Component Suite, Gantt SDK
 ---
 
-# Serial Number Generation in Blazor Gantt Chart
+# Serial Number Column in Blazor Gantt Chart
 
-Serial Number Generation displays an automatically generated sequential number for each task row in the Blazor Gantt Chart. This feature displays sequential identifiers for task records across hierarchical schedules independently of the underlying data source IDs.
+Serial Number Column displays an automatically generated sequential number for each task row in the Blazor Gantt Chart. This feature displays sequential identifiers for task records across hierarchical schedules independently of the underlying data source IDs.
 
-## Enable serial number generation
+## Enable the serial number column
 
-Set `EnableSerialNumber` to **true** on `<SfGantt>` to enable automatic serial number generation.
+Set `EnableSerialNumber` to **true** on `<SfGantt>` to enable the serial number column.
 
 {% tabs %}
 {% highlight razor tabtitle="Index.razor" %}
@@ -111,11 +111,7 @@ public static List<GanttTask> GetTaskCollection()
 {% endhighlight %}
 {% endtabs %}
 
-## APIs
-
-| Property | Type | Description | Default Value |
-| :--- | :--- | :--- | :--- |
-| `EnableSerialNumber` | `bool` | Enables automatic serial number generation for Gantt task rows. | `false` |
+{% previewsample "https://blazorplayground.syncfusion.com/embed/TODO-serial-number-column?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 ## Limitations
 

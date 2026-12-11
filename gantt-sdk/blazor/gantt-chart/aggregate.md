@@ -119,6 +119,8 @@ Footer aggregate values are calculated for all rows and displayed in the footer 
 {% endhighlight %}
 {% endtabs %}
 
+{% previewsample "https://blazorplayground.syncfusion.com/embed/TODO-aggregate-footer?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+
 > The aggregate values must be accessed inside `<FooterTemplate>` using their corresponding `GanttAggregateType` property on `Syncfusion.Blazor.Grids.AggregateTemplateContext`.
 
 ## How to format aggregate value
@@ -191,6 +193,8 @@ Format the aggregate result using the `Format` property on `GanttAggregateColumn
 
 {% endhighlight %}
 {% endtabs %}
+
+{% previewsample "https://blazorplayground.syncfusion.com/embed/TODO-aggregate-format?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 ## Limitations
 

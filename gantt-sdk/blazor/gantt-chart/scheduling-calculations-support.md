@@ -88,6 +88,8 @@ The `HoursPerDay` property defines the number of working hours that represent on
 {% endhighlight %}
 {% endtabs %}
 
+{% previewsample "https://blazorplayground.syncfusion.com/embed/TODO-scheduling-hours-per-day?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+
 ## Configure days per week for task durations
 
 The `DaysPerWeek` property defines the number of working days that represent one week when calculating week-based task durations.
@@ -163,6 +165,8 @@ The `DaysPerWeek` property defines the number of working days that represent one
 
 {% endhighlight %}
 {% endtabs %}
+
+{% previewsample "https://blazorplayground.syncfusion.com/embed/TODO-scheduling-days-per-week?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 ## Configure days per month for task durations
 
@@ -240,10 +244,6 @@ The `DaysPerMonth` property defines the number of working days that represent on
 {% endhighlight %}
 {% endtabs %}
 
-## APIs
+{% previewsample "https://blazorplayground.syncfusion.com/embed/TODO-scheduling-days-per-month?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
-| Property | Type | Description | Default Value |
-| :--- | :--- | :--- | :--- |
-| `HoursPerDay` | `double` | Defines the number of working hours per day used when calculating task durations and work. | `8` |
-| `DaysPerWeek` | `int` | Defines the number of working days per week used when calculating week-based task durations. | `5` |
-| `DaysPerMonth` | `int` | Defines the number of working days per month used when calculating month-based task durations. | `20` |
+> **Note**: The `HoursPerDay`, `DaysPerWeek`, and `DaysPerMonth` properties customize scheduling calculations in the Gantt Chart. When these properties are configured, task scheduling calculations are performed using the specified values. If these properties are not defined, the Gantt Chart performs scheduling calculations using its default settings.

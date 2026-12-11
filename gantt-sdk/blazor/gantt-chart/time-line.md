@@ -778,6 +778,8 @@ This feature enables exploration of long project schedules without manually upda
 {% endhighlight %}
 {% endtabs %}
 
+{% previewsample "https://blazorplayground.syncfusion.com/embed/TODO-timeline-infinite-scrolling?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+
 ## See also
 - [How to configure taskbars?](https://help.syncfusion.com/gantt-sdk/blazor/gantt-chart/taskbar)
 - [How to zoom the timeline?](https://help.syncfusion.com/gantt-sdk/blazor/gantt-chart/zooming)
