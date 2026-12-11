@@ -702,6 +702,82 @@ The following example hides weekends in the Gantt Chart timeline by setting `Sho
 
 >* The `ShowWeekend` property does not affect holiday rendering. Holidays remain visible in the timeline when `ShowWeekend` is set to `false`.
 
+## Infinite timeline scrolling
+
+The `EnableInfiniteTimelineScroll` property enables infinite horizontal scrolling by dynamically extending the visible timeline range during horizontal navigation. Set `EnableInfiniteTimelineScroll` to **true** to enable this behavior.
+
+**Key behaviors**
+
+- When `EnableInfiniteTimelineScroll` is enabled, the timeline automatically extends in the forward direction during navigation using the horizontal scrollbar or forward scroll arrow.
+- In the backward direction, the timeline extends only when the backward scroll arrow is selected. Scrolling or dragging the scrollbar backward does not trigger timeline extension.
+- Infinite scrolling extends only the visible timeline range and does not modify the project dates.
+
+This feature enables exploration of long project schedules without manually updating the timeline range.
+
+{% tabs %}
+{% highlight razor tabtitle="Home.razor" %}
+
+@using Syncfusion.Blazor.Gantt
+
+<SfGantt DataSource="@TaskCollection" Height="430px" Width="100%" TreeColumnIndex="1"
+         EnableInfiniteTimelineScroll="true" GridLines="GridLine.Both"
+         ProjectStartDate="@ProjectStart" ProjectEndDate="@ProjectEnd">
+    <GanttTaskFields Id="TaskId" Name="TaskName" StartDate="StartDate" EndDate="EndDate"
+                     Duration="Duration" Progress="Progress" Dependency="Predecessor" ParentID="ParentId">
+    </GanttTaskFields>
+    <GanttColumns>
+        <GanttColumn Field="TaskId" Width="80"></GanttColumn>
+        <GanttColumn Field="TaskName" HeaderText="Job Name" Width="250"></GanttColumn>
+        <GanttColumn Field="StartDate"></GanttColumn>
+        <GanttColumn Field="Duration"></GanttColumn>
+        <GanttColumn Field="Progress"></GanttColumn>
+        <GanttColumn Field="Predecessor"></GanttColumn>
+    </GanttColumns>
+    <GanttSplitterSettings ColumnIndex="3"></GanttSplitterSettings>
+    <GanttLabelSettings LeftLabel="TaskId" RightLabel="TaskName" TValue="TaskData"></GanttLabelSettings>
+</SfGantt>
+
+@code {
+    private DateTime ProjectStart { get; set; } = new DateTime(2025, 12, 29);
+    private DateTime ProjectEnd { get; set; } = new DateTime(2026, 4, 27);
+    private List<TaskData> TaskCollection { get; set; } = new List<TaskData>();
+
+    protected override void OnInitialized()
+    {
+        TaskCollection = GetTaskCollection();
+    }
+
+    private static List<TaskData> GetTaskCollection()
+    {
+        return new List<TaskData>
+        {
+            new TaskData { TaskId = 1, TaskName = "Project initiation", StartDate = new DateTime(2026, 1, 5) },
+            new TaskData { TaskId = 2, TaskName = "Identify Site location", StartDate = new DateTime(2026, 1, 5), Duration = "2", Progress = 30, ParentId = 1 },
+            new TaskData { TaskId = 3, TaskName = "Perform soil test", StartDate = new DateTime(2026, 1, 5), Duration = "4", Progress = 40, Predecessor = "2", ParentId = 1 },
+            new TaskData { TaskId = 4, TaskName = "Soil test approval", StartDate = new DateTime(2026, 1, 5), Duration = "1", Progress = 30, ParentId = 1 },
+            new TaskData { TaskId = 5, TaskName = "Project estimation", StartDate = new DateTime(2026, 1, 7) },
+            new TaskData { TaskId = 6, TaskName = "Develop floor plan for estimation", StartDate = new DateTime(2026, 1, 7), Duration = "3", Progress = 30, ParentId = 5 },
+            new TaskData { TaskId = 7, TaskName = "List materials", StartDate = new DateTime(2026, 1, 7), Duration = "3", Progress = 40, ParentId = 5 },
+            new TaskData { TaskId = 8, TaskName = "Estimation approval", StartDate = new DateTime(2026, 1, 7), Duration = "2", Progress = 30, Predecessor = "7", ParentId = 5 }
+        };
+    }
+
+    public class TaskData
+    {
+        public int TaskId { get; set; }
+        public string TaskName { get; set; } = string.Empty;
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+        public string? Duration { get; set; }
+        public int Progress { get; set; }
+        public string? Predecessor { get; set; }
+        public int? ParentId { get; set; }
+    }
+}
+
+{% endhighlight %}
+{% endtabs %}
+
 ## See also
 - [How to configure taskbars?](https://help.syncfusion.com/gantt-sdk/blazor/gantt-chart/taskbar)
 - [How to zoom the timeline?](https://help.syncfusion.com/gantt-sdk/blazor/gantt-chart/zooming)
