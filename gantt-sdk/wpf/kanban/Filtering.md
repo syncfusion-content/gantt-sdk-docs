@@ -18,8 +18,6 @@ Filtering is configured using the following members:
 * `KanbanFilterCriteria` - Defines a single filter condition using the `Field`, `Value`, and `Match` properties.
 * `ClearFilters` - Used to remove all the filter conditions and display all the cards again.
 
-API Reference:
-TODO_API_URL
 
 ## Prerequisites
 
@@ -37,8 +35,6 @@ The `KanbanFilterCriteria` class has the following properties:
    * `Equals` - The field value must be equal to the `Value`. The comparison is case-sensitive.
    * `Contains` - The field value must contain the `Value`. The comparison is not case-sensitive. For a field that holds a collection of strings, such as `Tags`, any entry that contains the `Value` is a match.
 
-API Reference:
-TODO_API_URL
 
 The following example filters the cards assigned to `Nancy` when the button is clicked.
 
@@ -185,8 +181,6 @@ N> The Kanban Board does not support custom predicates or user-defined filter ex
 
 The `ClearFilters` method is used to remove all the conditions from the `Filters` collection and display all the cards again. The active `SearchText` is not changed. To reset both, call the `ClearSearch` method also.
 
-API Reference:
-TODO_API_URL
 
 {% tabs %}
 {% highlight C# hl_lines="2 5 6" %}
@@ -233,38 +227,27 @@ private void OnFiltersCollectionChanged(object sender, NotifyCollectionChangedEv
 
 Gets the collection of `KanbanFilterCriteria` that is applied to the cards. The default value is an empty collection.
 
-API Reference:
-TODO_API_URL
 
 #### KanbanFilterCriteria.Field
 
 Gets or sets the name of the card field to filter on. The default value is `string.Empty`.
 
-API Reference:
-TODO_API_URL
 
 #### KanbanFilterCriteria.Value
 
 Gets or sets the value compared with the field value of the card. The default value is `null`.
 
-API Reference:
-TODO_API_URL
 
 #### KanbanFilterCriteria.Match
 
 Gets or sets how the `Value` is compared with the field value. The default value is `KanbanFilterMatch.Equals`.
 
-API Reference:
-TODO_API_URL
 
 ### Enumeration
 
 #### KanbanFilterMatch
 
 Specifies the comparison mode of a filter condition. The values are `Equals` and `Contains`.
-
-API Reference:
-TODO_API_URL
 
 ### Methods
 
@@ -273,21 +256,3 @@ TODO_API_URL
 Signature: `public void ClearFilters()`
 
 Removes all the filter conditions and displays all the cards again.
-
-API Reference:
-TODO_API_URL
-
-### Events
-
-The Kanban Board does not expose any event for filtering. Use the `CollectionChanged` event of the `Filters` collection to observe the changes.
-
-## Related Topics
-
-- [Getting Started](/gantt-sdk/wpf/kanban/getting-started)
-- [Columns](/gantt-sdk/wpf/kanban/column)
-- [Card Customization](/gantt-sdk/wpf/kanban/cards)
-- [Swimlane](/gantt-sdk/wpf/kanban/swimlane)
-- [Sorting](/gantt-sdk/wpf/kanban/sorting)
-- [Searching](/gantt-sdk/wpf/kanban/searching)
-- [Filtering](/gantt-sdk/wpf/kanban/filtering)
-- [Virtualization](/gantt-sdk/wpf/kanban/virtualization)
