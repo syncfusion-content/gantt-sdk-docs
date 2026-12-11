@@ -551,7 +551,7 @@ To enable column resizing, set the `AllowResizing` property to `true` on the `Sf
 </SfKanban>
 ```
 
-#### Column resizing events
+### Column resizing events
 
 Use the `Resizing` and `Resized` events to respond before and after a column resize:
 
