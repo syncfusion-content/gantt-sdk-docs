@@ -43,11 +43,11 @@ The following code snippet explains mapping the data source field of the duratio
 {% include code-snippet/gantt-sdk/vue/gantt-chart/scheduling-tasks-cs3/app.vue %}
 {% endhighlight %}
 {% endtabs %}
-        
+
 {% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/vue/gantt-chart/scheduling-tasks-cs3" %}
 
 > NOTE
-The default value of the [durationUnit](https://ej2.syncfusion.com/vue/documentation/api/gantt#durationunit) property is `day`.
+> The default value of the [durationUnit](https://ej2.syncfusion.com/vue/documentation/api/gantt#durationunit) property is `day`.
 
 ### Defining duration unit along with duration field
 
@@ -61,11 +61,11 @@ A duration unit for a task can be defined along with duration value, the followi
 {% include code-snippet/gantt-sdk/vue/gantt-chart/scheduling-tasks-cs4/app.vue %}
 {% endhighlight %}
 {% endtabs %}
-        
+
 {% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/vue/gantt-chart/scheduling-tasks-cs4" %}
 
->NOTE:
-The edit type of the duration column in Gantt is string to edit the duration field along with duration units.
+> NOTE:
+> The edit type of the duration column in Gantt is string to edit the duration field along with duration units.
 
 ### Configure days per week and month
 
@@ -124,7 +124,7 @@ You can define the various types of unscheduled tasks in the data source as foll
 {% include code-snippet/gantt-sdk/vue/gantt-chart/scheduling-tasks-cs5/app.vue %}
 {% endhighlight %}
 {% endtabs %}
-        
+
 {% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/vue/gantt-chart/scheduling-tasks-cs5" %}
 
 > NOTE
@@ -144,12 +144,13 @@ The following code snippet explains how to define the working time range for the
 {% include code-snippet/gantt-sdk/vue/gantt-chart/scheduling-tasks-cs6/app.vue %}
 {% endhighlight %}
 {% endtabs %}
-        
+
 {% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/vue/gantt-chart/scheduling-tasks-cs6" %}
 
 > NOTE
->* Individual tasks can lie between any time within the defined working time range of the project.
->* The [dayWorkingTime](https://ej2.syncfusion.com/vue/documentation/api/gantt#dayworkingtime) property is used to define the working time for the whole project.
+>
+> - Individual tasks can lie between any time within the defined working time range of the project.
+> - The [dayWorkingTime](https://ej2.syncfusion.com/vue/documentation/api/gantt#dayworkingtime) property is used to define the working time for the whole project.
 
 ## Weekend / Non-working days
 
@@ -163,7 +164,7 @@ Non-working days/weekend are used to represent the non-productive days in a proj
 {% include code-snippet/gantt-sdk/vue/gantt-chart/scheduling-tasks-cs7/app.vue %}
 {% endhighlight %}
 {% endtabs %}
-        
+
 {% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/vue/gantt-chart/scheduling-tasks-cs7" %}
 
 ## Inactive tasks
@@ -178,9 +179,9 @@ When mark a task as inactive:
 
 ### Enable inactive tasks
 
-To enable inactive task support, inject the `InactiveTask` module and map a boolean field from the data source to the `inActiveState` field in `taskFields`.
+To enable inactive task support, inject the `InactiveTask` module and map a boolean field from the data source to the `inactiveState` field in `taskFields`.
 
-When `taskFields.inActiveState` is mapped, the Gantt Chart component automatically displays an checkbox column in the Gantt Chart to change the task's active or inactive state. Also, the state can be changed using edit dialog in `advanced tab`.
+When `taskFields.inactiveState` is mapped, the Gantt Chart component automatically displays an checkbox column in the Gantt Chart to change the task's active or inactive state. Also, the state can be changed using edit dialog in `advanced tab`.
 
 The value `true` in the mapped data source field marks the task `inactive`.
 
@@ -194,12 +195,12 @@ The following example demonstrates how to configure inactive task support in the
 {% include code-snippet/gantt-sdk/vue/gantt-chart/inactive-task-cs1/app.vue %}
 {% endhighlight %}
 {% endtabs %}
-        
+
 {% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/vue/gantt-chart/inactive-task-cs1" %}
 
 **Updating inactive tasks dynamically**
 
-The inactive state of a task can be updated at runtime using the `updateRecordByID` method. Pass the task ID and the data source field that mapped to `inActiveState`.
+The inactive state of a task can be updated at runtime using the `updateRecordByID` method. Pass the task ID and the data source field that mapped to `inactiveState`.
 
 To mark a task inactive:
 
@@ -214,8 +215,8 @@ Multiple tasks can be updated in a single call using the `updateInActiveTaskStat
 
 ```ts
 gantt.updateInActiveTaskStateByID([
-    { id: 2, isInActive: true },
-    { id: 4, isInActive: false }
+  { id: 2, isInActive: true },
+  { id: 4, isInActive: false },
 ]);
 ```
 
@@ -237,10 +238,10 @@ Dependency relationships are preserved when tasks become inactive. The links rem
 
 The scheduling behavior varies depending on the state of the predecessor and successor tasks:
 
-* **Inactive predecessor, active successor.** An inactive predecessor does not influence the schedule of an active successor.
-* **Active predecessor, inactive successor.** The active predecessor still drives the inactive successor, because the predecessor is part of the active schedule.
-* **Both tasks inactive.** The link is still validated, so an inactive successor follows its inactive predecessor as expect for a chain of paused tasks.
-* **Both tasks active.** Nothing changes. The link behaves exactly as it did before the feature was enabled.
+- **Inactive predecessor, active successor.** An inactive predecessor does not influence the schedule of an active successor.
+- **Active predecessor, inactive successor.** The active predecessor still drives the inactive successor, because the predecessor is part of the active schedule.
+- **Both tasks inactive.** The link is still validated, so an inactive successor follows its inactive predecessor as expect for a chain of paused tasks.
+- **Both tasks active.** Nothing changes. The link behaves exactly as it did before the feature was enabled.
 
 While a task is inactive, its own dates are the ones that count. Dragging, resizing, cell editing, and dialog editing an inactive task change only that task's own dates. They do not move any other task.
 

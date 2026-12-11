@@ -30,7 +30,7 @@ export class AppComponent implements OnInit {
   public projectStartDate: Date;
   public projectEndDate: Date;
   public editSettings: object;
-  public aggregates: object[] =[];
+  public aggregates: object[] = [];
 
   ngOnInit(): void {
     this.data = GanttData;
@@ -43,7 +43,7 @@ export class AppComponent implements OnInit {
       duration: 'Duration',
       progress: 'Progress',
       dependency: 'Predecessor',
-      inActiveState: 'inActive'
+      inactiveState: 'Inactive'
     };
     this.editSettings = {
       allowEditing: true,
@@ -52,11 +52,11 @@ export class AppComponent implements OnInit {
     this.labelSettings = {
       rightLabel: 'TaskName'
     };
-    this.projectStartDate= new Date('03/30/2025');
-    this.projectEndDate= new Date('05/04/2025');
+    this.projectStartDate = new Date('03/30/2025');
+    this.projectEndDate = new Date('05/04/2025');
     this.splitterSettings = {
       columnIndex: 2
     };
   }
-  
+
 }

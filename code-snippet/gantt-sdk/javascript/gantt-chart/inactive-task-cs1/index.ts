@@ -17,7 +17,7 @@ let gantt: Gantt = new Gantt({
         duration: 'Duration',
         progress: 'Progress',
         dependency: 'Predecessor',
-        inActiveState: 'inActive'
+        inactiveState: 'Inactive'
     },
     editSettings: {
         allowEditing: true,
@@ -26,7 +26,7 @@ let gantt: Gantt = new Gantt({
     columns: [
         { field: 'TaskID', visible: false, width: 80 },
         { field: 'TaskName', headerText: 'Name', width: 250 },
-        { field: 'inActive', headerText: 'Active Task', width: 110 },
+        { field: 'Inactive', headerText: 'Active Task', width: 110 },
         { field: 'StartDate' },
         { field: 'EndDate' },
         { field: 'Duration' },

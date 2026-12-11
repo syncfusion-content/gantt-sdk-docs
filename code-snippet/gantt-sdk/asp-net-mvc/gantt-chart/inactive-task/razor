@@ -15,7 +15,7 @@
         .Duration("Duration")
         .Progress("Progress")
         .Dependency("Predecessor")
-        .InActiveState("inActive"))
+        .InactiveState("Inactive"))
     .LabelSettings(ls => ls
         .RightLabel("TaskName"))
     .SplitterSettings(sp => sp
@@ -36,7 +36,7 @@
             .Width("240")
             .Add();
 
-        col.Field("inActive")
+        col.Field("Inactive")
             .HeaderText("Active Task")
             .Width("110")
             .DisplayAsCheckBox(true)

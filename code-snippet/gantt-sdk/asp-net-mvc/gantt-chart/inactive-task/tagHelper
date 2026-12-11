@@ -10,7 +10,7 @@
       duration= 'Duration'
       progress= 'Progress',
       dependency= 'Predecessor',
-      inActiveState= 'inActive'
+      inactiveState= 'Inactive'
       >
     </e-gantt-taskfields>
     <e-gantt-labelSettings rightLabel="TaskName"></e-gantt-labelSettings>
@@ -20,7 +20,7 @@
     <e-gantt-columns>
         <e-gantt-column field="TaskID" headerText="Task ID" visible="false", width="90"></e-gantt-column>
         <e-gantt-column field="TaskName" headerText="Task Name" width="240"></e-gantt-column>
-        <e-gantt-column field="inActive"headerText="Active Task" width="110"></e-gantt-column>
+        <e-gantt-column field="Inactive"headerText="Active Task" width="110"></e-gantt-column>
         <e-gantt-column field="StartDate" headerText="Start Date" format="yMd" textAlign="Right"
             width="120"></e-gantt-column>
         <e-gantt-column field="Duration" headerText="Duration" textAlign="Right" width="90"></e-gantt-column>
