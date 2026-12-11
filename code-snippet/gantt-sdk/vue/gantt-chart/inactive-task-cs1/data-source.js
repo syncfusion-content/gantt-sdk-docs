@@ -1063,37 +1063,37 @@ define(["require", "exports"], function (require, exports) {
                             startDate: new Date('02/25/2019'),
                             endDate: new Date('03/07/2019'),
                             subtasks: [{
-                                    taskID: 14,
-                                    taskName: 'Implementation Module 1',
-                                    startDate: new Date('02/25/2019'),
-                                    endDate: new Date('03/07/2019'),
-                                    subtasks: [
-                                        {
-                                            taskID: 15, taskName: 'Development Task 1', startDate: new Date('02/22/2019'),
-                                            endDate: new Date('02/24/2019'), duration: 3, progress: '50', predecessor: '11FS', resourceId: [3]
-                                        },
-                                        {
-                                            taskID: 16, taskName: 'Development Task 2', startDate: new Date('02/22/2019'),
-                                            endDate: new Date('02/24/2019'), duration: 3, progress: '50', predecessor: '11FS', resourceId: [3]
-                                        },
-                                        {
-                                            taskID: 17, taskName: 'Testing', startDate: new Date('02/25/2019'),
-                                            endDate: new Date('02/26/2019'), duration: 2, progress: '0', predecessor: '15FS,16FS', resourceId: [4]
-                                        },
-                                        {
-                                            taskID: 18, taskName: 'Bug fix', startDate: new Date('03/01/2019'),
-                                            endDate: new Date('03/02/2019'), duration: 2, progress: '0', predecessor: '17FS', resourceId: [3]
-                                        },
-                                        {
-                                            taskID: 19, taskName: 'Customer review meeting', startDate: new Date('03/03/2019'),
-                                            endDate: new Date('03/07/2019'), duration: 2, progress: '0', predecessor: '18FS', resourceId: [1]
-                                        },
-                                        {
-                                            taskID: 20, taskName: 'Phase 1 complete', startDate: new Date('03/05/2019'),
-                                            endDate: new Date('03/05/2019'), duration: 0, predecessor: '19FS'
-                                        }
-                                    ]
-                                }]
+                                taskID: 14,
+                                taskName: 'Implementation Module 1',
+                                startDate: new Date('02/25/2019'),
+                                endDate: new Date('03/07/2019'),
+                                subtasks: [
+                                    {
+                                        taskID: 15, taskName: 'Development Task 1', startDate: new Date('02/22/2019'),
+                                        endDate: new Date('02/24/2019'), duration: 3, progress: '50', predecessor: '11FS', resourceId: [3]
+                                    },
+                                    {
+                                        taskID: 16, taskName: 'Development Task 2', startDate: new Date('02/22/2019'),
+                                        endDate: new Date('02/24/2019'), duration: 3, progress: '50', predecessor: '11FS', resourceId: [3]
+                                    },
+                                    {
+                                        taskID: 17, taskName: 'Testing', startDate: new Date('02/25/2019'),
+                                        endDate: new Date('02/26/2019'), duration: 2, progress: '0', predecessor: '15FS,16FS', resourceId: [4]
+                                    },
+                                    {
+                                        taskID: 18, taskName: 'Bug fix', startDate: new Date('03/01/2019'),
+                                        endDate: new Date('03/02/2019'), duration: 2, progress: '0', predecessor: '17FS', resourceId: [3]
+                                    },
+                                    {
+                                        taskID: 19, taskName: 'Customer review meeting', startDate: new Date('03/03/2019'),
+                                        endDate: new Date('03/07/2019'), duration: 2, progress: '0', predecessor: '18FS', resourceId: [1]
+                                    },
+                                    {
+                                        taskID: 20, taskName: 'Phase 1 complete', startDate: new Date('03/05/2019'),
+                                        endDate: new Date('03/05/2019'), duration: 0, predecessor: '19FS'
+                                    }
+                                ]
+                            }]
                         },
                         {
                             taskID: 21,
@@ -1101,37 +1101,37 @@ define(["require", "exports"], function (require, exports) {
                             startDate: new Date('02/25/2019'),
                             endDate: new Date('03/05/2019'),
                             subtasks: [{
-                                    taskID: 22,
-                                    taskName: 'Implementation Module 2',
-                                    startDate: new Date('02/25/2019'),
-                                    endDate: new Date('03/05/2019'),
-                                    subtasks: [
-                                        {
-                                            taskID: 23, taskName: 'Development Task 1', startDate: new Date('02/22/2019'),
-                                            endDate: new Date('02/25/2019'), duration: 4, progress: '50', resourceId: [3]
-                                        },
-                                        {
-                                            taskID: 24, taskName: 'Development Task 2', startDate: new Date('02/22/2019'),
-                                            endDate: new Date('02/25/2019'), duration: 4, progress: '50', resourceId: [3]
-                                        },
-                                        {
-                                            taskID: 25, taskName: 'Testing', startDate: new Date('02/26/2019'),
-                                            endDate: new Date('03/01/2019'), duration: 2, progress: '0', predecessor: '23FS,24FS', resourceId: [4]
-                                        },
-                                        {
-                                            taskID: 26, taskName: 'Bug fix', startDate: new Date('03/02/2019'),
-                                            endDate: new Date('03/03/2019'), duration: 2, progress: '0', predecessor: '25FS', resourceId: [3]
-                                        },
-                                        {
-                                            taskID: 27, taskName: 'Customer review meeting', startDate: new Date('03/07/2019'),
-                                            endDate: new Date('03/05/2019'), duration: 2, progress: '0', predecessor: '26FS', resourceId: [1]
-                                        },
-                                        {
-                                            taskID: 28, taskName: 'Phase 2 complete', startDate: new Date('03/03/2019'),
-                                            endDate: new Date('03/03/2019'), duration: 0, predecessor: '27FS'
-                                        }
-                                    ]
-                                }]
+                                taskID: 22,
+                                taskName: 'Implementation Module 2',
+                                startDate: new Date('02/25/2019'),
+                                endDate: new Date('03/05/2019'),
+                                subtasks: [
+                                    {
+                                        taskID: 23, taskName: 'Development Task 1', startDate: new Date('02/22/2019'),
+                                        endDate: new Date('02/25/2019'), duration: 4, progress: '50', resourceId: [3]
+                                    },
+                                    {
+                                        taskID: 24, taskName: 'Development Task 2', startDate: new Date('02/22/2019'),
+                                        endDate: new Date('02/25/2019'), duration: 4, progress: '50', resourceId: [3]
+                                    },
+                                    {
+                                        taskID: 25, taskName: 'Testing', startDate: new Date('02/26/2019'),
+                                        endDate: new Date('03/01/2019'), duration: 2, progress: '0', predecessor: '23FS,24FS', resourceId: [4]
+                                    },
+                                    {
+                                        taskID: 26, taskName: 'Bug fix', startDate: new Date('03/02/2019'),
+                                        endDate: new Date('03/03/2019'), duration: 2, progress: '0', predecessor: '25FS', resourceId: [3]
+                                    },
+                                    {
+                                        taskID: 27, taskName: 'Customer review meeting', startDate: new Date('03/07/2019'),
+                                        endDate: new Date('03/05/2019'), duration: 2, progress: '0', predecessor: '26FS', resourceId: [1]
+                                    },
+                                    {
+                                        taskID: 28, taskName: 'Phase 2 complete', startDate: new Date('03/03/2019'),
+                                        endDate: new Date('03/03/2019'), duration: 0, predecessor: '27FS'
+                                    }
+                                ]
+                            }]
                         },
                         {
                             taskID: 29,
@@ -1139,38 +1139,38 @@ define(["require", "exports"], function (require, exports) {
                             startDate: new Date('02/25/2019'),
                             endDate: new Date('03/07/2019'),
                             subtasks: [{
-                                    taskID: 30,
-                                    taskName: 'Implementation Module 3',
-                                    startDate: new Date('02/25/2019'),
-                                    endDate: new Date('03/07/2019'),
-                                    subtasks: [
-                                        {
-                                            taskID: 31, taskName: 'Development Task 1', startDate: new Date('02/22/2019'),
-                                            endDate: new Date('02/24/2019'), duration: 3, progress: '50', resourceId: [3]
-                                        },
-                                        {
-                                            taskID: 32, taskName: 'Development Task 2', startDate: new Date('02/22/2019'),
-                                            endDate: new Date('02/24/2019'), duration: 3, progress: '50', resourceId: [3]
-                                        },
-                                        {
-                                            taskID: 33, taskName: 'Testing', startDate: new Date('02/25/2019'), endDate: new Date('02/26/2019'),
-                                            duration: 2, progress: '0', predecessor: '31FS,32FS', resourceId: [4]
-                                        },
-                                        {
-                                            taskID: 34, taskName: 'Bug fix', startDate: new Date('03/01/2019'), endDate: new Date('03/05/2019'),
-                                            duration: 2, progress: '0', predecessor: '33FS', resourceId: [3]
-                                        },
-                                        {
-                                            taskID: 35, taskName: 'Customer review meeting', startDate: new Date('03/03/2019'),
-                                            endDate: new Date('03/04/2019'), duration: 2, progress: '0', predecessor: '34FS',
-                                            resourceId: [1]
-                                        },
-                                        {
-                                            taskID: 36, taskName: 'Phase 3 complete', startDate: new Date('03/02/2019'),
-                                            endDate: new Date('03/02/2019'), duration: 0, predecessor: '35FS'
-                                        },
-                                    ]
-                                }]
+                                taskID: 30,
+                                taskName: 'Implementation Module 3',
+                                startDate: new Date('02/25/2019'),
+                                endDate: new Date('03/07/2019'),
+                                subtasks: [
+                                    {
+                                        taskID: 31, taskName: 'Development Task 1', startDate: new Date('02/22/2019'),
+                                        endDate: new Date('02/24/2019'), duration: 3, progress: '50', resourceId: [3]
+                                    },
+                                    {
+                                        taskID: 32, taskName: 'Development Task 2', startDate: new Date('02/22/2019'),
+                                        endDate: new Date('02/24/2019'), duration: 3, progress: '50', resourceId: [3]
+                                    },
+                                    {
+                                        taskID: 33, taskName: 'Testing', startDate: new Date('02/25/2019'), endDate: new Date('02/26/2019'),
+                                        duration: 2, progress: '0', predecessor: '31FS,32FS', resourceId: [4]
+                                    },
+                                    {
+                                        taskID: 34, taskName: 'Bug fix', startDate: new Date('03/01/2019'), endDate: new Date('03/05/2019'),
+                                        duration: 2, progress: '0', predecessor: '33FS', resourceId: [3]
+                                    },
+                                    {
+                                        taskID: 35, taskName: 'Customer review meeting', startDate: new Date('03/03/2019'),
+                                        endDate: new Date('03/04/2019'), duration: 2, progress: '0', predecessor: '34FS',
+                                        resourceId: [1]
+                                    },
+                                    {
+                                        taskID: 36, taskName: 'Phase 3 complete', startDate: new Date('03/02/2019'),
+                                        endDate: new Date('03/02/2019'), duration: 0, predecessor: '35FS'
+                                    },
+                                ]
+                            }]
                         }
                     ]
                 },
@@ -1312,20 +1312,20 @@ define(["require", "exports"], function (require, exports) {
         }
     ];
     exports.inactiveData = [
-  { TaskID: 1, TaskName: 'Project planning', StartDate: new Date('04/02/2025'), Duration: 10, Progress: 40 },
-  { TaskID: 2, TaskName: 'Requirements gathering', StartDate: new Date('04/02/2025'), Duration: 3, Progress: 50, ParentId: 1, inActive: false },
-  { TaskID: 3, TaskName: 'Stakeholder interviews', StartDate: new Date('04/07/2025'), Duration: 2, Progress: 30, ParentId: 1, inActive: true },
-  { TaskID: 4, TaskName: 'Plan approval', StartDate: new Date('04/09/2025'), Duration: 0, Progress: 100, ParentId: 1, inActive: false },
-  { TaskID: 5, TaskName: 'Design phase', StartDate: new Date('04/10/2025'), Duration: 10, Progress: 20, inActive: false },
-  { TaskID: 6, TaskName: 'UI design', StartDate: new Date('04/10/2025'), Duration: 5, Progress: 50, ParentId: 5, inActive: true },
-  { TaskID: 7, TaskName: 'Create wireframes', StartDate: new Date('04/03/2025'), Duration: 2, Progress: 80, ParentId: 6, inActive: false },
-  { TaskID: 8, TaskName: 'Review wireframes', StartDate: new Date('04/14/2025'), Duration: 2, Progress: 25, ParentId: 6, inActive: true },
-  { TaskID: 9, TaskName: 'Build prototype', StartDate: new Date('04/15/2025'), Duration: 4, Progress: 10, ParentId: 5, inActive: false },
-  { TaskID: 10, TaskName: 'Development', StartDate: new Date('04/20/2025'), Duration: 10, Progress: 30, inActive: true },
-  { TaskID: 11, TaskName: 'Frontend implementation', StartDate: new Date('04/06/2025'), Duration: 5, Progress: 60, ParentId: 10, inActive: false },
-  { TaskID: 12, TaskName: 'Backend implementation', StartDate: new Date('04/20/2025'), Duration: 5, Progress: 35, ParentId: 10, inActive: true },
-  { TaskID: 13, TaskName: 'Testing', StartDate: new Date('04/01/2025'), Duration: 5, Progress: 0, inActive: false },
-  { TaskID: 14, TaskName: 'Functional testing', StartDate: new Date('04/01/2025'), Duration: 3, Progress: 40, ParentId: 13, inActive: true },
-  { TaskID: 15, TaskName: 'Regression testing', StartDate: new Date('04/04/2025'), Duration: 2, Progress: 90, ParentId: 13, inActive: false }
-]
+        { TaskID: 1, TaskName: 'Project planning', StartDate: new Date('04/02/2025'), Duration: 10, Progress: 40 },
+        { TaskID: 2, TaskName: 'Requirements gathering', StartDate: new Date('04/02/2025'), Duration: 3, Progress: 50, ParentId: 1, Inactive: false },
+        { TaskID: 3, TaskName: 'Stakeholder interviews', StartDate: new Date('04/07/2025'), Duration: 2, Progress: 30, ParentId: 1, Inactive: true },
+        { TaskID: 4, TaskName: 'Plan approval', StartDate: new Date('04/09/2025'), Duration: 0, Progress: 100, ParentId: 1, Inactive: false },
+        { TaskID: 5, TaskName: 'Design phase', StartDate: new Date('04/10/2025'), Duration: 10, Progress: 20, Inactive: false },
+        { TaskID: 6, TaskName: 'UI design', StartDate: new Date('04/10/2025'), Duration: 5, Progress: 50, ParentId: 5, Inactive: true },
+        { TaskID: 7, TaskName: 'Create wireframes', StartDate: new Date('04/03/2025'), Duration: 2, Progress: 80, ParentId: 6, Inactive: false },
+        { TaskID: 8, TaskName: 'Review wireframes', StartDate: new Date('04/14/2025'), Duration: 2, Progress: 25, ParentId: 6, Inactive: true },
+        { TaskID: 9, TaskName: 'Build prototype', StartDate: new Date('04/15/2025'), Duration: 4, Progress: 10, ParentId: 5, Inactive: false },
+        { TaskID: 10, TaskName: 'Development', StartDate: new Date('04/20/2025'), Duration: 10, Progress: 30, Inactive: true },
+        { TaskID: 11, TaskName: 'Frontend implementation', StartDate: new Date('04/06/2025'), Duration: 5, Progress: 60, ParentId: 10, Inactive: false },
+        { TaskID: 12, TaskName: 'Backend implementation', StartDate: new Date('04/20/2025'), Duration: 5, Progress: 35, ParentId: 10, Inactive: true },
+        { TaskID: 13, TaskName: 'Testing', StartDate: new Date('04/01/2025'), Duration: 5, Progress: 0, Inactive: false },
+        { TaskID: 14, TaskName: 'Functional testing', StartDate: new Date('04/01/2025'), Duration: 3, Progress: 40, ParentId: 13, Inactive: true },
+        { TaskID: 15, TaskName: 'Regression testing', StartDate: new Date('04/04/2025'), Duration: 2, Progress: 90, ParentId: 13, Inactive: false }
+    ]
 });
