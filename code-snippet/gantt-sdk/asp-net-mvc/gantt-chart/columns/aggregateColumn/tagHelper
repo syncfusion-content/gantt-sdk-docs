@@ -1,50 +1,59 @@
-<ejs-gantt id='GanttContainer' dataSource="@Model.GanttDataSourceCollection" height="640px" treeColumnIndex="1"
-    allowPdfExport="true" allowSorting="true" allowFiltering="true" projectStartDate="12/30/2025"
-    projectEndDate="05/30/2026" toolbar="@(new List<string>() { "Add", "Edit", "Edit", "Update", "Cancel", "PdfExport" })"
-    toolbarClick="toolbarClick">
-
-    <e-gantt-taskfields id= 'TaskID'
-      name='TaskName'
-      parentID= 'ParentID'
-      startDate= 'StartDate'
-      duration= 'Duration'
-      progress= 'Progress',
-      dependency= 'Predecessor'>
+<ejs-gantt id="CustomAggregateColumn" dataSource="@Model.GanttDataSourceCollection" height="640px"
+    treeColumnIndex="1" projectStartDate="12/30/2025" projectEndDate="05/30/2026"
+    allowPdfExport="true" allowSorting="true" allowFiltering="true"
+    toolbar="@(new List<string>() { "PdfExport" })" toolbarClick="customAggregateToolbarClick">
+    <e-gantt-taskfields id="TaskId" name="TaskName" parentID="ParentID" startDate="StartDate"
+        duration="Duration" progress="Progress" dependency="Predecessor">
     </e-gantt-taskfields>
-    <e-gantt-labelSettings rightLabel="TaskName" taskLabel="Progress"></e-gantt-labelSettings>
     <e-gantt-aggregates>
         <e-gantt-aggregate showChildSummary="true">
             <e-gantt-aggregate-columns>
-                <e-gantt-aggregate-column field="Cost"
-                    columnName="Cost"
-                    type="Sum"
-                    format="C0"
-                    footerTemplate="Phase Cost: ${Sum}">
+                <e-gantt-aggregate-column field="PlannedBudget" type="Sum" format="C0"
+                    footerTemplate="Planned: $${Sum}">
+                </e-gantt-aggregate-column>
+                <e-gantt-aggregate-column field="ActualCost" type="Sum" format="C0"
+                    footerTemplate="Actual: $${Sum}">
+                </e-gantt-aggregate-column>
+            </e-gantt-aggregate-columns>
+        </e-gantt-aggregate>
+        <e-gantt-aggregate showChildSummary="true">
+            <e-gantt-aggregate-columns>
+                <e-gantt-aggregate-column field="ActualCost" type="Custom"
+                    customAggregate="budgetUtilizationAggregate" footerTemplate="Utilization: ${Custom}%">
                 </e-gantt-aggregate-column>
             </e-gantt-aggregate-columns>
         </e-gantt-aggregate>
     </e-gantt-aggregates>
-    <e-gantt-splittersettings columnIndex= 3></e-gantt-splittersettings>
-    <e-gantt-editsettings allowAdding="true" allowEditing="true" allowDeleting="true" allowTaskbarEditing="true"
-        showDeleteConfirmDialog="true">
-    </e-gantt-editsettings>
+    <e-gantt-labelsettings taskLabel="Progress" rightLabel="TaskName"></e-gantt-labelsettings>
+    <e-gantt-splittersettings position="40%"></e-gantt-splittersettings>
     <e-gantt-columns>
-        <e-gantt-column field="TaskID" headerText="Task ID" width="90"></e-gantt-column>
-        <e-gantt-column field="TaskName" headerText="Task Name" width="240"></e-gantt-column>
-        <e-gantt-column field="Cost" type="number" width="170"></e-gantt-column>
-        <e-gantt-column field="StartDate" headerText="Start Date" format="yMd" textAlign="Right"
-            width="120"></e-gantt-column>
-        <e-gantt-column field="Duration" headerText="Duration" textAlign="Right" width="90"></e-gantt-column>
-        <e-gantt-column field="Progress" headerText="Progress" textAlign="Right" width="120"></e-gantt-column>
+        <e-gantt-column field="TaskId" width="80"></e-gantt-column>
+        <e-gantt-column field="TaskName" headerText="Name" width="240"></e-gantt-column>
+        <e-gantt-column field="PlannedBudget" headerText="Planned Budget" format="C0" width="170"></e-gantt-column>
+        <e-gantt-column field="ActualCost" headerText="Actual Cost" format="C0" width="170"></e-gantt-column>
+        <e-gantt-column field="StartDate"></e-gantt-column>
+        <e-gantt-column field="Duration"></e-gantt-column>
+        <e-gantt-column field="Progress"></e-gantt-column>
+        <e-gantt-column field="Predecessor"></e-gantt-column>
     </e-gantt-columns>
-
 </ejs-gantt>
-
 <script>
-    function toolbarClick(args) {
-        var gantt = document.getElementById("GanttContainer").ej2_instances[0];
-        if (args.item.id === 'GanttContainer_pdfexport') {
-            gantt.pdfExport();
+        function customAggregateToolbarClick(args) {
+            if (args.item.id === 'CustomAggregateColumn_pdfexport') {
+                document.getElementById('CustomAggregateColumn').ej2_instances[0].pdfExport();
+            }
         }
-    }
-</script>
+        function budgetUtilizationAggregate(data) {
+            var records = data.result || data;
+            var plannedBudget = 0;
+            var actualCost = 0;
+            for (var index = 0; index < records.length; index++) {
+                if (records[index].isSummaryRow) {
+                    continue;
+                }
+                plannedBudget += records[index].PlannedBudget || 0;
+                actualCost += records[index].ActualCost || 0;
+            }
+            return plannedBudget > 0 ? ((actualCost / plannedBudget) * 100).toFixed(1) : '0.0';
+        }
+    </script>

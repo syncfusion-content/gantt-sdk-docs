@@ -1,39 +1,29 @@
-<ejs-gantt id="Gantt" dataSource="@Model.GanttDataSourceCollection" height="450px" created="onGanttCreated">
+<ejs-gantt id="Gantt" dataSource="@Model.GanttDataSourceCollection" height="450px">
     <e-gantt-taskfields id="TaskId" name="TaskName" startDate="StartDate"
                         duration="Duration" progress="Progress">
     </e-gantt-taskfields>
+    <e-gantt-columns>
+        <e-gantt-column headerText="Task Information" textAlign="Center">
+            <e-ganttcolumn-stackedcolumns>
+                <e-ganttcolumn-stackedcolumn field="TaskName" headerText="Task Name" width="220" allowEditing="true"></e-ganttcolumn-stackedcolumn>
+                <e-ganttcolumn-stackedcolumn headerText="Progress Details">
+                    <e-ganttcolumn-stackedcolumns>
+                        <e-ganttcolumn-stackedcolumn field="Progress" headerText="Progress" width="120" type="number" format="N0"></e-ganttcolumn-stackedcolumn>
+                        <e-ganttcolumn-stackedcolumn field="Effort" headerText="Effort (hours)" width="130" type="number" format="N0" visible="false"></e-ganttcolumn-stackedcolumn>
+                    </e-ganttcolumn-stackedcolumns>
+                </e-ganttcolumn-stackedcolumn>
+            </e-ganttcolumn-stackedcolumns>
+        </e-gantt-column>
+        <e-gantt-column headerText="Schedule" textAlign="Center">
+            <e-ganttcolumn-stackedcolumns>
+                <e-ganttcolumn-stackedcolumn headerText="Timeline">
+                    <e-ganttcolumn-stackedcolumns>
+                        <e-ganttcolumn-stackedcolumn field="StartDate" headerText="Start Date" width="140" format="yMd"></e-ganttcolumn-stackedcolumn>
+                        <e-ganttcolumn-stackedcolumn field="Duration" headerText="Duration" width="110" type="number" format="N0"></e-ganttcolumn-stackedcolumn>
+                    </e-ganttcolumn-stackedcolumns>
+                </e-ganttcolumn-stackedcolumn>
+            </e-ganttcolumn-stackedcolumns>
+        </e-gantt-column>
+        <e-gantt-column field="Budget" headerText="Budget" width="130" type="number" format="C2"></e-gantt-column>
+    </e-gantt-columns>
 </ejs-gantt>
-<script>
-    function onGanttCreated() {
-        var gantt = document.getElementById('Gantt').ej2_instances[0];
-        gantt.columns = [
-            {
-                headerText: 'Task Information',
-                columns: [
-                    { field: 'TaskName', headerText: 'Task Name', width: 220, allowEditing: true },
-                    {
-                        headerText: 'Progress Details',
-                        columns: [
-                            { field: 'Progress', headerText: 'Progress', width: 120, type: 'number', format: 'N0' },
-                            { field: 'Effort', headerText: 'Effort (hours)', width: 130, type: 'number', format: 'N0', visible: false }
-                        ]
-                    }
-                ]
-            },
-            {
-                headerText: 'Schedule',
-                columns: [
-                    {
-                        headerText: 'Timeline',
-                        columns: [
-                            { field: 'StartDate', headerText: 'Start Date', width: 140, format: 'yMd' },
-                            { field: 'Duration', headerText: 'Duration', width: 110, type: 'number', format: 'N0' }
-                        ]
-                    }
-                ]
-            },
-            { field: 'Budget', headerText: 'Budget', width: 130, type: 'number', format: 'C2' }
-        ];
-        gantt.dataBind();
-    }
-</script>

@@ -17,7 +17,7 @@ The stacked header feature enables you to group multiple columns under a common 
 
 ## Enabling stacked header
 
-Stacked headers are configured through the client-side `columns` property. The following example assigns a parent column with child columns in the Gantt Chart's `created` event.
+Configure stacked headers using the `<e-gantt-columns>` Tag Helper. Set the parent header on an `<e-gantt-column>` element and define its child columns using `<e-ganttcolumn-stackedcolumns>` with `<e-ganttcolumn-stackedcolumn>` elements.
 
 The following example demonstrates grouping task-related columns under common stacked headers.
 
