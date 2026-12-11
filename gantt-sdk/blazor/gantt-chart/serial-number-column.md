@@ -3,7 +3,7 @@ layout: post
 title: Serial Number Column in Blazor Gantt Chart | Syncfusion
 description: Learn how to display automatically generated serial numbers for task rows in the Syncfusion Blazor Gantt Chart.
 keywords: blazor gantt serial number, enable serial number, row numbering, syncfusion gantt
-canonical: https://help.syncfusion.com/gantt-sdk/blazor/gantt-chart/serial-number-generation
+canonical: https://help.syncfusion.com/gantt-sdk/blazor/gantt-chart/serial-number-column
 platform: gantt-sdk
 control: Serial Number Column - Gantt Chart
 documentation: ug
