@@ -13,7 +13,7 @@ var ganttChart = new ej.gantt.Gantt({
         duration: 'Duration',
         progress: 'Progress',
         dependency: 'Predecessor',
-        inActiveState: 'inActive'
+        inactiveState: 'Inactive'
     },
     editSettings: {
         allowEditing: true,
@@ -22,7 +22,7 @@ var ganttChart = new ej.gantt.Gantt({
     columns: [
         { field: 'TaskID', visible: false, width: 80 },
         { field: 'TaskName', headerText: 'Name', width: 250 },
-        { field: 'inActive', headerText: 'Active Task', width: 110 },
+        { field: 'Inactive', headerText: 'Active Task', width: 110 },
         { field: 'StartDate' },
         { field: 'EndDate' },
         { field: 'Duration' },
@@ -37,6 +37,6 @@ var ganttChart = new ej.gantt.Gantt({
         rightLabel: 'TaskName'
     },
     projectStartDate: new Date('03/30/2025'),
-    projectEndDate: new Date('05/04/2025')		
+    projectEndDate: new Date('05/04/2025')
 });
 ganttChart.appendTo('#Gantt');

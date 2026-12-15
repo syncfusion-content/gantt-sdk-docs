@@ -14,7 +14,7 @@ function App() {
     duration: 'Duration',
     progress: 'Progress',
     dependency: 'Predecessor',
-    inActiveState: 'inActive'
+    inactiveState: 'Inactive'
   };
   const editSettings = {
     allowAdding: true,
@@ -31,7 +31,7 @@ function App() {
   const columns = [
     { field: 'TaskID', width: '90' },
     { field: 'TaskName', headerText: 'Task Name', width: '200' },
-    { field: 'inActive', headerText: 'Active Task', width: '110' },
+    { field: 'Inactive', headerText: 'Active Task', width: '110' },
     { field: 'StartDate', headerText: 'Start Date', width: '150' },
     { field: 'Duration', headerText: 'Duration', width: '150' },
     { field: 'Progress', headerText: 'Progress', width: '150', allowEditing: false }
@@ -40,8 +40,8 @@ function App() {
   return (
     <GanttComponent id='Inactive' height="650px" rowHeight={46}
       taskbarHeight={25} dataSource={ganttData} taskFields={taskFields} treeColumnIndex={1} editSettings={editSettings} columns={columns}
-    labelSettings={labelSettings} splitterSettings={splitterSettings} projectStartDate={projectStartDate} projectEndDate={projectEndDate} ref={(g) => ganttChart = g}>
-     
+      labelSettings={labelSettings} splitterSettings={splitterSettings} projectStartDate={projectStartDate} projectEndDate={projectEndDate} ref={(g) => ganttChart = g}>
+
       <Inject services={[Edit, InactiveTask]} />
     </GanttComponent>
   );

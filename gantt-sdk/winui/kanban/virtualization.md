@@ -16,9 +16,6 @@ Layout virtualization is enabled using the following property:
 
 * `EnableVirtualization` - Used to enable or disable layout virtualization in the Kanban Board. The default value is `false`, in which case all the cards are laid out as usual.
 
-API Reference:
-TODO_API_URL
-
 ## Prerequisites
 
 Before using virtualization, create a Kanban Board with the columns and the data source by following the [Getting Started](/gantt-sdk/winui/kanban/getting-started) topic.
@@ -28,9 +25,6 @@ Before using virtualization, create a Kanban Board with the columns and the data
 To enable layout virtualization, set the `EnableVirtualization` property to `true`. The property can also be changed at runtime, and the columns switch between the virtualized and the regular layout automatically.
 
 The `EnableVirtualization` property is used to enable or disable layout virtualization.
-
-API Reference:
-TODO_API_URL
 
 {% tabs %}
 {% highlight XAML hl_lines="2" %}
@@ -139,24 +133,6 @@ The Kanban Board does not provide any event for virtualization.
 
 Gets or sets a value indicating whether layout virtualization is enabled. The default value is `false`. Virtualization is applied only when swimlanes are not configured.
 
-API Reference:
-TODO_API_URL
-
 ### Methods
 
 The Kanban Board does not expose any public method for virtualization.
-
-### Events
-
-The Kanban Board does not expose any event for virtualization.
-
-## Related Topics
-
-- [Getting Started](/gantt-sdk/winui/kanban/getting-started)
-- [Columns](/gantt-sdk/winui/kanban/columns)
-- [Card Customization](/gantt-sdk/winui/kanban/cards)
-- [Swimlane](/gantt-sdk/winui/kanban/swimlane)
-- [Sorting](/gantt-sdk/winui/kanban/sorting)
-- [Searching](/gantt-sdk/winui/kanban/searching)
-- [Filtering](/gantt-sdk/winui/kanban/filtering)
-- [Virtualization](/gantt-sdk/winui/kanban/virtualization)

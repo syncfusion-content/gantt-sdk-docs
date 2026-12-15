@@ -19,7 +19,7 @@ By comparing the completed portion of tasks against the status date, the progres
 
 ## Configure the progress line
 
-The progress line can be displayed by setting the `statusDate` property within the `progressLine` configuration. The status date represents the project assessment date against which task progress is evaluated.
+The progress line can be displayed by setting the `StatusDate` property within the `ProgressLine` configuration. The status date represents the project assessment date against which task progress is evaluated.
 
 The Gantt Chart automatically generates the progress line based on task progress values and renders it across eligible task rows. As task data, progress values, or timeline settings change, the progress line is refreshed to reflect the updated project status. When virtualization is enabled, the progress line is recalculated during scrolling to maintain alignment with the visible task rows.
 
@@ -29,11 +29,11 @@ The appearance and behavior of the progress line can be customized using the fol
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `statusDate` | `Date` | Specifies the date used as the reference point for calculating and rendering the progress line. |
-| `lineColor` | `string` | Specifies the color of the progress line. |
-| `lineWidth` | `number` | Specifies the width of the progress line in pixels. |
+| `StatusDate` | `Date` | Specifies the date used as the reference point for calculating and rendering the progress line. |
+| `LineColor` | `string` | Specifies the color of the progress line. |
+| `LineWidth` | `number` | Specifies the width of the progress line in pixels. |
 
-The following example demonstrates how to configure the progress line by setting the `statusDate`, `lineColor`, and `lineWidth` properties.
+The following example demonstrates how to configure the progress line by setting the `StatusDate`, `LineColor`, and `LineWidth` properties.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}

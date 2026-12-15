@@ -1,30 +1,54 @@
-@(Html.EJS().Gantt("Gantt").DataSource((IEnumerable<object>)ViewBag.DataSource).Height("450px")
-    .TaskFields(ts => ts.Id("TaskId").Name("TaskName").StartDate("StartDate")
-        .Duration("Duration").Progress("Progress"))
-    .Created("onGanttCreated")
-    .Render())
-<script>
-    function onGanttCreated() {
-        var gantt = document.getElementById('Gantt').ej2_instances[0];
-        gantt.columns = [
-            { field: 'TaskId', headerText: 'Task ID', width: 90 },
+@(Html.EJS().Gantt("StackedHeader")
+    .DataSource((IEnumerable<object>)ViewData["DataSource"])
+    .RenderBaseline(true)
+    .TaskFields(ts => ts.Id("TaskId").Name("TaskName").StartDate("StartDate").EndDate("EndDate")
+        .Duration("Duration").Progress("Progress").BaselineStartDate("BaselineStartDate")
+        .BaselineEndDate("BaselineEndDate").BaselineDuration("BaselineDuration").Child("SubTasks"))
+    .Columns(new object[]
+    {
+        new
+        {
+            headerText = "Task Information",
+            width = 450,
+            textAlign = "Center",
+            columns = new object[]
             {
-                headerText: 'Task Information',
-                textAlign: 'Center',
-                columns: [
-                    { field: 'TaskName', headerText: 'Task Name', width: 200 },
-                    { field: 'Progress', headerText: 'Progress', width: 120 }
-                ]
-            },
-            {
-                headerText: 'Schedule',
-                textAlign: 'Center',
-                columns: [
-                    { field: 'StartDate', headerText: 'Start Date', width: 130 },
-                    { field: 'Duration', headerText: 'Duration', width: 110 }
-                ]
+                new { field = "TaskId", headerText = "Task ID", width = 80 },
+                new { field = "TaskName", headerText = "Task Name", width = 250 }
             }
-        ];
-        gantt.dataBind();
-    }
-</script>
+        },
+        new
+        {
+            headerText = "Schedule Date",
+            width = 240,
+            textAlign = "Center",
+            columns = new object[]
+            {
+                new { field = "StartDate", headerText = "Start Date", width = 120 },
+                new { field = "EndDate", headerText = "End Date", width = 120 }
+            }
+        },
+        new
+        {
+            headerText = "Baseline",
+            width = 300,
+            textAlign = "Center",
+            columns = new object[]
+            {
+                new { field = "BaselineStartDate", headerText = "Start Date", width = 150 },
+                new { field = "BaselineEndDate", headerText = "End Date", width = 150 }
+            }
+        },
+        new { field = "Progress", headerText = "Progress", width = 110 }
+    })
+    .TreeColumnIndex(1)
+    .SplitterSettings(sp => sp.ColumnIndex(4))
+    .AllowSelection(true)
+    .AllowResizing(true)
+    .IncludeWeekend(true)
+    .RowHeight(46)
+    .TaskbarHeight(24)
+    .Height("550px")
+    .ProjectStartDate("01/04/2026")
+    .ProjectEndDate("03/15/2026")
+    .Render())

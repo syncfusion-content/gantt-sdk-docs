@@ -1,6 +1,9 @@
 <template>
-     <div>
-        <ejs-gantt ref='gantt' id="Inactive" :dataSource="data" :rowHeight="rowHeight" :taskbarHeight:"taskbarHeight" :treeColumnIndex="1" :taskFields="taskFields" :height="height" :columns = "columns" :splitterSettings = "splitterSettings" :projectStartDate="projectStartDate" :projectEndDate="projectEndDate"></ejs-gantt>
+    <div>
+        <ejs-gantt ref='gantt' id="Inactive" :dataSource="data" :rowHeight="rowHeight" :taskbarHeight:"taskbarHeight"
+            :treeColumnIndex="1" :taskFields="taskFields" :height="height" :columns="columns"
+            :splitterSettings="splitterSettings" :projectStartDate="projectStartDate"
+            :projectEndDate="projectEndDate"></ejs-gantt>
     </div>
 </template>
 <script setup>
@@ -20,27 +23,27 @@ const taskFields = {
     duration: 'Duration',
     progress: 'Progress',
     dependency: 'Predecessor',
-    inActiveState: 'inActive'
+    inactiveState: 'Inactive'
 };
 const rowHeight = 46;
 const taskbarHeight = 25;
-const columns= [
+const columns = [
     { field: 'TaskID', width: 80 },
     { field: 'TaskName', headerText: 'Name', width: 240 },
-    { field: 'inActive', headerText: 'Active Task', width: 110 },
+    { field: 'Inactive', headerText: 'Active Task', width: 110 },
     { field: 'StartDate' },
     { field: 'Duration' },
     { field: 'Progress' },
     { field: 'Predecessor' }
 ];
-const splitterSettings= {
+const splitterSettings = {
     columnIndex: 2
 };
-const labelSettings= {
+const labelSettings = {
     rightLabel: 'TaskName'
 };
-cosnt projectStartDate= new Date('03/30/2025');
-const projectEndDate= new Date('05/04/2025');
+cosnt projectStartDate = new Date('03/30/2025');
+const projectEndDate = new Date('05/04/2025');
 
 provide('gantt', [InactiveTask, Edit]);
 </script>

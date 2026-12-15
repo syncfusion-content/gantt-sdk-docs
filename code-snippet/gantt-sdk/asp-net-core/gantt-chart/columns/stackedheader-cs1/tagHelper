@@ -1,30 +1,20 @@
-<ejs-gantt id="Gantt" dataSource="@Model.GanttDataSourceCollection" height="450px" created="onGanttCreated">
+<ejs-gantt id="Gantt" dataSource="@Model.GanttDataSourceCollection" height="450px">
     <e-gantt-taskfields id="TaskId" name="TaskName" startDate="StartDate"
                         duration="Duration" progress="Progress">
     </e-gantt-taskfields>
+    <e-gantt-columns>
+        <e-gantt-column field="TaskId" headerText="Task ID" width="90"></e-gantt-column>
+        <e-gantt-column headerText="Task Information" textAlign="Center">
+            <e-ganttcolumn-stackedcolumns>
+                <e-ganttcolumn-stackedcolumn field="TaskName" headerText="Task Name" width="200"></e-ganttcolumn-stackedcolumn>
+                <e-ganttcolumn-stackedcolumn field="Progress" headerText="Progress" width="120"></e-ganttcolumn-stackedcolumn>
+            </e-ganttcolumn-stackedcolumns>
+        </e-gantt-column>
+        <e-gantt-column headerText="Schedule" textAlign="Center">
+            <e-ganttcolumn-stackedcolumns>
+                <e-ganttcolumn-stackedcolumn field="StartDate" headerText="Start Date" width="130"></e-ganttcolumn-stackedcolumn>
+                <e-ganttcolumn-stackedcolumn field="Duration" headerText="Duration" width="110"></e-ganttcolumn-stackedcolumn>
+            </e-ganttcolumn-stackedcolumns>
+        </e-gantt-column>
+    </e-gantt-columns>
 </ejs-gantt>
-<script>
-    function onGanttCreated() {
-        var gantt = document.getElementById('Gantt').ej2_instances[0];
-        gantt.columns = [
-            { field: 'TaskId', headerText: 'Task ID', width: 90 },
-            {
-                headerText: 'Task Information',
-                textAlign: 'Center',
-                columns: [
-                    { field: 'TaskName', headerText: 'Task Name', width: 200 },
-                    { field: 'Progress', headerText: 'Progress', width: 120 }
-                ]
-            },
-            {
-                headerText: 'Schedule',
-                textAlign: 'Center',
-                columns: [
-                    { field: 'StartDate', headerText: 'Start Date', width: 130 },
-                    { field: 'Duration', headerText: 'Duration', width: 110 }
-                ]
-            }
-        ];
-        gantt.dataBind();
-    }
-</script>
