@@ -18,14 +18,15 @@ The samples on this page use the `GanttTask` and `GanttViewModel` classes create
 
 Set the [AllowSorting](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowSorting) property to `true`. A column header can then be tapped to sort the tasks by that column. Tap the header again to change the sort direction. The default value is `false`.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowSorting)
-
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
 
 <gantt:SfGantt x:Name="gantt"
                DataSource="{Binding Tasks}"
                AllowSorting="True">
+    <gantt:SfGantt.LabelSettings>
+        <gantt:GanttLabelSettings TaskLabel ="Progress" />
+    </gantt:SfGantt.LabelSettings>
     <gantt:SfGantt.GanttTaskFields>
         <gantt:GanttTaskFields Id="Id"
                                Name="Name"
@@ -61,6 +62,104 @@ gantt.DataSource = viewModel.Tasks;
 Content = gantt;
 
 {% endhighlight %}
+
+{% highlight C# tabtitle="GanttTask.cs" %}
+
+using System;
+using System.Collections.Generic;
+
+public class GanttTask
+{
+    public int Id { get; set; }
+    public string? Name { get; set; }
+    public DateTime StartDate { get; set; }
+    public DateTime EndDate { get; set; }
+    public double Progress { get; set; }
+    public string? Predecessors { get; set; }
+    public bool IsMilestone { get; set; }
+    public IList<GanttTask>? Children { get; set; }
+}
+
+{% endhighlight %}
+{% highlight C# tabtitle="GanttViewModel.cs" %}
+
+using System;
+using System.Collections.Generic;
+
+public class GanttViewModel
+{
+    public IList<GanttTask> Tasks { get; }
+
+    public GanttViewModel()
+    {
+        Tasks = new List<GanttTask>
+        {
+            new GanttTask
+            {
+                Id = 1, Name = "Concept",
+                StartDate = new DateTime(2021, 4, 2), EndDate = new DateTime(2021, 4, 8),
+                Children = new List<GanttTask>
+                {
+                    new GanttTask { Id = 2, Name = "Product usage", StartDate = new DateTime(2021, 4, 2), EndDate = new DateTime(2021, 4, 8), Progress = 30 },
+                    new GanttTask { Id = 3, Name = "Target users", StartDate = new DateTime(2021, 4, 2), EndDate = new DateTime(2021, 4, 4), Progress = 40 },
+                    new GanttTask { Id = 4, Name = "Sketch & notes", StartDate = new DateTime(2021, 4, 5), EndDate = new DateTime(2021, 4, 8), Progress = 30, Predecessors = "2" },
+                    new GanttTask { Id = 5, Name = "Approval", StartDate = new DateTime(2021, 4, 8), EndDate = new DateTime(2021, 4, 8), Predecessors = "3,4", IsMilestone = true },
+                }
+            },
+            new GanttTask
+            {
+                Id = 6, Name = "Market study",
+                StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 18), Progress = 30,
+                Children = new List<GanttTask>
+                {
+                    new GanttTask
+                    {
+                        Id = 7, Name = "Demand study",
+                        StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 12), Progress = 40,
+                        Children = new List<GanttTask>
+                        {
+                            new GanttTask { Id = 8, Name = "Strengths", StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 12), Progress = 30, Predecessors = "5" },
+                            new GanttTask { Id = 9, Name = "Opportunities", StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 12), Predecessors = "5" },
+                        }
+                    },
+                    new GanttTask { Id = 10, Name = "Competitors", StartDate = new DateTime(2021, 4, 15), EndDate = new DateTime(2021, 4, 18), Progress = 30, Predecessors = "7,8" },
+                    new GanttTask { Id = 11, Name = "Strength test", StartDate = new DateTime(2021, 4, 15), EndDate = new DateTime(2021, 4, 18), Progress = 40, Predecessors = "9" },
+                    new GanttTask { Id = 12, Name = "Research done", StartDate = new DateTime(2021, 4, 18), EndDate = new DateTime(2021, 4, 18), Progress = 30, Predecessors = "10", IsMilestone = true },
+                }
+            },
+            new GanttTask
+            {
+                Id = 13, Name = "Product design",
+                StartDate = new DateTime(2021, 4, 19), EndDate = new DateTime(2021, 4, 29),
+                Children = new List<GanttTask>
+                {
+                    new GanttTask { Id = 14, Name = "Func design", StartDate = new DateTime(2021, 4, 19), EndDate = new DateTime(2021, 4, 23), Progress = 30, Predecessors = "12" },
+                    new GanttTask { Id = 15, Name = "Quality design", StartDate = new DateTime(2021, 4, 19), EndDate = new DateTime(2021, 4, 23), Progress = 40, Predecessors = "12" },
+                    new GanttTask { Id = 16, Name = "Reliability", StartDate = new DateTime(2021, 4, 24), EndDate = new DateTime(2021, 4, 25), Progress = 30, Predecessors = "15" },
+                    new GanttTask { Id = 17, Name = "Raw materials", StartDate = new DateTime(2021, 4, 24), EndDate = new DateTime(2021, 4, 25), Predecessors = "15" },
+                    new GanttTask
+                    {
+                        Id = 18, Name = "Cost plan",
+                        StartDate = new DateTime(2021, 4, 26), EndDate = new DateTime(2021, 4, 29), Progress = 30, Predecessors = "17",
+                        Children = new List<GanttTask>
+                        {
+                            new GanttTask { Id = 19, Name = "Mfg estimate", StartDate = new DateTime(2021, 4, 26), EndDate = new DateTime(2021, 4, 29), Progress = 40, Predecessors = "17" },
+                            new GanttTask { Id = 20, Name = "Sell estimate", StartDate = new DateTime(2021, 4, 26), EndDate = new DateTime(2021, 4, 29), Progress = 30, Predecessors = "17" },
+                        }
+                    },
+                }
+            },
+            new GanttTask { Id = 21, Name = "Prototype", StartDate = new DateTime(2021, 5, 17), EndDate = new DateTime(2021, 5, 22), Progress = 30, Predecessors = "18" },
+            new GanttTask { Id = 22, Name = "Feedback", StartDate = new DateTime(2021, 5, 17), EndDate = new DateTime(2021, 5, 22), Predecessors = "21SS" },
+            new GanttTask { Id = 23, Name = "Launch", StartDate = new DateTime(2021, 5, 23), EndDate = new DateTime(2021, 5, 23), Predecessors = "21,22", IsMilestone = true },
+        };
+    }
+}
+
+
+
+{% endhighlight %}
+
 {% endtabs %}
 
 ## Output
@@ -70,8 +169,6 @@ Content = gantt;
 ## Sorting by multiple columns
 
 Set the [AllowMultiSorting](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowMultiSorting) property to `true` to sort by several columns at the same time. `AllowMultiSorting` takes precedence over `AllowSorting`: when it is `true`, the grid uses multiple sorting even when `AllowSorting` is `false`. The default value is `false`.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowMultiSorting)
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -95,8 +192,6 @@ The [SortSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfG
 * `SortDirection` is the sort direction, `Ascending` or `Descending`.
 
 A header tap also adds the new sort to this collection.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSortSettings.html)
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -140,8 +235,6 @@ N> Sorting is applied only when sorting is allowed and at least one sort column 
 ## Returning to the unsorted order
 
 Set the [AllowUnSort](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSortSettings.html#Syncfusion_Maui_Gantt_GanttSortSettings_AllowUnSort) property of `SortSettings` to `true` to allow a third header tap to remove the sort. A column then cycles through ascending, descending and unsorted. The default value is `false`.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSortSettings.html#Syncfusion_Maui_Gantt_GanttSortSettings_AllowUnSort)
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}

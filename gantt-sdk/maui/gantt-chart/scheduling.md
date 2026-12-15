@@ -18,8 +18,6 @@ The samples on this page use the `GanttTask` and `GanttViewModel` classes create
 
 The [TaskMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_TaskMode) property sets how task dates are scheduled. The property accepts the values of the [GanttScheduleMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttScheduleMode.html) enumeration. The default value is `Auto`.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_TaskMode)
-
 | Mode | Description |
 | --- | --- |
 | <code>Auto</code> | The Gantt owns the task dates. The project calendar, dependencies and start date snapping apply, and the results are written back to the data source. |
@@ -176,8 +174,6 @@ N> By default, the Gantt calculates the missing value among the start date, end 
 
 The [WorkWeek](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_WorkWeek) property sets the working days of the week. The default is Monday to Friday. A task is not scheduled on the days that are outside the work week.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_WorkWeek)
-
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
 
@@ -215,8 +211,6 @@ gantt.WorkWeek = new List<DayOfWeek>
 
 The [DayWorkingTimeCollection](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_DayWorkingTimeCollection) property sets the working time ranges of a day. Each [GanttDayWorkingTime](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDayWorkingTime.html) has a `From` and a `To` value in hours, from 0 to 24. When the collection is empty, the working hours are 08:00 to 12:00 and 13:00 to 17:00. A range that is not valid, such as `From` greater than or equal to `To`, is ignored.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_DayWorkingTimeCollection)
-
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
 
@@ -245,8 +239,6 @@ Two properties control how the days outside the work week are handled:
 
 * [IncludeWeekend](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_IncludeWeekend) makes every day outside the `WorkWeek` a working day for scheduling, except holidays. The default is `false`.
 * [HighlightWeekends](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_HighlightWeekends) highlights the days outside the `WorkWeek` in the timeline. It changes only how the timeline looks, and does not change the scheduling. The default is `false`.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_IncludeWeekend)
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -277,8 +269,6 @@ The [Holidays](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt
 * `From` is the first day of the holiday.
 * `To` is the last day of the holiday. When no end date is specified, the holiday lasts one day. The time part of the date is ignored.
 * `Label` is the text shown for the holiday in the timeline.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_Holidays)
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}

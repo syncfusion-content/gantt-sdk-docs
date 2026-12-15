@@ -173,8 +173,11 @@ The following sample demonstrates this:
     <ContentPage.BindingContext>
         <local:GanttViewModel />
     </ContentPage.BindingContext>
-    <gantt:SfGantt x:Name="gantt"
+    <gantt:SfGantt x:Name="gantt" 
                    DataSource="{Binding Tasks}">
+        <gantt:SfGantt.LabelSettings>
+            <gantt:GanttLabelSettings TaskLabel="Progress" />
+        </gantt:SfGantt.LabelSettings>
         <gantt:SfGantt.GanttTaskFields>
             <gantt:GanttTaskFields Id="Id"
                                    Name="Name"
@@ -303,11 +306,13 @@ public class GanttViewModel
     }
 }
 
-## Output
 
-![MAUI Gantt Getting Started](images/maui-gantt-getting-started.png)
 
 {% endhighlight %}
 {% endtabs %}
+
+## Output
+
+![MAUI Gantt Getting Started](images/maui-gantt-getting-started.png)
 
 <!-- TODO: Add the link to the Gantt Getting Started sample on GitHub once the sample repository is published. -->

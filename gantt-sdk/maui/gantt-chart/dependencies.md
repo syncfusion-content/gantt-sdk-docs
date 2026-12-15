@@ -18,8 +18,6 @@ The samples on this page use the `GanttTask` and `GanttViewModel` classes create
 
 Map the property that holds the predecessors of a task to the [Dependency](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Dependency) field of `GanttTaskFields`. The property is a string that contains the ids of the predecessor tasks.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Dependency)
-
 ### Steps
 
 1. Add a string property such as `Predecessors` to the task class.
@@ -63,13 +61,107 @@ gantt.DataSource = viewModel.Tasks;
 Content = gantt;
 
 {% endhighlight %}
+{% highlight C# tabtitle="GanttTask.cs" %}
+
+using System;
+using System.Collections.Generic;
+
+public class GanttTask
+{
+    public int Id { get; set; }
+    public string? Name { get; set; }
+    public DateTime StartDate { get; set; }
+    public DateTime EndDate { get; set; }
+    public double Progress { get; set; }
+    public string? Predecessors { get; set; }
+    public bool IsMilestone { get; set; }
+    public IList<GanttTask>? Children { get; set; }
+}
+
+{% endhighlight %}
+{% highlight C# tabtitle="GanttViewModel.cs" %}
+
+using System;
+using System.Collections.Generic;
+
+public class GanttViewModel
+{
+    public IList<GanttTask> Tasks { get; }
+
+    public GanttViewModel()
+    {
+        Tasks = new List<GanttTask>
+        {
+            new GanttTask
+            {
+                Id = 1, Name = "Concept",
+                StartDate = new DateTime(2021, 4, 2), EndDate = new DateTime(2021, 4, 8),
+                Children = new List<GanttTask>
+                {
+                    new GanttTask { Id = 2, Name = "Product usage", StartDate = new DateTime(2021, 4, 2), EndDate = new DateTime(2021, 4, 8), Progress = 30 },
+                    new GanttTask { Id = 3, Name = "Target users", StartDate = new DateTime(2021, 4, 2), EndDate = new DateTime(2021, 4, 4), Progress = 40 },
+                    new GanttTask { Id = 4, Name = "Sketch & notes", StartDate = new DateTime(2021, 4, 5), EndDate = new DateTime(2021, 4, 8), Progress = 30, Predecessors = "2" },
+                    new GanttTask { Id = 5, Name = "Approval", StartDate = new DateTime(2021, 4, 8), EndDate = new DateTime(2021, 4, 8), Predecessors = "3,4", IsMilestone = true },
+                }
+            },
+            new GanttTask
+            {
+                Id = 6, Name = "Market study",
+                StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 18), Progress = 30,
+                Children = new List<GanttTask>
+                {
+                    new GanttTask
+                    {
+                        Id = 7, Name = "Demand study",
+                        StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 12), Progress = 40,
+                        Children = new List<GanttTask>
+                        {
+                            new GanttTask { Id = 8, Name = "Strengths", StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 12), Progress = 30, Predecessors = "5" },
+                            new GanttTask { Id = 9, Name = "Opportunities", StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 12), Predecessors = "5" },
+                        }
+                    },
+                    new GanttTask { Id = 10, Name = "Competitors", StartDate = new DateTime(2021, 4, 15), EndDate = new DateTime(2021, 4, 18), Progress = 30, Predecessors = "7,8" },
+                    new GanttTask { Id = 11, Name = "Strength test", StartDate = new DateTime(2021, 4, 15), EndDate = new DateTime(2021, 4, 18), Progress = 40, Predecessors = "9" },
+                    new GanttTask { Id = 12, Name = "Research done", StartDate = new DateTime(2021, 4, 18), EndDate = new DateTime(2021, 4, 18), Progress = 30, Predecessors = "10", IsMilestone = true },
+                }
+            },
+            new GanttTask
+            {
+                Id = 13, Name = "Product design",
+                StartDate = new DateTime(2021, 4, 19), EndDate = new DateTime(2021, 4, 29),
+                Children = new List<GanttTask>
+                {
+                    new GanttTask { Id = 14, Name = "Func design", StartDate = new DateTime(2021, 4, 19), EndDate = new DateTime(2021, 4, 23), Progress = 30, Predecessors = "12" },
+                    new GanttTask { Id = 15, Name = "Quality design", StartDate = new DateTime(2021, 4, 19), EndDate = new DateTime(2021, 4, 23), Progress = 40, Predecessors = "12" },
+                    new GanttTask { Id = 16, Name = "Reliability", StartDate = new DateTime(2021, 4, 24), EndDate = new DateTime(2021, 4, 25), Progress = 30, Predecessors = "15" },
+                    new GanttTask { Id = 17, Name = "Raw materials", StartDate = new DateTime(2021, 4, 24), EndDate = new DateTime(2021, 4, 25), Predecessors = "15" },
+                    new GanttTask
+                    {
+                        Id = 18, Name = "Cost plan",
+                        StartDate = new DateTime(2021, 4, 26), EndDate = new DateTime(2021, 4, 29), Progress = 30, Predecessors = "17",
+                        Children = new List<GanttTask>
+                        {
+                            new GanttTask { Id = 19, Name = "Mfg estimate", StartDate = new DateTime(2021, 4, 26), EndDate = new DateTime(2021, 4, 29), Progress = 40, Predecessors = "17" },
+                            new GanttTask { Id = 20, Name = "Sell estimate", StartDate = new DateTime(2021, 4, 26), EndDate = new DateTime(2021, 4, 29), Progress = 30, Predecessors = "17" },
+                        }
+                    },
+                }
+            },
+            new GanttTask { Id = 21, Name = "Prototype", StartDate = new DateTime(2021, 5, 17), EndDate = new DateTime(2021, 5, 22), Progress = 30, Predecessors = "18" },
+            new GanttTask { Id = 22, Name = "Feedback", StartDate = new DateTime(2021, 5, 17), EndDate = new DateTime(2021, 5, 22), Predecessors = "21SS" },
+            new GanttTask { Id = 23, Name = "Launch", StartDate = new DateTime(2021, 5, 23), EndDate = new DateTime(2021, 5, 23), Predecessors = "21,22", IsMilestone = true },
+        };
+    }
+}
+
+
+
+{% endhighlight %}
 {% endtabs %}
 
 ## Dependency types
 
 Add the dependency type after the task id. When no type is specified, the Gantt uses `FS`. The [GanttDependencyType](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyType.html) enumeration lists the supported types.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyType.html)
 
 | Type | Name | Meaning | Example |
 | --- | --- | --- | --- |
@@ -113,7 +205,6 @@ public GanttViewModel()
 
 Use the [ConnectorLineBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ConnectorLineBackground) property to change the color of the connector lines, and the [ConnectorLineWidth](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ConnectorLineWidth) property to change their width in pixels. The default width is 1.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ConnectorLineBackground)
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -139,8 +230,6 @@ gantt.ConnectorLineWidth = 2;
 
 The [DependencyTypes](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_DependencyTypes) property sets the dependency types that can be used. A predecessor that uses another type is rejected, and the edit dialog offers only these types. The first item is the default type, which is used when a predecessor text has no type. By default, all four types are allowed.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_DependencyTypes)
-
 {% tabs %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
 
@@ -162,8 +251,6 @@ Dependencies move the successor tasks when a predecessor is edited. The followin
 | [EnablePredecessorValidation](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnablePredecessorValidation) | <code>true</code> | Validates the predecessors and uses them to schedule tasks. When <code>false</code>, the predecessor values are kept and the connectors are drawn, but dependency scheduling and validation are skipped. |
 | [AutoUpdatePredecessorOffset](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoUpdatePredecessorOffset) | <code>true</code> | Rewrites the offsets of the incoming predecessors of an edited task when its dates change. When <code>false</code>, the predecessor text is never changed by moving a task. |
 | [ValidateManualTasksOnLinking](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ValidateManualTasksOnLinking) | <code>false</code> | Includes manually scheduled tasks in predecessor validation and scheduling. See `Scheduling`. |
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnablePredecessorValidation)
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -188,8 +275,6 @@ Use the following methods to change the predecessors of a task. The task is iden
 * [AddPredecessor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AddPredecessor) appends a predecessor to the existing ones.
 * [UpdatePredecessor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_UpdatePredecessor) replaces the predecessors of a task.
 * [RemovePredecessor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_RemovePredecessor) removes every predecessor of a task.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AddPredecessor)
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}

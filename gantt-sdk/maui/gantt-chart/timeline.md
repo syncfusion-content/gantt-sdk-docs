@@ -18,8 +18,6 @@ The samples on this page use the `GanttTask` and `GanttViewModel` classes create
 
 The [TimelineSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_TimelineSettings) property holds a [GanttTimelineSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html) object. Its [TopTier](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_TopTier) and [BottomTier](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_BottomTier) properties are [GanttTimelineTierSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineTierSettings.html) objects. The bottom tier sets the width of the timeline, and the top tier groups its cells. By default, the top tier shows weeks and the bottom tier shows days.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html)
-
 Each tier has the following properties:
 
 | Property | Description |
@@ -108,8 +106,6 @@ gantt.TimelineSettings.BottomTier.Count = 2;
 
 The [DayWidth](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_DayWidth) property sets the width of a single day in pixels. Increase the value to zoom into the timeline and decrease it to zoom out.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_DayWidth)
-
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
 
@@ -130,8 +126,6 @@ By default, the timeline range is calculated from the tasks. Use the following p
 
 * [ProjectStartDate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ProjectStartDate) is the first date of the visible project timeline. When it is `null`, the timeline starts at [StartDate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_StartDate), or at the earliest task when `StartDate` is also `null`.
 * [ProjectEndDate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ProjectEndDate) is the last date of the visible project timeline. When it is `null`, the timeline ends at [EndDate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EndDate), or at the latest task.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ProjectStartDate)
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -164,8 +158,6 @@ gantt.UpdateProjectDates(new DateTime(2021, 4, 1), new DateTime(2021, 7, 31));
 * [ScrollToTimelineAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTimelineAsync) scrolls the chart horizontally so that a date is in view. The vertical position is kept.
 * [ScrollToTaskbarAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTaskbarAsync) scrolls the chart so that the task bar of a task, identified by its id, is in view. Collapsed parent tasks are expanded first.
 * [ScrollToTaskbarOnClick](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTaskbarOnClick) scrolls the chart to the task bar when a row is selected. The default is `false`.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTimelineAsync)
 
 {% tabs %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
@@ -229,8 +221,6 @@ gantt.TimelineSettings.TimelineTextStyle = new GanttTextStyle
 
 An event marker draws a vertical line with a label at a day in the chart. Add [GanttEventMarker](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEventMarker.html) objects to the [EventMarkers](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EventMarkers) collection.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EventMarkers)
-
 | Property | Description |
 | --- | --- |
 | [Day](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEventMarker.html#Syncfusion_Maui_Gantt_GanttEventMarker_Day) | The day of the marker. The time part is ignored. A marker with the default value is not drawn. |
@@ -275,8 +265,6 @@ public ObservableCollection<GanttEventMarker> Markers { get; } = new ObservableC
 ## Indicators
 
 An indicator draws a name at a date in the row of a task. Add a collection of [GanttIndicator](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttIndicator.html) objects, which have a `Date` and a `Name`, to the task class, and map it to the [Indicators](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Indicators) field. Set the [IndicatorTextColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_IndicatorTextColor) property of `TimelineSettings` to change the text color.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttIndicator.html)
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}

@@ -12,15 +12,12 @@ appliesto: UI Component Suite, Gantt SDK
 
 The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control shows its tasks in a grid on the left and a timeline chart on the right. The grid columns are defined by the [Columns](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_Columns) collection, which holds [GanttColumn](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttColumn.html) objects. `GanttColumn` inherits from the TreeGrid column class, so it supports the same column properties.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_Columns)
-
 The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
 ## Auto-generated columns
 
 The Gantt generates grid columns from the properties defined in the task class. The [AutoGenerateColumnsMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoGenerateColumnsMode) property controls how this happens. The default value is `Reset`.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoGenerateColumnsMode)
 
 | Mode | Description |
 | --- | --- |
@@ -94,6 +91,100 @@ gantt.DataSource = new GanttViewModel().Tasks;
 Content = gantt;
 
 {% endhighlight %}
+{% highlight C# tabtitle="GanttTask.cs" %}
+
+using System;
+using System.Collections.Generic;
+
+public class GanttTask
+{
+    public int Id { get; set; }
+    public string? Name { get; set; }
+    public DateTime StartDate { get; set; }
+    public DateTime EndDate { get; set; }
+    public double Progress { get; set; }
+    public string? Predecessors { get; set; }
+    public bool IsMilestone { get; set; }
+    public IList<GanttTask>? Children { get; set; }
+}
+
+{% endhighlight %}
+{% highlight C# tabtitle="GanttViewModel.cs" %}
+
+using System;
+using System.Collections.Generic;
+
+public class GanttViewModel
+{
+    public IList<GanttTask> Tasks { get; }
+
+    public GanttViewModel()
+    {
+        Tasks = new List<GanttTask>
+        {
+            new GanttTask
+            {
+                Id = 1, Name = "Concept",
+                StartDate = new DateTime(2021, 4, 2), EndDate = new DateTime(2021, 4, 8),
+                Children = new List<GanttTask>
+                {
+                    new GanttTask { Id = 2, Name = "Product usage", StartDate = new DateTime(2021, 4, 2), EndDate = new DateTime(2021, 4, 8), Progress = 30 },
+                    new GanttTask { Id = 3, Name = "Target users", StartDate = new DateTime(2021, 4, 2), EndDate = new DateTime(2021, 4, 4), Progress = 40 },
+                    new GanttTask { Id = 4, Name = "Sketch & notes", StartDate = new DateTime(2021, 4, 5), EndDate = new DateTime(2021, 4, 8), Progress = 30, Predecessors = "2" },
+                    new GanttTask { Id = 5, Name = "Approval", StartDate = new DateTime(2021, 4, 8), EndDate = new DateTime(2021, 4, 8), Predecessors = "3,4", IsMilestone = true },
+                }
+            },
+            new GanttTask
+            {
+                Id = 6, Name = "Market study",
+                StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 18), Progress = 30,
+                Children = new List<GanttTask>
+                {
+                    new GanttTask
+                    {
+                        Id = 7, Name = "Demand study",
+                        StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 12), Progress = 40,
+                        Children = new List<GanttTask>
+                        {
+                            new GanttTask { Id = 8, Name = "Strengths", StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 12), Progress = 30, Predecessors = "5" },
+                            new GanttTask { Id = 9, Name = "Opportunities", StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 12), Predecessors = "5" },
+                        }
+                    },
+                    new GanttTask { Id = 10, Name = "Competitors", StartDate = new DateTime(2021, 4, 15), EndDate = new DateTime(2021, 4, 18), Progress = 30, Predecessors = "7,8" },
+                    new GanttTask { Id = 11, Name = "Strength test", StartDate = new DateTime(2021, 4, 15), EndDate = new DateTime(2021, 4, 18), Progress = 40, Predecessors = "9" },
+                    new GanttTask { Id = 12, Name = "Research done", StartDate = new DateTime(2021, 4, 18), EndDate = new DateTime(2021, 4, 18), Progress = 30, Predecessors = "10", IsMilestone = true },
+                }
+            },
+            new GanttTask
+            {
+                Id = 13, Name = "Product design",
+                StartDate = new DateTime(2021, 4, 19), EndDate = new DateTime(2021, 4, 29),
+                Children = new List<GanttTask>
+                {
+                    new GanttTask { Id = 14, Name = "Func design", StartDate = new DateTime(2021, 4, 19), EndDate = new DateTime(2021, 4, 23), Progress = 30, Predecessors = "12" },
+                    new GanttTask { Id = 15, Name = "Quality design", StartDate = new DateTime(2021, 4, 19), EndDate = new DateTime(2021, 4, 23), Progress = 40, Predecessors = "12" },
+                    new GanttTask { Id = 16, Name = "Reliability", StartDate = new DateTime(2021, 4, 24), EndDate = new DateTime(2021, 4, 25), Progress = 30, Predecessors = "15" },
+                    new GanttTask { Id = 17, Name = "Raw materials", StartDate = new DateTime(2021, 4, 24), EndDate = new DateTime(2021, 4, 25), Predecessors = "15" },
+                    new GanttTask
+                    {
+                        Id = 18, Name = "Cost plan",
+                        StartDate = new DateTime(2021, 4, 26), EndDate = new DateTime(2021, 4, 29), Progress = 30, Predecessors = "17",
+                        Children = new List<GanttTask>
+                        {
+                            new GanttTask { Id = 19, Name = "Mfg estimate", StartDate = new DateTime(2021, 4, 26), EndDate = new DateTime(2021, 4, 29), Progress = 40, Predecessors = "17" },
+                            new GanttTask { Id = 20, Name = "Sell estimate", StartDate = new DateTime(2021, 4, 26), EndDate = new DateTime(2021, 4, 29), Progress = 30, Predecessors = "17" },
+                        }
+                    },
+                }
+            },
+            new GanttTask { Id = 21, Name = "Prototype", StartDate = new DateTime(2021, 5, 17), EndDate = new DateTime(2021, 5, 22), Progress = 30, Predecessors = "18" },
+            new GanttTask { Id = 22, Name = "Feedback", StartDate = new DateTime(2021, 5, 17), EndDate = new DateTime(2021, 5, 22), Predecessors = "21SS" },
+            new GanttTask { Id = 23, Name = "Launch", StartDate = new DateTime(2021, 5, 23), EndDate = new DateTime(2021, 5, 23), Predecessors = "21,22", IsMilestone = true },
+        };
+    }
+}
+
+{% endhighlight %}
 {% endtabs %}
 
 ## Output
@@ -144,8 +235,6 @@ gantt.Columns.Add(new GanttColumn { MappingName = "Id", HeaderText = "ID", Width
 
 Setting [AllowResizing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowResizing) to `true` enables column resizing by dragging the edge of its header. The default value is `false`.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowResizing)
-
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
 
@@ -164,8 +253,6 @@ gantt.AllowResizing = true;
 
 Setting [AllowReordering](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowReordering) to `true` enables column reordering by dragging a header. The default value is `false`.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowReordering)
-
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
 
@@ -183,8 +270,6 @@ gantt.AllowReordering = true;
 ## Freezing columns
 
 Set [FrozenColumns](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_FrozenColumns) to the number of columns to keep fixed on the left edge of the grid while the remaining columns scroll horizontally. The default value is `0`.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_FrozenColumns)
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}

@@ -18,8 +18,6 @@ The samples on this page use the `GanttTask` and `GanttViewModel` classes create
 
 By default, all tasks are expanded when the data is loaded. Set the [CollapseAllParentTasks](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseAllParentTasks) property to `true` to collapse the parent tasks, so that only the root tasks are visible.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseAllParentTasks)
-
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
 
@@ -71,8 +69,6 @@ Content = gantt;
 
 Use the following methods to expand or collapse every task. The synchronous methods, [ExpandAll](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandAll) and [CollapseAll](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseAll), and the asynchronous methods, [ExpandAllAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandAllAsync) and [CollapseAllAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseAllAsync), give the same result. The asynchronous methods complete without waiting for the chart to be rebuilt.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandAll)
-
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
 
@@ -106,8 +102,6 @@ private async void OnCollapseAllClicked(object? sender, EventArgs e)
 * [ExpandNode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandNode) and [CollapseNode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseNode) take the task object from the data source.
 * [ExpandByKeyAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandByKeyAsync) and [CollapseByKeyAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseByKeyAsync) take the id of the task. They do nothing for an unknown id or when the `Id` field is not mapped.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandNode)
-
 {% tabs %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
 
@@ -136,8 +130,6 @@ The Gantt raises the following events when a parent task expands or collapses. T
 | [Expanded](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanded) | <code>TreeGridNodeExpandedEventArgs</code> | Occurs after a task is expanded and the visible tasks are refreshed. |
 | [Collapsing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsing) | <code>TreeGridNodeCollapsingEventArgs</code> | Occurs before a task collapses. Set <code>Cancel</code> to <code>true</code> to keep the task expanded. |
 | [Collapsed](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsed) | <code>TreeGridNodeCollapsedEventArgs</code> | Occurs after a task is collapsed and the visible tasks are refreshed. |
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanding)
 
 The following sample keeps the task with the id `1` always expanded:
 

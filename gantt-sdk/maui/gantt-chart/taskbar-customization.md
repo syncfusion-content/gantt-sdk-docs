@@ -21,8 +21,6 @@ Parent tasks (tasks that have child tasks) and child tasks have separate setting
 * [ParentNodeSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ParentNodeSettings) holds a [GanttParentNodeSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttParentNodeSettings.html) object.
 * [ChildNodeSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ChildNodeSettings) holds a [GanttChildNodeSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html) object.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ChildNodeSettings)
-
 | Property | Available in | Description |
 | --- | --- | --- |
 | [TaskBarBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_TaskBarBackground) | Parent and child settings | Fill color of the task bar. |
@@ -100,15 +98,11 @@ Content = gantt;
 
 The completed part of a task bar is drawn from the value of the property mapped to [Progress](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Progress). The value is a percentage from 0 to 100. Use `ProgressBackground`, shown above, to change the color of the completed part. To show the progress value as text on the task bar, use a [task label](#labels).
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Progress)
-
 ## Milestones
 
 A milestone is a task with no duration that marks an important date. A milestone is drawn as a diamond at the start date of the task.
 
 To mark a task as a milestone, map the [Milestone](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Milestone) property to a Boolean property of the task class.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Milestone)
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -158,8 +152,6 @@ gantt.ConvertToMilestone("12");
 
 Use the [LabelSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_LabelSettings) property to show text before, after and inside task bars. It holds a [GanttLabelSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html) object.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_LabelSettings)
-
 | Property | Description |
 | --- | --- |
 | [LeftLabel](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_LeftLabel) | Name of the task property whose value is shown to the left of the task bar. |
@@ -199,6 +191,102 @@ gantt.LabelSettings = new GanttLabelSettings
 };
 
 {% endhighlight %}
+{% highlight C# tabtitle="GanttTask.cs" %}
+
+using System;
+using System.Collections.Generic;
+
+public class GanttTask
+{
+    public int Id { get; set; }
+    public string? Name { get; set; }
+    public DateTime StartDate { get; set; }
+    public DateTime EndDate { get; set; }
+    public double Progress { get; set; }
+    public string? Predecessors { get; set; }
+    public bool IsMilestone { get; set; }
+    public IList<GanttTask>? Children { get; set; }
+}
+
+{% endhighlight %}
+{% highlight C# tabtitle="GanttViewModel.cs" %}
+
+using System;
+using System.Collections.Generic;
+
+public class GanttViewModel
+{
+    public IList<GanttTask> Tasks { get; }
+
+    public GanttViewModel()
+    {
+        Tasks = new List<GanttTask>
+        {
+            new GanttTask
+            {
+                Id = 1, Name = "Concept",
+                StartDate = new DateTime(2021, 4, 2), EndDate = new DateTime(2021, 4, 8),
+                Children = new List<GanttTask>
+                {
+                    new GanttTask { Id = 2, Name = "Product usage", StartDate = new DateTime(2021, 4, 2), EndDate = new DateTime(2021, 4, 8), Progress = 30 },
+                    new GanttTask { Id = 3, Name = "Target users", StartDate = new DateTime(2021, 4, 2), EndDate = new DateTime(2021, 4, 4), Progress = 40 },
+                    new GanttTask { Id = 4, Name = "Sketch & notes", StartDate = new DateTime(2021, 4, 5), EndDate = new DateTime(2021, 4, 8), Progress = 30, Predecessors = "2" },
+                    new GanttTask { Id = 5, Name = "Approval", StartDate = new DateTime(2021, 4, 8), EndDate = new DateTime(2021, 4, 8), Predecessors = "3,4", IsMilestone = true },
+                }
+            },
+            new GanttTask
+            {
+                Id = 6, Name = "Market study",
+                StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 18), Progress = 30,
+                Children = new List<GanttTask>
+                {
+                    new GanttTask
+                    {
+                        Id = 7, Name = "Demand study",
+                        StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 12), Progress = 40,
+                        Children = new List<GanttTask>
+                        {
+                            new GanttTask { Id = 8, Name = "Strengths", StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 12), Progress = 30, Predecessors = "5" },
+                            new GanttTask { Id = 9, Name = "Opportunities", StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 12), Predecessors = "5" },
+                        }
+                    },
+                    new GanttTask { Id = 10, Name = "Competitors", StartDate = new DateTime(2021, 4, 15), EndDate = new DateTime(2021, 4, 18), Progress = 30, Predecessors = "7,8" },
+                    new GanttTask { Id = 11, Name = "Strength test", StartDate = new DateTime(2021, 4, 15), EndDate = new DateTime(2021, 4, 18), Progress = 40, Predecessors = "9" },
+                    new GanttTask { Id = 12, Name = "Research done", StartDate = new DateTime(2021, 4, 18), EndDate = new DateTime(2021, 4, 18), Progress = 30, Predecessors = "10", IsMilestone = true },
+                }
+            },
+            new GanttTask
+            {
+                Id = 13, Name = "Product design",
+                StartDate = new DateTime(2021, 4, 19), EndDate = new DateTime(2021, 4, 29),
+                Children = new List<GanttTask>
+                {
+                    new GanttTask { Id = 14, Name = "Func design", StartDate = new DateTime(2021, 4, 19), EndDate = new DateTime(2021, 4, 23), Progress = 30, Predecessors = "12" },
+                    new GanttTask { Id = 15, Name = "Quality design", StartDate = new DateTime(2021, 4, 19), EndDate = new DateTime(2021, 4, 23), Progress = 40, Predecessors = "12" },
+                    new GanttTask { Id = 16, Name = "Reliability", StartDate = new DateTime(2021, 4, 24), EndDate = new DateTime(2021, 4, 25), Progress = 30, Predecessors = "15" },
+                    new GanttTask { Id = 17, Name = "Raw materials", StartDate = new DateTime(2021, 4, 24), EndDate = new DateTime(2021, 4, 25), Predecessors = "15" },
+                    new GanttTask
+                    {
+                        Id = 18, Name = "Cost plan",
+                        StartDate = new DateTime(2021, 4, 26), EndDate = new DateTime(2021, 4, 29), Progress = 30, Predecessors = "17",
+                        Children = new List<GanttTask>
+                        {
+                            new GanttTask { Id = 19, Name = "Mfg estimate", StartDate = new DateTime(2021, 4, 26), EndDate = new DateTime(2021, 4, 29), Progress = 40, Predecessors = "17" },
+                            new GanttTask { Id = 20, Name = "Sell estimate", StartDate = new DateTime(2021, 4, 26), EndDate = new DateTime(2021, 4, 29), Progress = 30, Predecessors = "17" },
+                        }
+                    },
+                }
+            },
+            new GanttTask { Id = 21, Name = "Prototype", StartDate = new DateTime(2021, 5, 17), EndDate = new DateTime(2021, 5, 22), Progress = 30, Predecessors = "18" },
+            new GanttTask { Id = 22, Name = "Feedback", StartDate = new DateTime(2021, 5, 17), EndDate = new DateTime(2021, 5, 22), Predecessors = "21SS" },
+            new GanttTask { Id = 23, Name = "Launch", StartDate = new DateTime(2021, 5, 23), EndDate = new DateTime(2021, 5, 23), Predecessors = "21,22", IsMilestone = true },
+        };
+    }
+}
+
+
+
+{% endhighlight %}
 {% endtabs %}
 
 ## Output
@@ -215,8 +303,6 @@ A baseline shows the originally planned dates of a task under its task bar, to c
 2. Map them with [BaseLineStartDate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_BaseLineStartDate) and [BaseLineEndDate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_BaseLineEndDate).
 3. Set [RenderBaseline](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_RenderBaseline) to `true`. The default value is `false`.
 4. Optionally, change the color with [BaselineColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_BaselineColor).
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_RenderBaseline)
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -282,8 +368,6 @@ public class GanttTask
 
 The [RowHeight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_RowHeight) property sets the height of every task row in both the grid and the chart. The default value is `48`. The [TaskbarHeight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_TaskbarHeight) property sets the height of the task bars. A value that is larger than the row height is limited to the row height, and the task bar stays centered in the row.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_RowHeight)
-
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
 
@@ -303,8 +387,6 @@ gantt.TaskbarHeight = 24;
 ## Grid lines and connector lines
 
 The [GridLines](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GridLines) property chooses which grid lines are drawn in the grid and the chart. The values are `Horizontal` (default), `Vertical`, `Both` and `None`. The lines that connect dependent task bars are customized with [ConnectorLineBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ConnectorLineBackground) (color) and [ConnectorLineWidth](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ConnectorLineWidth) (width in pixels, default `1`).
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GridLines)
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}

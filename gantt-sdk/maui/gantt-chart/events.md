@@ -12,8 +12,6 @@ appliesto: UI Component Suite, Gantt SDK
 
 The events of the [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control are grouped in the [GanttEvents](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html) class. Access the group through the [GanttEvents](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GanttEvents) property of the Gantt. The `GanttEvents` object is created automatically, and event handlers can be attached directly.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html)
-
 ## Attaching handlers
 
 Set the handlers in XAML on a `GanttEvents` object, or attach them in code through `gantt.GanttEvents`.
@@ -48,8 +46,6 @@ The samples on this page use the `GanttTask` and `GanttViewModel` classes create
 ### Loading
 
 Occurs once before the Gantt builds its tasks and layout for the first time.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Loading)
 
 **Event arguments**
 
@@ -89,7 +85,6 @@ private void OnLoading(object? sender, EventArgs e)
 
 Occurs once after the first layout is rendered.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Created)
 
 **Event arguments**
 
@@ -129,8 +124,6 @@ private async void OnCreated(object? sender, EventArgs e)
 
 Occurs after the task data is processed and rendered.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_DataBound)
-
 **Event arguments**
 
 The event uses `EventArgs`, which has no extra data.
@@ -167,8 +160,6 @@ private void OnDataBound(object? sender, EventArgs e)
 ### Destroyed
 
 Occurs when the handler is detached and the control is being disposed.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Destroyed)
 
 **Event arguments**
 
@@ -208,8 +199,6 @@ private void OnDestroyed(object? sender, EventArgs e)
 ### RowSelecting
 
 Occurs before the selection changes.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowSelecting)
 
 **Event arguments**
 
@@ -256,8 +245,6 @@ private void OnRowSelecting(object? sender, TreeGridSelectionChangingEventArgs e
 ### RowSelected
 
 Occurs after the selection changes.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowSelected)
 
 **Event arguments**
 
@@ -306,8 +293,6 @@ private void OnRowSelected(object? sender, TreeGridSelectionChangedEventArgs e)
 
 Occurs before a parent task expands.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanding)
-
 **Event arguments**
 
 The event provides the following data in `TreeGridNodeExpandingEventArgs`.
@@ -353,8 +338,6 @@ private void OnExpanding(object? sender, TreeGridNodeExpandingEventArgs e)
 
 Occurs after a parent task is expanded and the visible tasks are refreshed.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanded)
-
 **Event arguments**
 
 The event provides the following data in `TreeGridNodeExpandedEventArgs`.
@@ -398,8 +381,6 @@ private void OnExpanded(object? sender, TreeGridNodeExpandedEventArgs e)
 ### Collapsing
 
 Occurs before a parent task collapses.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsing)
 
 **Event arguments**
 
@@ -446,8 +427,6 @@ private void OnCollapsing(object? sender, TreeGridNodeCollapsingEventArgs e)
 
 Occurs after a parent task is collapsed and the visible tasks are refreshed.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsed)
-
 **Event arguments**
 
 The event provides the following data in `TreeGridNodeCollapsedEventArgs`.
@@ -493,8 +472,6 @@ private void OnCollapsed(object? sender, TreeGridNodeCollapsedEventArgs e)
 ### TaskbarEditing
 
 Occurs before a task bar is dragged, resized or its progress is changed, and before a task is updated from code.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskbarEditing)
 
 **Event arguments**
 
@@ -544,8 +521,6 @@ private void OnTaskbarEditing(object? sender, TaskbarEditingEventArgs e)
 
 Occurs after a task bar edit is committed to the data source.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskbarEdited)
-
 **Event arguments**
 
 The event provides the following data in `TaskbarEditedEventArgs`.
@@ -594,8 +569,6 @@ private void OnTaskbarEdited(object? sender, TaskbarEditedEventArgs e)
 
 Occurs before a grid cell enters edit mode.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_CellEditing)
-
 **Event arguments**
 
 The event provides the following data in `TreeGridCurrentCellBeginEditEventArgs`.
@@ -641,8 +614,6 @@ private void OnCellEditing(object? sender, TreeGridCurrentCellBeginEditEventArgs
 ### EndEdit
 
 Occurs after an edit from a grid cell or from the edit dialog is committed.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_EndEdit)
 
 **Event arguments**
 
@@ -694,8 +665,6 @@ private void OnEndEdit(object? sender, TaskbarEditedEventArgs e)
 
 Occurs before the add or edit dialog opens.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_DialogOpening)
-
 **Event arguments**
 
 The event provides the following data in `GanttDialogOpenEventArgs`.
@@ -742,8 +711,6 @@ private void OnDialogOpening(object? sender, GanttDialogOpenEventArgs e)
 
 Occurs after the add or edit dialog has opened.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_DialogOpened)
-
 **Event arguments**
 
 The event provides the following data in `GanttDialogOpenedEventArgs`.
@@ -785,8 +752,6 @@ private void OnDialogOpened(object? sender, GanttDialogOpenedEventArgs e)
 ### DialogClosing
 
 Occurs before the add or edit dialog closes.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_DialogClosing)
 
 **Event arguments**
 
@@ -837,8 +802,6 @@ private void OnDialogClosing(object? sender, GanttDialogCloseEventArgs e)
 
 Occurs when a custom toolbar item is tapped. The built-in items, such as Add and Delete, run their own action and do not raise this event.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_OnToolbarClick)
-
 **Event arguments**
 
 The event provides the following data in `ToolbarTappedEventArgs`.
@@ -883,7 +846,6 @@ private void OnOnToolbarClick(object? sender, ToolbarTappedEventArgs e)
 
 Occurs before a change of the predecessors of a task is committed.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskConnectorChanging)
 
 **Event arguments**
 
@@ -931,8 +893,6 @@ private void OnTaskConnectorChanging(object? sender, TaskConnectorChangeEventArg
 ### TaskConnectorChanged
 
 Occurs after a change of the predecessors of a task is committed.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskConnectorChanged)
 
 **Event arguments**
 
@@ -983,7 +943,6 @@ private void OnTaskConnectorChanged(object? sender, TaskConnectorChangedEventArg
 
 Occurs before a row drag begins.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDragStarting)
 
 **Event arguments**
 
@@ -1029,8 +988,6 @@ private void OnRowDragStarting(object? sender, RowDragStartingEventArgs e)
 ### RowDropping
 
 Occurs before a drop is committed.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDropping)
 
 **Event arguments**
 
@@ -1080,8 +1037,6 @@ private void OnRowDropping(object? sender, RowDroppingEventArgs e)
 ### RowDropped
 
 Occurs after the hierarchy, the grid and the chart are synchronized.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDropped)
 
 **Event arguments**
 
@@ -1133,8 +1088,6 @@ private void OnRowDropped(object? sender, RowDroppedEventArgs e)
 
 Occurs once after the splitter is created, after the Loading event.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_SplitterCreated)
-
 **Event arguments**
 
 The event uses `EventArgs`, which has no extra data.
@@ -1171,8 +1124,6 @@ private async void OnSplitterCreated(object? sender, EventArgs e)
 ### SplitterResizeStarted
 
 Occurs when splitter dragging starts.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_SplitterResizeStarted)
 
 **Event arguments**
 
@@ -1217,8 +1168,6 @@ private void OnSplitterResizeStarted(object? sender, GridSplitterResizeStartedEv
 
 Occurs while the splitter is being dragged.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_SplitterResizing)
-
 **Event arguments**
 
 The event provides the following data in `GridSplitterResizingEventArgs`.
@@ -1259,8 +1208,6 @@ private void OnSplitterResizing(object? sender, GridSplitterResizingEventArgs e)
 ### SplitterResized
 
 Occurs when splitter dragging ends.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_SplitterResized)
 
 **Event arguments**
 

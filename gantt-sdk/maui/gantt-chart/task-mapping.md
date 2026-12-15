@@ -12,7 +12,6 @@ appliesto: UI Component Suite, Gantt SDK
 
 Task classes can use any property names. The [GanttTaskFields](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html) class tells the [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control which task-class property supplies each task field. Each mapping value is the **name** of a task-class property, not the value itself. Assign the object to the [GanttTaskFields](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GanttTaskFields) property of `SfGantt`.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html)
 
 ## Mapping properties
 
@@ -60,6 +59,9 @@ In the following sample, `TaskId` is the id, `Title` is the name, `From` and `To
     </ContentPage.BindingContext>
     <gantt:SfGantt x:Name="gantt"
                    DataSource="{Binding Tasks}">
+            <gantt:SfGantt.LabelSettings>
+                <gantt:GanttLabelSettings TaskLabel ="Progress" />
+            </gantt:SfGantt.LabelSettings>
         <gantt:SfGantt.GanttTaskFields>
             <gantt:GanttTaskFields Id="TaskId"
                                    Name="Title"
@@ -128,7 +130,7 @@ public class ProjectViewModel
             new ProjectTask
             {
                 TaskId = 1, Title = "Planning",
-                From = new DateTime(2024, 3, 4), To = new DateTime(2024, 3, 15),
+                From = new DateTime(2024, 3, 4), To = new DateTime(2024, 3, 15), Done=80,
                 SubTasks = new List<ProjectTask>
                 {
                     new ProjectTask { TaskId = 2, Title = "Gather requirements", From = new DateTime(2024, 3, 4), To = new DateTime(2024, 3, 8), Done = 100 },
@@ -160,8 +162,6 @@ public class ProjectViewModel
 ## Mapping the duration
 
 Map [Duration](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Duration) when the data source stores the length of a task instead of its end date. The duration is measured in days, and fractions are allowed. When a task has a start date and a duration, the Gantt calculates the end date. By default, the [AutoCalculateDateScheduling](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoCalculateDateScheduling) property is `true`, so the missing value among the start date, end date and duration is calculated from the other two.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Duration)
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}

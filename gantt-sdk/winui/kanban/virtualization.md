@@ -120,19 +120,3 @@ Layout virtualization is not applied in the following scenarios.
 * The improvement depends on the number of cards and the complexity of the card template. Boards with complex card templates benefit the most, since fewer cards are measured and arranged.
 * Virtualization improves the layout time, scrolling, and drag-and-drop responsiveness. The memory usage is the same as without virtualization, because the cards are still created. For very large data sets, load or filter the data in the view model, or use [filtering](/gantt-sdk/winui/kanban/filtering) and [searching](/gantt-sdk/winui/kanban/searching) to reduce the number of displayed cards.
 * The height of the cards that are not laid out yet is estimated until they are scrolled near the viewport. When the card heights vary, the size of the scroll bar thumb may change slightly while scrolling.
-
-## Events
-
-The Kanban Board does not provide any event for virtualization.
-
-## API reference
-
-### Properties
-
-#### EnableVirtualization
-
-Gets or sets a value indicating whether layout virtualization is enabled. The default value is `false`. Virtualization is applied only when swimlanes are not configured.
-
-### Methods
-
-The Kanban Board does not expose any public method for virtualization.
