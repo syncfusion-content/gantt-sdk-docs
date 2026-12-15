@@ -12,8 +12,6 @@ appliesto: UI Component Suite, Gantt SDK
 
 This page lists the public members of the [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control and of the classes that configure it. Each name links to the API reference.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html)
-
 
 ## SfGantt
 
@@ -157,8 +155,6 @@ The events of the Gantt are grouped in the [GanttEvents](https://help.syncfusion
 
 Maps the properties of a task class to the Gantt task fields.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html)
-
 | Name | Type | Description |
 | --- | --- | --- |
 | [Id](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Id) | new string? | Gets or sets the name of the data source property that holds the unique identifier of each task. |
@@ -181,7 +177,6 @@ Maps the properties of a task class to the Gantt task fields.
 
 Configures editing. Set it to the `EditSettings` property.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html)
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -195,7 +190,6 @@ Configures editing. Set it to the `EditSettings` property.
 
 Configures selection. Set it to the `GanttSelectionSettings` property.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSelectionSettings.html)
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -207,7 +201,6 @@ Configures selection. Set it to the `GanttSelectionSettings` property.
 
 Configures sorting. Set it to the `SortSettings` property.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSortSettings.html)
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -218,8 +211,6 @@ Configures sorting. Set it to the `SortSettings` property.
 ### GanttSplitterSettings
 
 Configures the splitter between the grid and the chart. Set it to the `SplitterSettings` property.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSplitterSettings.html)
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -237,8 +228,6 @@ Configures the splitter between the grid and the chart. Set it to the `SplitterS
 ### GanttTimelineSettings
 
 Configures the timeline. Set it to the `TimelineSettings` property.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html)
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -261,8 +250,6 @@ Configures the timeline. Set it to the `TimelineSettings` property.
 
 Configures one tier of the timeline header. Used by `TopTier` and `BottomTier`.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineTierSettings.html)
-
 | Name | Type | Description |
 | --- | --- | --- |
 | [Mode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineTierSettings.html#Syncfusion_Maui_Gantt_GanttTimelineTierSettings_Mode) | [TimelineViewMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TimelineViewMode.html) | Gets or sets the unit of time this tier represents. |
@@ -273,8 +260,6 @@ Configures one tier of the timeline header. Used by `TopTier` and `BottomTier`.
 ### GanttParentNodeSettings
 
 Configures parent task bars. Set it to the `ParentNodeSettings` property.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttParentNodeSettings.html)
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -287,8 +272,6 @@ Configures parent task bars. Set it to the `ParentNodeSettings` property.
 
 Configures child task bars. Set it to the `ChildNodeSettings` property.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html)
-
 | Name | Type | Description |
 | --- | --- | --- |
 | [TaskBarBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_TaskBarBackground) | Brush | Gets or sets the brush used to fill task bars. |
@@ -299,8 +282,6 @@ Configures child task bars. Set it to the `ChildNodeSettings` property.
 ### GanttLabelSettings
 
 Configures the labels around task bars. Set it to the `LabelSettings` property.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html)
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -316,8 +297,6 @@ Configures the labels around task bars. Set it to the `LabelSettings` property.
 
 Defines the text style of labels.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTextStyle.html)
-
 | Name | Type | Description |
 | --- | --- | --- |
 | [FontSize](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTextStyle.html#Syncfusion_Maui_Gantt_GanttTextStyle_FontSize) | double | Gets or sets the font size used for timeline header text. |
@@ -330,8 +309,6 @@ Defines the text style of labels.
 ### GanttEventMarker
 
 Represents a vertical event marker. Add it to the `EventMarkers` collection.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEventMarker.html)
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -346,8 +323,6 @@ Represents a vertical event marker. Add it to the `EventMarkers` collection.
 
 Represents a date indicator of a task. Supplied through the `Indicators` task field.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttIndicator.html)
-
 | Name | Type | Description |
 | --- | --- | --- |
 | [Date](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttIndicator.html#Syncfusion_Maui_Gantt_GanttIndicator_Date) | DateTime | Gets or sets the date at which the indicator is drawn. |
@@ -357,8 +332,6 @@ Represents a date indicator of a task. Supplied through the `Indicators` task fi
 ### GanttHoliday
 
 Represents a holiday. Add it to the `Holidays` collection.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttHoliday.html)
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -371,8 +344,6 @@ Represents a holiday. Add it to the `Holidays` collection.
 
 Represents a working time range of a day. Add it to the `DayWorkingTimeCollection`.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDayWorkingTime.html)
-
 | Name | Type | Description |
 | --- | --- | --- |
 | [From](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDayWorkingTime.html#Syncfusion_Maui_Gantt_GanttDayWorkingTime_From) | double | Gets or sets the start of the range in hours (0-24). |
@@ -382,8 +353,6 @@ Represents a working time range of a day. Add it to the `DayWorkingTimeCollectio
 ### GanttRowTaskModel
 
 A read-only snapshot of the state and chart geometry of one task row, returned by `GetRowTaskModel`. The snapshot is not updated after it is taken.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttRowTaskModel.html)
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -400,8 +369,6 @@ A read-only snapshot of the state and chart geometry of one task row, returned b
 
 Describes one predecessor-to-successor dependency of a task, as returned in `GanttRowTaskModel.Dependencies`.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyModel.html)
-
 | Name | Type | Description |
 | --- | --- | --- |
 | [PredecessorTaskId](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyModel.html#Syncfusion_Maui_Gantt_GanttDependencyModel_PredecessorTaskId) | int | Gets the identifier of the predecessor task. |
@@ -414,15 +381,12 @@ Describes one predecessor-to-successor dependency of a task, as returned in `Gan
 
 Represents a grid column. Add it to the `Columns` collection. `GanttColumn` inherits from `TreeGridColumn` and adds no members of its own. See `Columns` for the available column properties.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttColumn.html)
 
 ## Enumerations
 
 ### GanttScheduleMode
 
 Defines how task dates are scheduled (`TaskMode`).
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttScheduleMode.html)
 
 | Value | Description |
 | --- | --- |
@@ -435,8 +399,6 @@ Defines how task dates are scheduled (`TaskMode`).
 
 Defines the dependency types (`DependencyTypes`).
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyType.html)
-
 | Value | Description |
 | --- | --- |
 | [FS](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDependencyType.html#Syncfusion_Maui_Gantt_GanttDependencyType_FS) | Finish-to-Start: the successor starts after the predecessor finishes. |
@@ -448,8 +410,6 @@ Defines the dependency types (`DependencyTypes`).
 ### TimelineViewMode
 
 Defines the unit of a timeline tier (`GanttTimelineTierSettings.Mode`).
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TimelineViewMode.html)
 
 | Value | Description |
 | --- | --- |
@@ -466,8 +426,6 @@ Defines the unit of a timeline tier (`GanttTimelineTierSettings.Mode`).
 
 Defines the grid lines that are shown (`GridLines`).
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GridLine.html)
-
 | Value | Description |
 | --- | --- |
 | [Horizontal](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GridLine.html#Syncfusion_Maui_Gantt_GridLine_Horizontal) | Shows only horizontal row separators. |
@@ -479,8 +437,6 @@ Defines the grid lines that are shown (`GridLines`).
 ### RowPosition
 
 Defines where a new task is inserted (`AddRecordAsync`).
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowPosition.html)
 
 | Value | Description |
 | --- | --- |
@@ -495,8 +451,6 @@ Defines where a new task is inserted (`AddRecordAsync`).
 
 Defines which panes are shown (`GanttSplitterSettings.View`).
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSplitterView.html)
-
 | Value | Description |
 | --- | --- |
 | [Default](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSplitterView.html#Syncfusion_Maui_Gantt_GanttSplitterView_Default) | Uses the configured ColumnIndex or Position. |
@@ -507,8 +461,6 @@ Defines which panes are shown (`GanttSplitterSettings.View`).
 ### GanttToolbarItems
 
 Defines the built-in toolbar items (`EnableItems`).
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html)
 
 | Value | Description |
 | --- | --- |
@@ -529,8 +481,6 @@ Defines the built-in toolbar items (`EnableItems`).
 
 Defines how the task dialog was closed (`GanttDialogCloseEventArgs.CloseBy`).
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.CloseAction.html)
-
 | Value | Description |
 | --- | --- |
 | [Icon](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.CloseAction.html#Syncfusion_Maui_Gantt_CloseAction_Icon) | Closed with the close icon. |
@@ -543,8 +493,6 @@ Defines how the task dialog was closed (`GanttDialogCloseEventArgs.CloseBy`).
 ### DialogType
 
 Defines the type of the task dialog (`GanttDialogCloseEventArgs.DialogType`).
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.DialogType.html)
 
 | Value | Description |
 | --- | --- |

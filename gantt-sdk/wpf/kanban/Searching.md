@@ -205,38 +205,3 @@ public class SearchViewModel : ViewModel, INotifyPropertyChanged
 * **Card behavior** - A card is displayed when any field in `SearchFields` contains the text. For fields that hold a collection of strings, such as `Tags`, the card matches when any entry contains the text. Fields that do not exist in the data model are ignored.
 * **Drag and drop** - A card that is moved to another column using drag and drop remains visible while the search is active.
 * **Combining with filters** - When both the search and the [filters](/gantt-sdk/wpf/kanban/filtering) are active, a card must satisfy both of them to be displayed. Clearing the search does not clear the filters.
-
-## Events
-
-The Kanban Board does not provide any event for searching. To react to a change in the search, handle the change in the view model property that is bound to `SearchText`, or in the event of the input control that is used to enter the text, for example, the `TextChanged` event of the `TextBox`.
-
-## API reference
-
-### Properties
-
-#### SearchText
-
-Gets or sets the text used to search the cards. The default value is `string.Empty`.
-
-#### SearchFields
-
-Gets or sets the fields that take part in the search. The default value is a collection that contains `Title` and `Description`.
-
-### Methods
-
-#### ClearSearch
-
-Signature: `public void ClearSearch()`
-
-Clears the search text and displays all the cards again.
-
-## Related Topics
-
-- [Getting Started](/gantt-sdk/wpf/kanban/getting-started)
-- [Columns](/gantt-sdk/wpf/kanban/column)
-- [Card Customization](/gantt-sdk/wpf/kanban/cards)
-- [Swimlane](/gantt-sdk/wpf/kanban/swimlane)
-- [Sorting](/gantt-sdk/wpf/kanban/sorting)
-- [Searching](/gantt-sdk/wpf/kanban/searching)
-- [Filtering](/gantt-sdk/wpf/kanban/filtering)
-- [Virtualization](/gantt-sdk/wpf/kanban/virtualization)

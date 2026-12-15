@@ -12,15 +12,11 @@ appliesto: UI Component Suite, Gantt SDK
 
 The [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control supports task selection in the grid. The selection is synchronized between the grid and the timeline chart, so selecting a row also highlights its task bar. Selection options are configured through the [GanttSelectionSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GanttSelectionSettings) property.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSelectionSettings.html)
-
 The samples on this page use the `GanttTask` and `GanttViewModel` classes created in `Getting Started`.
 
 ## Enabling and disabling selection
 
 The [AllowSelection](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowSelection) property turns selection on or off. The default value is `true`. When it is `false`, no task can be selected. When this property is set back to `true`, the previous selection mode is restored.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AllowSelection)
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -39,8 +35,6 @@ gantt.AllowSelection = false;
 ## Single selection
 
 Set the [SelectionMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSelectionSettings.html#Syncfusion_Maui_Gantt_GanttSelectionSettings_SelectionMode) property of `GanttSelectionSettings` to `Single` to allow one task to be selected at a time. Selecting another task clears the previous selection. This is the default value.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSelectionSettings.html#Syncfusion_Maui_Gantt_GanttSelectionSettings_SelectionMode)
 
 ### Steps
 
@@ -93,6 +87,100 @@ gantt.DataSource = new GanttViewModel().Tasks;
 Content = gantt;
 
 {% endhighlight %}
+{% highlight C# tabtitle="GanttTask.cs" %}
+
+using System;
+using System.Collections.Generic;
+
+public class GanttTask
+{
+    public int Id { get; set; }
+    public string? Name { get; set; }
+    public DateTime StartDate { get; set; }
+    public DateTime EndDate { get; set; }
+    public double Progress { get; set; }
+    public string? Predecessors { get; set; }
+    public bool IsMilestone { get; set; }
+    public IList<GanttTask>? Children { get; set; }
+}
+
+{% endhighlight %}
+{% highlight C# tabtitle="GanttViewModel.cs" %}
+
+using System;
+using System.Collections.Generic;
+
+public class GanttViewModel
+{
+    public IList<GanttTask> Tasks { get; }
+
+    public GanttViewModel()
+    {
+        Tasks = new List<GanttTask>
+        {
+            new GanttTask
+            {
+                Id = 1, Name = "Concept",
+                StartDate = new DateTime(2021, 4, 2), EndDate = new DateTime(2021, 4, 8),
+                Children = new List<GanttTask>
+                {
+                    new GanttTask { Id = 2, Name = "Product usage", StartDate = new DateTime(2021, 4, 2), EndDate = new DateTime(2021, 4, 8), Progress = 30 },
+                    new GanttTask { Id = 3, Name = "Target users", StartDate = new DateTime(2021, 4, 2), EndDate = new DateTime(2021, 4, 4), Progress = 40 },
+                    new GanttTask { Id = 4, Name = "Sketch & notes", StartDate = new DateTime(2021, 4, 5), EndDate = new DateTime(2021, 4, 8), Progress = 30, Predecessors = "2" },
+                    new GanttTask { Id = 5, Name = "Approval", StartDate = new DateTime(2021, 4, 8), EndDate = new DateTime(2021, 4, 8), Predecessors = "3,4", IsMilestone = true },
+                }
+            },
+            new GanttTask
+            {
+                Id = 6, Name = "Market study",
+                StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 18), Progress = 30,
+                Children = new List<GanttTask>
+                {
+                    new GanttTask
+                    {
+                        Id = 7, Name = "Demand study",
+                        StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 12), Progress = 40,
+                        Children = new List<GanttTask>
+                        {
+                            new GanttTask { Id = 8, Name = "Strengths", StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 12), Progress = 30, Predecessors = "5" },
+                            new GanttTask { Id = 9, Name = "Opportunities", StartDate = new DateTime(2021, 4, 9), EndDate = new DateTime(2021, 4, 12), Predecessors = "5" },
+                        }
+                    },
+                    new GanttTask { Id = 10, Name = "Competitors", StartDate = new DateTime(2021, 4, 15), EndDate = new DateTime(2021, 4, 18), Progress = 30, Predecessors = "7,8" },
+                    new GanttTask { Id = 11, Name = "Strength test", StartDate = new DateTime(2021, 4, 15), EndDate = new DateTime(2021, 4, 18), Progress = 40, Predecessors = "9" },
+                    new GanttTask { Id = 12, Name = "Research done", StartDate = new DateTime(2021, 4, 18), EndDate = new DateTime(2021, 4, 18), Progress = 30, Predecessors = "10", IsMilestone = true },
+                }
+            },
+            new GanttTask
+            {
+                Id = 13, Name = "Product design",
+                StartDate = new DateTime(2021, 4, 19), EndDate = new DateTime(2021, 4, 29),
+                Children = new List<GanttTask>
+                {
+                    new GanttTask { Id = 14, Name = "Func design", StartDate = new DateTime(2021, 4, 19), EndDate = new DateTime(2021, 4, 23), Progress = 30, Predecessors = "12" },
+                    new GanttTask { Id = 15, Name = "Quality design", StartDate = new DateTime(2021, 4, 19), EndDate = new DateTime(2021, 4, 23), Progress = 40, Predecessors = "12" },
+                    new GanttTask { Id = 16, Name = "Reliability", StartDate = new DateTime(2021, 4, 24), EndDate = new DateTime(2021, 4, 25), Progress = 30, Predecessors = "15" },
+                    new GanttTask { Id = 17, Name = "Raw materials", StartDate = new DateTime(2021, 4, 24), EndDate = new DateTime(2021, 4, 25), Predecessors = "15" },
+                    new GanttTask
+                    {
+                        Id = 18, Name = "Cost plan",
+                        StartDate = new DateTime(2021, 4, 26), EndDate = new DateTime(2021, 4, 29), Progress = 30, Predecessors = "17",
+                        Children = new List<GanttTask>
+                        {
+                            new GanttTask { Id = 19, Name = "Mfg estimate", StartDate = new DateTime(2021, 4, 26), EndDate = new DateTime(2021, 4, 29), Progress = 40, Predecessors = "17" },
+                            new GanttTask { Id = 20, Name = "Sell estimate", StartDate = new DateTime(2021, 4, 26), EndDate = new DateTime(2021, 4, 29), Progress = 30, Predecessors = "17" },
+                        }
+                    },
+                }
+            },
+            new GanttTask { Id = 21, Name = "Prototype", StartDate = new DateTime(2021, 5, 17), EndDate = new DateTime(2021, 5, 22), Progress = 30, Predecessors = "18" },
+            new GanttTask { Id = 22, Name = "Feedback", StartDate = new DateTime(2021, 5, 17), EndDate = new DateTime(2021, 5, 22), Predecessors = "21SS" },
+            new GanttTask { Id = 23, Name = "Launch", StartDate = new DateTime(2021, 5, 23), EndDate = new DateTime(2021, 5, 23), Predecessors = "21,22", IsMilestone = true },
+        };
+    }
+}
+
+{% endhighlight %}
 {% endtabs %}
 
 ## Output
@@ -129,7 +217,6 @@ gantt.GanttSelectionSettings.SelectionMode = TreeGridSelectionMode.Multiple;
 
 The [SelectionType](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSelectionSettings.html#Syncfusion_Maui_Gantt_GanttSelectionSettings_SelectionType) property decides whether a row or a single cell is selected. The default value is `Row`. Set it to `Cell` to select individual grid cells.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSelectionSettings.html#Syncfusion_Maui_Gantt_GanttSelectionSettings_SelectionType)
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -150,8 +237,6 @@ gantt.GanttSelectionSettings.SelectionType = TreeGridSelectionUnit.Cell;
 
 Set the [SelectedRowIndex](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_SelectedRowIndex) property to the zero-based index of the row to select when the Gantt loads. The index follows the current display order. The default value is `-1`, which selects nothing. The property does not follow later selection changes.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_SelectedRowIndex)
-
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
 
@@ -169,8 +254,6 @@ gantt.SelectedRowIndex = 2;
 ## Getting and clearing the selection
 
 Use [GetSelectedRecordsAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GetSelectedRecordsAsync) to get the data objects of the selected tasks, and [ClearSelectionAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ClearSelectionAsync) to clear the selection in the grid and the chart. When `SelectionType` is `Cell`, [SelectCellAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_SelectCellAsync) selects the cell of a task in a column and [GetSelectedRowCellIndexesAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GetSelectedRowCellIndexesAsync) returns the row and cell indexes of the selected cells.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GetSelectedRecordsAsync)
 
 {% tabs %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
@@ -196,8 +279,6 @@ N> `SelectCellAsync` does nothing unless `SelectionType` is `Cell`.
 
 Set [ScrollToTaskbarOnClick](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTaskbarOnClick) to `true` to scroll the chart horizontally so that the task bar of the selected row comes into view. The default value is `false`.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTaskbarOnClick)
-
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
 
@@ -220,13 +301,10 @@ The selection events belong to the [GanttEvents](https://help.syncfusion.com/cr/
 
 The [RowSelecting](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowSelecting) event is raised before the selection changes. Its event arguments are of type `TreeGridSelectionChangingEventArgs`. The `AddedRows` and `RemovedRows` properties hold the rows about to be selected or deselected. Set `Cancel` to `true` to stop the change.
 
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowSelecting)
 
 ### RowSelected
 
 The [RowSelected](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowSelected) event is raised after the selection changes. Its event arguments are of type `TreeGridSelectionChangedEventArgs`. The `AddedRows` and `RemovedRows` properties hold the rows that were selected and deselected.
-
-> [API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowSelected)
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
