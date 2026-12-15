@@ -228,7 +228,7 @@ I> When child tasks contain only **Duration** values without **StartDate** and *
 
 ### Convert to milestone using method
 
-You can convert a task into a milestone using the [ConvertToMilestone](https://ej2.syncfusion.com/angular/documentation/api/gantt/index-default#converttomilestone) method.
+A task can be converted into a milestone using the [ConvertToMilestone](https://ej2.syncfusion.com/angular/documentation/api/gantt/index-default#converttomilestone) method.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -393,9 +393,9 @@ When mark a task as inactive:
 
 ### Enable inactive tasks
 
-To enable inactive task support, inject the `InactiveTask` module and map a boolean field from the data source to the `inActiveState` field in `taskFields`.
+To enable inactive task support, inject the `InactiveTask` module and map a boolean field from the data source to the `inactiveState` field in `taskFields`.
 
-When `taskFields.inActiveState` is mapped, the Gantt Chart component automatically displays an checkbox column in the Gantt Chart to change the task's active or inactive state. Also, the state can be changed using edit dialog in `advanced tab`.
+When `taskFields.inactiveState` is mapped, the Gantt Chart component automatically displays an checkbox column in the Gantt Chart to change the task's active or inactive state. Also, the state can be changed using edit dialog in `advanced tab`.
 
 The value `true` in the mapped data source field marks the task `inactive`.
 
@@ -419,7 +419,7 @@ The following example demonstrates how to configure inactive task support in the
 
 **Updating inactive tasks dynamically**
 
-The inactive state of a task can be updated at runtime using the `updateRecordByID` method. Pass the task ID and the data source field that mapped to `inActiveState`.
+The inactive state of a task can be updated at runtime using the `updateRecordByID` method. Pass the task ID and the data source field that mapped to `inactiveState`.
 
 To mark a task inactive:
 
@@ -434,8 +434,8 @@ Multiple tasks can be updated in a single call using the `updateInActiveTaskStat
 
 ```ts
 gantt.updateInActiveTaskStateByID([
-    { id: 2, isInActive: true },
-    { id: 4, isInActive: false }
+  { id: 2, isInActive: true },
+  { id: 4, isInActive: false },
 ]);
 ```
 

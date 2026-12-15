@@ -31,7 +31,7 @@ namespace CoreSamples.Pages
                     Duration = 3,
                     Progress = 50,
                     ParentId = 1,
-                    InActive = false
+                    Inactive = false
                 },
                 new GanttDataSource
                 {
@@ -41,7 +41,7 @@ namespace CoreSamples.Pages
                     Duration = 2,
                     Progress = 30,
                     ParentId = 1,
-                    InActive = true
+                    Inactive = true
                 },
                 new GanttDataSource
                 {
@@ -51,7 +51,7 @@ namespace CoreSamples.Pages
                     Duration = 0,
                     Progress = 100,
                     ParentId = 1,
-                    InActive = false
+                    Inactive = false
                 },
                 new GanttDataSource
                 {
@@ -60,7 +60,7 @@ namespace CoreSamples.Pages
                     StartDate = new DateTime(2025, 4, 10),
                     Duration = 10,
                     Progress = 20,
-                    InActive = false
+                    Inactive = false
                 },
                 new GanttDataSource
                 {
@@ -70,7 +70,7 @@ namespace CoreSamples.Pages
                     Duration = 5,
                     Progress = 50,
                     ParentId = 5,
-                    InActive = true
+                    Inactive = true
                 },
                 new GanttDataSource
                 {
@@ -80,7 +80,7 @@ namespace CoreSamples.Pages
                     Duration = 2,
                     Progress = 80,
                     ParentId = 6,
-                    InActive = false
+                    Inactive = false
                 },
                 new GanttDataSource
                 {
@@ -90,7 +90,7 @@ namespace CoreSamples.Pages
                     Duration = 2,
                     Progress = 25,
                     ParentId = 6,
-                    InActive = true
+                    Inactive = true
                 },
                 new GanttDataSource
                 {
@@ -100,7 +100,7 @@ namespace CoreSamples.Pages
                     Duration = 4,
                     Progress = 10,
                     ParentId = 5,
-                    InActive = false
+                    Inactive = false
                 },
                 new GanttDataSource
                 {
@@ -109,7 +109,7 @@ namespace CoreSamples.Pages
                     StartDate = new DateTime(2025, 4, 20),
                     Duration = 10,
                     Progress = 30,
-                    InActive = true
+                    Inactive = true
                 },
                 new GanttDataSource
                 {
@@ -119,7 +119,7 @@ namespace CoreSamples.Pages
                     Duration = 5,
                     Progress = 60,
                     ParentId = 10,
-                    InActive = false
+                    Inactive = false
                 },
                 new GanttDataSource
                 {
@@ -129,7 +129,7 @@ namespace CoreSamples.Pages
                     Duration = 5,
                     Progress = 35,
                     ParentId = 10,
-                    InActive = true
+                    Inactive = true
                 },
                 new GanttDataSource
                 {
@@ -138,7 +138,7 @@ namespace CoreSamples.Pages
                     StartDate = new DateTime(2025, 4, 1),
                     Duration = 5,
                     Progress = 0,
-                    InActive = false
+                    Inactive = false
                 },
                 new GanttDataSource
                 {
@@ -148,7 +148,7 @@ namespace CoreSamples.Pages
                     Duration = 3,
                     Progress = 40,
                     ParentId = 13,
-                    InActive = true
+                    Inactive = true
                 },
                 new GanttDataSource
                 {
@@ -158,7 +158,7 @@ namespace CoreSamples.Pages
                     Duration = 2,
                     Progress = 90,
                     ParentId = 13,
-                    InActive = false
+                    Inactive = false
                 }
             };
         }
@@ -175,6 +175,6 @@ namespace CoreSamples.Pages
         public int? ParentId { get; set; }
         public double? Cost { get; set; }
         public string Predecessor { get; set; }
-        public bool InActive { get; set; }
+        public bool Inactive { get; set; }
     }
 }

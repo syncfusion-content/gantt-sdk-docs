@@ -84,6 +84,7 @@ Each module enables specific features. For example, `Sort` enables column sortin
 - `DomVirtualization` - Virtual scrolling with `enableDomVirtualization`
 
 **Export:**
+- `IcsExport` - iCalendar export with `allowIcsExport`
 - `ExcelExport` - Excel export with `allowExcelExport`
 - `PdfExport` - PDF export with `allowPdfExport`
 

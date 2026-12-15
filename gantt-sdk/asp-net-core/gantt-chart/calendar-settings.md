@@ -196,6 +196,33 @@ The following sample demonstrates a holiday repeated three times using `Count` a
 {% endhighlight %}
 {% endtabs %}
 
+## Highlighting non-working time
+
+The Gantt Chart can visually distinguish non-working periods defined in project and task calendars. These periods are displayed as highlighted regions in the timeline, making it easier to identify holidays, weekends, and other non-working intervals that affect project scheduling.
+
+### Highlight project non-working time
+
+The `CalendarSettings.ProjectCalendar` property defines the project working hours, holidays, and exceptions. To show these non-working periods in the timeline, set the `highlightProjectNonWorkingTime` property to `true`.
+
+When `highlightProjectNonWorkingTime` is `true`, the Gantt Chart highlights the non-working periods that the project calendar defines across the timeline, including project holidays and weekends.
+
+### Highlight task non-working time
+
+Task-specific calendars can define working schedules that differ from the project calendar. To highlight non-working periods from task calendars, set the `highlightTaskNonWorkingTime` property to `true`.
+
+When enabled, tasks associated with a calendar through the `TaskFields.CalendarId` mapping display the non-working intervals defined by their assigned task calendar. This allows users to easily identify schedule exceptions that apply to individual tasks. By default, task-level non-working time highlighting is disabled.
+
+The following sample shows both highlight settings. Two switches toggle `highlightProjectNonWorkingTime` and `highlightTaskNonWorkingTime` at runtime:
+
+{% tabs %}
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/gantt-sdk/asp-net-core/gantt-chart/calendar-settings/non-working-time-highlight/tagHelper %}
+{% endhighlight %}
+{% highlight c# tabtitle="TaskCalendar.cs" %}
+{% include code-snippet/gantt-sdk/asp-net-core/gantt-chart/calendar-settings/non-working-time-highlight/taskCalendar.cs %}
+{% endhighlight %}
+{% endtabs %}
+
 ## Calendar limitations
 
 - A task calendar cannot represent zero working weekdays with `WorkWeek: []`.

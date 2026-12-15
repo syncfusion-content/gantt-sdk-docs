@@ -22,6 +22,7 @@ The modules that are available in Gantt are as follows.
 | [Reorder](https://ej2.syncfusion.com/vue/documentation/api/grid/reorder)                 | Inject this module to use reorder feature.           |
 | [ExcelExport](https://ej2.syncfusion.com/documentation/api/gantt#excelexportmodule)      | Inject this module to use excel export feature.      |
 | [PdfExport](https://ej2.syncfusion.com/documentation/api/gantt#pdfexportmodule)          | Inject this module to use PDF export feature.        |
+| [IcsExport](https://ej2.syncfusion.com/javascript/documentation/api/gantt#icsexportmodule) | Inject this module to use iCalendar export feature. |
 | [RowDD](https://ej2.syncfusion.com/javascript/documentation/api/gantt/rowDD)             | Inject this module to use row drag and drop feature. |
 | `Resize`                                                                                 | Inject this module to use resize feature.            |
 | [Toolbar](https://ej2.syncfusion.com/javascript/documentation/api/gantt#toolbar)         | Inject this module to use toolbar feature.           |

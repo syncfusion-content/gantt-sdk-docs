@@ -1,0 +1,127 @@
+@using Syncfusion.EJ2.Gantt
+
+<div style="margin-bottom: 10px;">
+    <label for="projectSwitch" style="margin-right: 10px; font-weight: bold;">Highlight project non-working time</label>
+    @Html.EJS().Switch("projectSwitch").Checked(true).Change("onProjectSwitchChange").Render()
+    <label for="taskSwitch" style="margin: 0 10px; font-weight: bold;">Highlight task non-working time</label>
+    @Html.EJS().Switch("taskSwitch").Checked(true).Change("onTaskSwitchChange").Render()
+</div>
+
+@(Html.EJS().Gantt("Gantt")
+    .DataSource((IEnumerable<object>)ViewBag.DataSource)
+    .Height("450px")
+    .ProjectStartDate("04/01/2026")
+    .ProjectEndDate("04/30/2026")
+    .HighlightProjectNonWorkingTime(true)
+    .HighlightTaskNonWorkingTime(true)
+    .TaskFields(ts => ts
+        .Id("TaskId")
+        .Name("TaskName")
+        .StartDate("StartDate")
+        .Duration("Duration")
+        .CalendarId("CalendarId")
+        .Child("SubTasks"))
+    .LabelSettings(ls => ls.LeftLabel("TaskName"))
+    .CalendarSettings(cs => cs
+        .ProjectCalendar(pc => pc
+            .WorkingTime(new List<object>
+            {
+                new { from = 9, to = 17 }
+            })
+            .Holidays(new List<object>
+            {
+                new
+                {
+                    from = new DateTime(2026, 4, 14),
+                    to = new DateTime(2026, 4, 14),
+                    label = "Project Holiday"
+                }
+            }))
+        .TaskCalendars(new List<object>
+        {
+            new
+            {
+                calendarId = "day-shift",
+                workingTime = new[] { new { from = 9, to = 17 } },
+                holidays = new[]
+                {
+                    new
+                    {
+                        from = new DateTime(2026, 4, 4),
+                        to = new DateTime(2026, 4, 5),
+                        label = "Weekend Shutdown"
+                    },
+                    new
+                    {
+                        from = new DateTime(2026, 4, 18),
+                        to = new DateTime(2026, 4, 18),
+                        label = "Training Day"
+                    }
+                },
+                exceptions = new[]
+                {
+                    new
+                    {
+                        from = new DateTime(2026, 4, 9),
+                        to = new DateTime(2026, 4, 9),
+                        label = "Team Meeting Day"
+                    },
+                    new
+                    {
+                        from = new DateTime(2026, 4, 20),
+                        to = new DateTime(2026, 4, 20),
+                        label = "Special Work Day"
+                    }
+                }
+            },
+            new
+            {
+                calendarId = "night-shift",
+                workingTime = new[] { new { from = 17, to = 9 } },
+                holidays = new[]
+                {
+                    new
+                    {
+                        from = new DateTime(2026, 4, 12),
+                        to = new DateTime(2026, 4, 12),
+                        label = "Maintenance Break"
+                    },
+                    new
+                    {
+                        from = new DateTime(2026, 4, 25),
+                        to = new DateTime(2026, 4, 25),
+                        label = "System Upgrade"
+                    }
+                },
+                exceptions = new[]
+                {
+                    new
+                    {
+                        from = new DateTime(2026, 4, 10),
+                        to = new DateTime(2026, 4, 10),
+                        label = "Extended Support Window",
+                        exceptionWorkingTime = new[] { new { from = 18, to = 8 } }
+                    },
+                    new
+                    {
+                        from = new DateTime(2026, 4, 24),
+                        to = new DateTime(2026, 4, 24),
+                        label = "Critical Deployment",
+                        exceptionWorkingTime = new[] { new { from = 17, to = 9 } }
+                    }
+                }
+            }
+        }))
+    .Render()
+)
+
+<script>
+    function onProjectSwitchChange(args) {
+        var gantt = document.getElementById('Gantt').ej2_instances[0];
+        gantt.highlightProjectNonWorkingTime = args.checked;
+    }
+    function onTaskSwitchChange(args) {
+        var gantt = document.getElementById('Gantt').ej2_instances[0];
+        gantt.highlightTaskNonWorkingTime = args.checked;
+    }
+</script>

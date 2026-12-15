@@ -1,0 +1,19 @@
+<div style="margin-bottom: 20px; padding-left: 20px;">
+    <label for="switch" style="margin-right: 10px; font-weight: bold;">Include unscheduled tasks</label>
+    <ejs-switch id="switch" checked="true" change="switchChange"></ejs-switch>
+</div>
+<ejs-gantt id="Gantt" dataSource="ViewBag.dataSource" height="450px" projectStartDate="04/05/2026" projectEndDate="04/30/2026" allowIcsExport="true" toolbar="@(new List<string>() { "IcsExport" })" toolbarClick="toolbarClick">
+    <e-gantt-taskfields id="TaskID" name="TaskName" startDate="StartDate" endDate="EndDate" duration="Duration" parentID="ParentID">
+    </e-gantt-taskfields>
+</ejs-gantt>
+<script>
+    var includeUnscheduledTasks = true;
+    function switchChange(args) {
+        includeUnscheduledTasks = args.checked;
+    }
+    function toolbarClick(args) {
+        if (args.item.id === "Gantt_icsexport") {
+            document.getElementById("Gantt").ej2_instances[0].icsExport({ fileName: "project-schedule.ics", includeUnscheduledTasks: includeUnscheduledTasks });
+        }
+    }
+</script>

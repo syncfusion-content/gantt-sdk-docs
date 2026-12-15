@@ -70,6 +70,7 @@ ASP.NET Core exposes Gantt functionality through component properties rather tha
 
 **Export:**
 
+- iCalendar export - `AllowIcsExport`
 - Excel export - `AllowExcelExport`
 - PDF export - `AllowPdfExport`
 

@@ -1,0 +1,22 @@
+<div class="controls">
+    <button onclick="setBaseline(0)">Set baseline 0</button>
+    <button onclick="setBaseline(1)">Set baseline 1</button>
+    <button onclick="setBaseline(2)">Set baseline 2</button>
+    <button onclick="setBaseline(3)">Set baseline 3</button>
+    <button onclick="setBaseline(4)">Set baseline 4</button>
+    <button onclick="setBaseline(5)">Set baseline 5</button>
+</div>
+@Html.EJS().Gantt("Gantt").DataSource((IEnumerable<object>)ViewBag.dataSource).Height("450px").RenderBaseline(true)
+    .TaskFields(ts => ts.Id("TaskID").Name("TaskName").StartDate("StartDate").Duration("Duration").Progress("Progress").ParentID("ParentID")
+        .BaselineStartDate("BaselineStartDate").BaselineEndDate("BaselineEndDate").BaselineDuration("BaselineDuration")
+        .BaselineStartDate1("BaselineStartDate1").BaselineEndDate1("BaselineEndDate1").BaselineDuration1("BaselineDuration1")
+        .BaselineStartDate2("BaselineStartDate2").BaselineEndDate2("BaselineEndDate2").BaselineDuration2("BaselineDuration2")
+        .BaselineStartDate3("BaselineStartDate3").BaselineEndDate3("BaselineEndDate3").BaselineDuration3("BaselineDuration3")
+        .BaselineStartDate4("BaselineStartDate4").BaselineEndDate4("BaselineEndDate4").BaselineDuration4("BaselineDuration4")
+        .BaselineStartDate5("BaselineStartDate5").BaselineEndDate5("BaselineEndDate5").BaselineDuration5("BaselineDuration5"))
+    .Render()
+<script>
+    function setBaseline(index) {
+        document.getElementById("Gantt").ej2_instances[0].setBaseline(index);
+    }
+</script>

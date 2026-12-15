@@ -45,7 +45,7 @@ export let projectData = [
     EndDate: new Date("02/10/2019"),
     baselineStartDate: new Date("02/09/2019"),
     baselineEndDate: new Date("02/09/2019"),
-    baselineDuration: "0", // Milestone baseline
+    baselineDuration: "1", // Same-day baseline (equal baselineStartDate/baselineEndDate also renders as a milestone diamond)
   },
 ];
 
@@ -75,6 +75,74 @@ The following example demonstrates complete baseline configuration with proper f
 {% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/javascript/gantt-chart/baseline-cs1" %}
 
 > For a comprehensive demonstration of baseline functionality, explore the [interactive sample](https://ej2.syncfusion.com/javascript/demos/#/tailwind3/gantt/baseline.html).
+
+## Implement multiple baselines
+
+The Gantt Chart supports multiple baselines, enabling comparison of multiple planned schedules for the same task. Multiple baselines can be used to preserve project plans at different stages and compare them with the current task timeline. This capability helps track schedule revisions, analyze project progress across planning iterations, and evaluate deviations between planned and actual schedules.
+
+In addition to the primary baseline, up to five additional baselines can be maintained for each task. Each baseline stores its own planned start date, planned end date, and planned duration values, allowing multiple schedule versions to be visualized and compared simultaneously.
+
+To configure multiple baselines, map the corresponding baseline fields in the `taskFields` property. The primary baseline uses the `baselineStartDate`, `baselineEndDate`, and `baselineDuration` mappings. Additional baselines use the `baselineStartDate1` through `baselineStartDate5`, `baselineEndDate1` through `baselineEndDate5`, and `baselineDuration1` through `baselineDuration5` mappings. These field mappings enable multiple schedule versions to be stored and maintained independently for each task.
+
+The following example demonstrates how to configure the primary baseline along with two additional baselines.
+
+{% tabs %}
+{% highlight js tabtitle="index.js" %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/baseline-cs3/index.js %}
+{% endhighlight %}
+{% highlight js tabtitle="es5-datasource.js" %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/baseline-cs3/es5-datasource.js %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/baseline-cs3/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/javascript/gantt-chart/baseline-cs3" %}
+
+### Manage baselines using set baseline
+
+The `setBaseline` method captures the current task schedule and stores it in the specified baseline. For each task, the current start date, end date, and duration values are synchronized with the corresponding baseline fields, preserving the current schedule for future comparison. This method is useful for preserving project plans before schedule revisions, scope changes, project planning updates, or other schedule adjustments.
+
+The `baselineIndex` parameter accepts values from `0` to `5`. Index `0` represents the primary baseline, while indexes `1` through `5` represent the additional baselines. When a baseline is updated, the corresponding baseline start date, end date, and duration fields are automatically synchronized with the current task schedule. This enables multiple schedule plans to be preserved and compared throughout the project lifecycle.
+
+{% tabs %}
+{% highlight js tabtitle="index.js" %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/baseline-cs4/index.js %}
+{% endhighlight %}
+{% highlight js tabtitle="es5-datasource.js" %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/baseline-cs4/es5-datasource.js %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/baseline-cs4/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/javascript/gantt-chart/baseline-cs4" %}
+
+### Show or clear baselines
+
+The `showBaseline` method controls the visibility of a specified baseline in the Gantt Chart. The baseline identifier accepts values from `baseline0` to `baseline5`, where baseline0 represents the primary baseline and baseline1 through baseline5 represent additional baselines.
+
+The `clearBaseline` method removes the baseline data associated with a specified baseline while preserving the remaining baselines.
+
+Together, these methods help manage baseline visibility and baseline data independently for schedule comparison and analysis.
+
+The following example demonstrates how to manage baseline visibility and remove baseline data using the `showBaseline` and `clearBaseline` methods.
+
+{% tabs %}
+{% highlight js tabtitle="index.js" %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/baseline-cs5/index.js %}
+{% endhighlight %}
+{% highlight js tabtitle="es5-datasource.js" %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/baseline-cs5/es5-datasource.js %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/baseline-cs5/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/javascript/gantt-chart/baseline-cs5" %}
 
 ## Customize baseline using event
 
@@ -117,4 +185,3 @@ The following example demonstrates how to render multiple baselines using `basel
 {% endtabs %}
 
 {% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/javascript/gantt-chart/baseline-cs2" %}
-

@@ -1,6 +1,25 @@
-@Html.EJS().Gantt("Gantt").DataSource((IEnumerable<object>)ViewBag.DataSource).Height("450px")
-    .ProjectStartDate("04/05/2026").ProjectEndDate("04/30/2026")
-    .TaskFields(ts => ts.Id("TaskID").Name("TaskName").StartDate("StartDate").Duration("Duration")
-        .Progress("Progress").ParentID("ParentID"))
-    .EditSettings(es => es.AllowAdding(true).AllowEditing(true).AllowTaskbarEditing(true))
-    .ProgressLine(pl => pl.StatusDate("04/07/2026").LineColor("#e3165b").LineWidth(2)).Render()
+@(Html.EJS().Gantt("ProgressLine")
+                .DataSource((IEnumerable<object>)ViewData["DataSource"])
+                .Height("650px")
+                .RowHeight(46)
+                .TaskbarHeight(25)
+                .TaskFields(ts => ts.Id("TaskId").Name("TaskName").ParentID("ParentID").StartDate("StartDate")
+                    .Duration("Duration").Progress("Progress").Milestone("Milestone").Dependency("Predecessor"))
+                .EditSettings(es => es.AllowAdding(true).AllowEditing(true).AllowDeleting(true)
+                    .AllowTaskbarEditing(true).ShowDeleteConfirmDialog(true))
+                .ProgressLine(pl => pl.StatusDate("06/16/2026"))
+                .LabelSettings(ls => ls.TaskLabel("${Progress}%"))
+                .Columns(col =>
+                {
+                    col.Field("TaskId").Width(80).Add();
+                    col.Field("TaskName").HeaderText("Name").Width(260).Add();
+                    col.Field("StartDate").Add();
+                    col.Field("Duration").Add();
+                    col.Field("Predecessor").Add();
+                    col.Field("Progress").Add();
+                })
+                .TreeColumnIndex(1)
+                .SplitterSettings(sp => sp.ColumnIndex(2))
+                .ProjectStartDate("05/31/2026")
+                .ProjectEndDate("08/01/2026")
+                .Render())

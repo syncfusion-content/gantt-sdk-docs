@@ -1,0 +1,11 @@
+@Html.EJS().Gantt("Gantt").DataSource((IEnumerable<object>)ViewBag.dataSource).Height("450px").ProjectStartDate("04/05/2026").ProjectEndDate("04/30/2026")
+    .AllowIcsExport(true).Toolbar(new List<string> { "IcsExport" }).ToolbarClick("toolbarClick")
+    .TaskFields(ts => ts.Id("TaskID").Name("TaskName").StartDate("StartDate").Duration("Duration").ParentID("ParentID"))
+    .Render()
+<script>
+    function toolbarClick(args) {
+        if (args.item.id === "Gantt_icsexport") {
+            document.getElementById("Gantt").ej2_instances[0].icsExport();
+        }
+    }
+</script>

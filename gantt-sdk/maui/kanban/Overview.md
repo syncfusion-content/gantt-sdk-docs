@@ -54,24 +54,9 @@ The following table summarizes the globalization support available in this contr
 </span>
 </div>
 
-<table>
-<tr>
-<th align="center">Control</th>
-<th align="center">Localization</th>
-<th align="center">RTL</th>
-<th align="center">Time zone</th>
-<th align="center">Screen reader</th>
-<th align="center">Keyboard navigation</th>
-</tr>
-<tr>
-<td><a href="/maui/kanban-board/overview" aria-label="MAUI Kanban Board Control overview">Kanban Board</a></td>
-<td align="center"><img src="../Images/full-support.svg" alt="full-support" width="16" /></td>
-<td align="center"><img src="../Images/full-support.svg" alt="full-support" width="16" /></td>
-<td align="center"><img src="../Images/not-applicable.svg" alt="not-applicable" width="16" /></td>
-<td align="center"><img src="../Images/not-applicable.svg" alt="not-applicable" width="16" /></td>
-<td align="center"><img src="../Images/not-applicable.svg" alt="not-applicable" width="16" /></td>
-</tr> 
-</table>
+| Control | Localization | RTL | Time zone | Screen reader | Keyboard navigation |
+| --- | --- | --- | --- | --- | --- |
+| [Kanban Board](/maui/kanban-board/overview) | <img src="../Images/full-support.svg" alt="full-support" width="16" /> | <img src="../Images/full-support.svg" alt="full-support" width="16" /> | <img src="../Images/not-applicable.svg" alt="not-applicable" width="16" /> | <img src="../Images/not-applicable.svg" alt="not-applicable" width="16" /> | <img src="../Images/not-applicable.svg" alt="not-applicable" width="16" /> |
 
 ## Related controls
 
@@ -221,7 +206,7 @@ The following table summarizes the globalization support available in this contr
     </div>
     <h3 class="form-title">Feature Tour</h3>
 </div>
-<div class="form-description">Get a quick overview of key features and capabilities to kick start your journey.</div>
+<div class="form-description">Explore key features and capabilities for a quick introduction.</div>
 <a href="https://www.syncfusion.com/gantt-sdk/maui-kanban" class="explore-link">
 Explore Features
   <span class="card-icon card-arrow"></span>
@@ -290,7 +275,7 @@ Search KB's
     <h3 class="form-title">Blogs</h3>
 </div>
     <div class="form-description">
-      Discover in‑depth articles, use cases and expert insights from our developers.
+      Discover in‑depth articles, use cases and expert insights from Syncfusion developers.
     </div>
     <a href="https://www.syncfusion.com/blogs/category/net-maui" class="explore-link">
 Read Blogs

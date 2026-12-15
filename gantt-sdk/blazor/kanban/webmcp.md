@@ -41,7 +41,7 @@ Before using WebMCP in a local environment, enable the browser feature and insta
 
 Add the following namespace to the Razor component:
 
-```razor
+```cs
 @using Syncfusion.Blazor.Kanban
 ```
 
@@ -49,7 +49,7 @@ Add the following namespace to the Razor component:
 
 Set `EnableWebMcp` to `true`. This setting is `false` by default. Give the board a unique `Name` in `KanbanWebMcpSettings` when the page contains multiple Kanban boards.
 
-```razor
+```cs
 @using Syncfusion.Blazor.Kanban
 
 <SfKanban TValue="TaskCard"
@@ -196,7 +196,7 @@ Call `GetWebMcpToolsAsync()` to retrieve the effective tool names, descriptions,
 
 Use `KanbanWebMcpSettings` and `KanbanWebMcpTools` to change the effective tool list. A settings entry can disable a built-in tool, override its name or description, or define a custom tool. `GetAllCards` is enabled by adding an entry with `Enabled="true"`.
 
-```razor
+```cs
 @using System.Text.Json
 @using Syncfusion.Blazor.Kanban
 <SfKanban TValue="SampleTask" 

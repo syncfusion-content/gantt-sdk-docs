@@ -1,0 +1,25 @@
+<div class="controls">
+    <label><input type="checkbox" checked onchange="showBaseline('baseline0', this.checked)"> Baseline 0</label>
+    <label><input type="checkbox" checked onchange="showBaseline('baseline1', this.checked)"> Baseline 1</label>
+    <label><input type="checkbox" checked onchange="showBaseline('baseline2', this.checked)"> Baseline 2</label>
+    <select onchange="clearBaseline(this.value)">
+        <option value="">Select baseline to clear</option>
+        <option value="baseline0">Baseline 0</option>
+        <option value="baseline1">Baseline 1</option>
+        <option value="baseline2">Baseline 2</option>
+    </select>
+</div>
+@Html.EJS().Gantt("Gantt").DataSource((IEnumerable<object>)ViewBag.dataSource).Height("450px").RenderBaseline(true)
+    .TaskFields(ts => ts.Id("TaskID").Name("TaskName").StartDate("StartDate").Duration("Duration").Progress("Progress").ParentID("ParentID")
+        .BaselineStartDate("BaselineStartDate").BaselineEndDate("BaselineEndDate").BaselineDuration("BaselineDuration")
+        .BaselineStartDate1("BaselineStartDate1").BaselineEndDate1("BaselineEndDate1").BaselineDuration1("BaselineDuration1")
+        .BaselineStartDate2("BaselineStartDate2").BaselineEndDate2("BaselineEndDate2").BaselineDuration2("BaselineDuration2"))
+    .Render()
+<script>
+    function showBaseline(name, visible) {
+        document.getElementById("Gantt").ej2_instances[0].showBaseline(name, visible);
+    }
+    function clearBaseline(name) {
+        if (name) document.getElementById("Gantt").ej2_instances[0].clearBaseline(name);
+    }
+</script>

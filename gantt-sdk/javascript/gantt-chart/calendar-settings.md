@@ -80,8 +80,8 @@ Use a task calendar when a team follows a schedule that differs from the project
 In this example, both tasks use the `day-shift` calendar. It works Monday through Friday, uses a split schedule on Monday, and has shorter hours on Friday:
 
 {% tabs %}
-{% highlight ts tabtitle="index.ts" %}
-{% include code-snippet/gantt-sdk/javascript/gantt-chart/calendar-working-schedule/index.ts %}
+{% highlight js tabtitle="index.js" %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/calendar-working-schedule/index.js %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
 {% include code-snippet/gantt-sdk/javascript/gantt-chart/calendar-working-schedule/index.html %}
@@ -99,7 +99,7 @@ An exception without `exceptionWorkingTime`, or with `exceptionWorkingTime: []`,
 The following example defines two task calendars with different working days, task-specific exceptions, and assigns them to specific tasks:
 
 {% tabs %}
-{% highlight ts tabtitle="index.js" %}
+{% highlight js tabtitle="index.js" %}
 {% include code-snippet/gantt-sdk/javascript/gantt-chart/task-calendar/index.js %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
@@ -114,7 +114,7 @@ The following example defines two task calendars with different working days, ta
 Task calendars can define holidays that affect the assigned task's schedule. The following example sets a project-calendar holiday and exception, then defines separate holidays for two task calendars to show how the rules apply to tasks with and without a matching task calendar:
 
 {% tabs %}
-{% highlight ts tabtitle="index.js" %}
+{% highlight js tabtitle="index.js" %}
 {% include code-snippet/gantt-sdk/javascript/gantt-chart/task-calendar-holiday/index.js %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
@@ -208,6 +208,35 @@ The following sample demonstrates a holiday repeated three times using `count` a
 
 {% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/javascript/gantt-chart/calendar-recurrence" %}
 
+## Highlighting non-working time
+
+The Gantt Chart can visually distinguish non-working periods defined in project and task calendars. These periods are displayed as highlighted regions in the timeline, making it easier to identify holidays, weekends, and other non-working intervals that affect project scheduling.
+
+### Highlight project non-working time
+
+The [calendarSettings.projectCalendar](../api/gantt/calendarSettingsModel#projectcalendar) property defines the project working hours, holidays, and exceptions. To show these non-working periods in the timeline, set the [highlightProjectNonWorkingTime](../api/gantt#highlightprojectnonworkingtime) property to `true`.
+
+When `highlightProjectNonWorkingTime` is `true`, the Gantt Chart highlights the non-working periods that the project calendar defines across the timeline, including project holidays and weekends.
+
+### Highlight task non-working time
+
+Task-specific calendars can define working schedules that differ from the project calendar. To highlight non-working periods from task calendars, set the [highlightTaskNonWorkingTime](../api/gantt#highlighttasknonworkingtime) property to `true`.
+
+When enabled, tasks associated with a calendar through the [taskFields.calendarId](../api/gantt/taskFieldsModel#calendarid) mapping display the non-working intervals defined by their assigned task calendar. This allows users to easily identify schedule exceptions that apply to individual tasks. By default, task-level non-working time highlighting is disabled.
+
+The following sample shows both highlight settings. Two switches toggle [highlightProjectNonWorkingTime](../api/gantt#highlightprojectnonworkingtime) and [highlightTaskNonWorkingTime](../api/gantt#highlighttasknonworkingtime) at runtime:
+
+{% tabs %}
+{% highlight js tabtitle="index.js" %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/non-working-time-highlight/index.js %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/gantt-sdk/javascript/gantt-chart/non-working-time-highlight/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/javascript/gantt-chart/non-working-time-highlight" %}
+
 ## Calendar limitations
 
 - A task calendar cannot represent zero working weekdays with `workWeek: []`.
@@ -223,7 +252,7 @@ For example, a task with 32 hours of working duration is displayed as 4 days whe
 The following example demonstrates how changing `hoursPerDay` affects duration calculations.
 
 {% tabs %}
-{% highlight ts tabtitle="index.js" %}
+{% highlight js tabtitle="index.js" %}
 {% include code-snippet/gantt-sdk/javascript/gantt-chart/hoursperday/index.js %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
@@ -240,9 +269,9 @@ The following example demonstrates how changing `hoursPerDay` affects duration c
 Calendar settings directly affect how task duration is calculated and when tasks are scheduled. Changes recalculate task schedules, durations, dependencies, and chart rendering.
 
 - **Working hours**: Task durations are calculated using the configured working hours. Non-working hours are excluded from duration calculations.
-- **Holidays**: Tasks skip over holiday dates, extending the end date accordingly to maintain the required working duration
-- **Weekends**: By default, weekends are treated as non-working days when [includeWeekend](../api/gantt#includeweekend) is set to **false**
-- **Task dependencies**: Dependency calculations use the predecessor task's calendar to determine when the successor task can start
+- **Holidays**: Tasks skip over holiday dates, extending the end date accordingly to maintain the required working duration.
+- **Weekends**: By default, weekends are treated as non-working days when [includeWeekend](../api/gantt#includeweekend) is set to **false**.
+- **Task dependencies**: Dependency calculations use the predecessor task's calendar to determine when the successor task can start.
 - **Task calendars**: If no task calendar matches the task's `calendarId`, the project calendar's configured working days, working hours, holidays, and exceptions apply. If one matches, Gantt applies that task calendar to the task. Settings it does not define may come from task-calendar inheritance or project working-time fallback. Fixed project holidays and exceptions do not apply to that task; a recurring project holiday can apply only when no rule in its task-calendar chain covers the date.
 - **Duration calculations**: Changing `hoursPerDay` recalculates day-based duration values without changing the scheduled start and end dates.
 

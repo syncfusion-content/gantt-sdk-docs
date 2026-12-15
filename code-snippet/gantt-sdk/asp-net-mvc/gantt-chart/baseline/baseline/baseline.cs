@@ -34,7 +34,6 @@ public static List<GanttDataSource> ganttData()
             Duration = 4,
             Progress = 50,
             ParentID = 1,
-            Predecessor = "2FS",
             BaselineStartDate = new DateTime(2019, 4, 4),
             BaselineEndDate = new DateTime(2019, 4, 9),
             BaselineDuration = 5
@@ -107,6 +106,5 @@ public class GanttDataSource
     public int? Duration { get; set; }
     public int? Progress { get; set; }
     public int? ParentID { get; set; }
-    public string? Predecessor { get; set; }
     public List<int>? Resources { get; set; }
 }

@@ -5,8 +5,10 @@
     treeColumnIndex="1" projectStartDate="12/28/2025" projectEndDate="02/15/2026"
     toolbar="@(new List<string>() { "Add", "Edit", "Delete", "Update", "Cancel" })">
     <e-gantt-scurvesettings visible="true">
-        <e-scurvesettings-dataset field="Progress" color="#4CAF50"></e-scurvesettings-dataset>
-        <e-scurvesettings-dataset field="Duration" color="#2196F3"></e-scurvesettings-dataset>
+        <e-gantt-scurvedatas>
+            <e-gantt-scurvedata field="@Syncfusion.EJ2.Gantt.SCurveField.Progress" color="#4CAF50"></e-gantt-scurvedata>
+            <e-gantt-scurvedata field="@Syncfusion.EJ2.Gantt.SCurveField.Duration" color="#2196F3"></e-gantt-scurvedata>
+        </e-gantt-scurvedatas>
     </e-gantt-scurvesettings>
     <e-gantt-taskfields id="TaskId" name="TaskName" startDate="StartDate" duration="Duration"
         progress="Progress" parentId="ParentId">

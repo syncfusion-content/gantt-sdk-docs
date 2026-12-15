@@ -13,7 +13,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 # Stacked Header in Angular Gantt Chart
 
-The stacked header feature enables you to group multiple columns under a common parent header. It helps organize related task information into logical sections, making the Gantt TreeGrid easier to read and navigate, especially when displaying a large number of columns. Each stacked header can contain one or more child columns, allowing project data to be presented in a structured and intuitive manner.
+The stacked header feature enables multiple columns to be grouped under a common parent header. It helps organize related task information into logical sections, making the Gantt TreeGrid easier to read and navigate, especially when displaying a large number of columns. Each stacked header can contain one or more child columns, allowing project data to be presented in a structured and intuitive manner.
 
 ## Enabling stacked header
 
@@ -58,6 +58,6 @@ The following example demonstrates behavior of stacked header columns.
 
 ## Touch interaction
 
-On touch-enabled devices, stacked headers are displayed in the same grouped structure as desktop devices. Users can interact with the child columns through supported touch-based actions such as scrolling, resizing, and column menu operations when enabled.
+On touch-enabled devices, stacked headers are displayed in the same grouped structure as desktop devices. Child columns support touch-based actions such as scrolling, resizing, and column menu operations when enabled.
 
 For a comprehensive demonstration of column grouping and header customization, explore the interactive Gantt Chart samples.

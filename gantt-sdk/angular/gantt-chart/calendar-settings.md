@@ -214,6 +214,35 @@ The following sample demonstrates a holiday repeated three times using `count` a
 
 {% previewsample "https://help.syncfusion.com/samples/gantt-sdk/angular/gantt-chart/calendar-settings/calendar-recurrence" %}
 
+## Highlighting non-working time
+
+The Gantt Chart can visually distinguish non-working periods defined in project and task calendars. These periods are displayed as highlighted regions in the timeline, making it easier to identify holidays, weekends, and other non-working intervals that affect project scheduling.
+
+### Highlight project non-working time
+
+The [calendarSettings.projectCalendar](https://ej2.syncfusion.com/angular/documentation/api/gantt/calendarSettingsModel#projectcalendar) property defines the project working hours, holidays, and exceptions. To show these non-working periods in the timeline, set the [highlightProjectNonWorkingTime](https://ej2.syncfusion.com/angular/documentation/api/gantt#highlightprojectnonworkingtime) property to `true`.
+
+When `highlightProjectNonWorkingTime` is `true`, the Gantt Chart highlights the non-working periods that the project calendar defines across the timeline, including project holidays and weekends.
+
+### Highlight task non-working time
+
+Task-specific calendars can define working schedules that differ from the project calendar. To highlight non-working periods from task calendars, set the [highlightTaskNonWorkingTime](https://ej2.syncfusion.com/angular/documentation/api/gantt#highlighttasknonworkingtime) property to `true`.
+
+When enabled, tasks associated with a calendar through the [taskFields.calendarId](https://ej2.syncfusion.com/angular/documentation/api/gantt/taskFieldsModel#calendarid) mapping display the non-working intervals defined by their assigned task calendar. This allows users to easily identify schedule exceptions that apply to individual tasks. By default, task-level non-working time highlighting is disabled.
+
+The following sample shows both highlight settings. Two switches toggle [highlightProjectNonWorkingTime](https://ej2.syncfusion.com/angular/documentation/api/gantt#highlightprojectnonworkingtime) and [highlightTaskNonWorkingTime](https://ej2.syncfusion.com/angular/documentation/api/gantt#highlighttasknonworkingtime) at runtime:
+
+{% tabs %}
+{% highlight ts tabtitle="app.component.ts" %}
+{% include code-snippet/gantt-sdk/angular/gantt-chart/calendar-settings/non-working-time-highlight/src/app.component.ts %}
+{% endhighlight %}
+{% highlight ts tabtitle="main.ts" %}
+{% include code-snippet/gantt-sdk/angular/gantt-chart/calendar-settings/non-working-time-highlight/src/main.ts %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/samples/gantt-sdk/angular/gantt-chart/calendar-settings/non-working-time-highlight" %}
+
 ## Calendar limitations
 
 - A task calendar cannot represent zero working weekdays with `workWeek: []`.

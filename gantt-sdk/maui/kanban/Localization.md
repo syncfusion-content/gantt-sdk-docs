@@ -66,5 +66,5 @@ To localize the `Kanban` based on `CurrentUICulture` using `resource` files, fol
 
    ![shows-the-added-resource-file-name-value-pair-in-the-resource-designer-in-maui-kanban](Localization_images/shows-the-added-resource-file-name-value-pair-in-the-resource-designer-in-maui-Kanban.png)
 
-Here, you can see how localization was performed for the Items and Min.
+This example shows localization for the Items and Min properties.
    ![example-for-localization](Localization_images/example_for_localization.png)

@@ -101,6 +101,7 @@ export class AppModule { }
 - `DomVirtualizationService` - Dom virtualization with `enableDomVirtualization`
 
 **Export:**
+- `IcsExportService` - iCalendar export with `allowIcsExport`
 - `ExcelExportService` - Excel export with `allowExcelExport`
 - `PdfExportService` - PDF export with `allowPdfExport`
 
