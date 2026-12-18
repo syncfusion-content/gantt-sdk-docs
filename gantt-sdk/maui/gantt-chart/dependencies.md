@@ -272,9 +272,9 @@ gantt.AutoUpdatePredecessorOffset = false;
 
 Use the following methods to change the predecessors of a task. The task is identified by its id. The methods do nothing when the task id is unknown, when [AllowEditing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowEditing) is `false`, when a [TaskbarEditing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskbarEditing) handler cancels the change, or when the new predecessor text is not valid. A predecessor text is not valid when it is malformed, refers to an unknown task, is a duplicate, refers to the task itself, links a parent task, or creates a cycle.
 
-* [AddPredecessor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AddPredecessor) appends a predecessor to the existing ones.
-* [UpdatePredecessor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_UpdatePredecessor) replaces the predecessors of a task.
-* [RemovePredecessor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_RemovePredecessor) removes every predecessor of a task.
+* [AddPredecessor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AddPredecessor_) appends a predecessor to the existing ones.
+* [UpdatePredecessor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_UpdatePredecessor_) replaces the predecessors of a task.
+* [RemovePredecessor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_RemovePredecessor_) removes every predecessor of a task.
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}

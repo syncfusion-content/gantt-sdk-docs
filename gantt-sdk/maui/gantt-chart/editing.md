@@ -199,7 +199,7 @@ The dates and progress of the bound task object are updated when the interaction
 
 ## Adding a task
 
-When `AllowAdding` is `true`, use the [AddRecordAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AddRecordAsync) method to add a task. Pass the new task object, and optionally the index of a visible row and a [RowPosition](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowPosition.html) that says where to insert it relative to that row.
+When `AllowAdding` is `true`, use the [AddRecordAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AddRecordAsync_) method to add a task. Pass the new task object, and optionally the index of a visible row and a [RowPosition](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowPosition.html) that says where to insert it relative to that row.
 
 | RowPosition | Description |
 | --- | --- |
@@ -253,7 +253,7 @@ await gantt.OpenAddDialogAsync();
 
 ## Updating a task
 
-When `AllowEditing` is `true`, call [UpdateRecordByIDAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_UpdateRecordByIDAsync) with a task object that has the id of the task to update. The name, dates, milestone flag, progress and predecessors of that object replace the values of the stored task. To open the edit dialog for a task, call [OpenEditDialogAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_OpenEditDialogAsync) with the task id, or without an id to edit the selected task.
+When `AllowEditing` is `true`, call [UpdateRecordByIDAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_UpdateRecordByIDAsync_) with a task object that has the id of the task to update. The name, dates, milestone flag, progress and predecessors of that object replace the values of the stored task. To open the edit dialog for a task, call [OpenEditDialogAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_OpenEditDialogAsync_) with the task id, or without an id to edit the selected task.
 
 {% tabs %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
@@ -275,7 +275,7 @@ await gantt.OpenEditDialogAsync(3);
 
 ## Deleting a task
 
-When `AllowDeleting` is `true`, call [DeleteRecordAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_DeleteRecordAsync) with a task id to delete that task. Without an id, the selected tasks are deleted. Deleting a task also deletes its children and the predecessor links that point to it.
+When `AllowDeleting` is `true`, call [DeleteRecordAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_DeleteRecordAsync_) with a task id to delete that task. Without an id, the selected tasks are deleted. Deleting a task also deletes its children and the predecessor links that point to it.
 
 {% tabs %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
@@ -348,7 +348,7 @@ gantt.Toolbar = new ObservableCollection<object>
 
 ![MAUI Gantt toolbar](images/maui-gantt-toolbar.gif)
 
-To disable built-in toolbar items without removing them, call [EnableItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnableItems) with the [GanttToolbarItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html) values. A disabled item stays visible but cannot be tapped.
+To disable built-in toolbar items without removing them, call [EnableItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnableItems_) with the [GanttToolbarItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html) values. A disabled item stays visible but cannot be tapped.
 
 {% tabs %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}

@@ -1086,7 +1086,7 @@ private void OnRowDropped(object? sender, RowDroppedEventArgs e)
 
 ### SplitterCreated
 
-Occurs once after the splitter is created, after the Loading event.
+Occurs once after the splitter is created, after the [Loading](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Loading) event.
 
 **Event arguments**
 
