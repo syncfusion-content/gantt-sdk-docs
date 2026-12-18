@@ -330,7 +330,8 @@ Set `Format` on `<GanttAggregateColumn>` to apply a standard or custom .NET form
 
 ## Limitations
 
-> With paging enabled through `SfDataManager`, footer aggregates are calculated for the current page by default. Configure a compatible adaptor to calculate aggregates across the full data source.
+ - With paging enabled through `SfDataManager`, footer aggregates are calculated for the current page by default. Configure a compatible adaptor to calculate aggregates across the full data source.
+ - PDF export is not supported for custom aggregate columns.
 
 ## See also
 
