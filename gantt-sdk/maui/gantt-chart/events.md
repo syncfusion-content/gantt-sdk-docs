@@ -798,7 +798,7 @@ private void OnDialogClosing(object? sender, GanttDialogCloseEventArgs e)
 
 ## Toolbar events
 
-### OnToolbarClick
+### ToolbarClicked
 
 [ToolbarClicked](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_ToolbarClicked) event occurs when a custom toolbar item is tapped. The built-in items, such as Add and Delete, run their own action and do not raise this event.
 
