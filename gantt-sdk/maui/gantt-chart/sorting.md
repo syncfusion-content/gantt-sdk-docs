@@ -257,5 +257,5 @@ gantt.SortSettings.AllowUnSort = true;
 
 ## See also
 
-* `Columns`
-* `Row Drag and Drop`
+* [Columns](/gantt-sdk/maui/gantt-chart/columns)
+* [Row Drag and Drop](/gantt-sdk/maui/gantt-chart/row-drag-and-drop)
