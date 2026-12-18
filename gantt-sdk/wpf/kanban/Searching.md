@@ -14,9 +14,9 @@ The WPF Kanban Board control supports searching, which helps you quickly find th
 
 Searching is configured using the following properties and method:
 
-* [`SearchText`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchText) - Used to specify the text to search in the cards. The default value is `string.Empty`, in which case all the cards are displayed.
-* [`SearchFields`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchFields) - Used to specify the card fields that take part in the search. The default value is a collection that contains `Title` and `Description`.
-* [`ClearSearch`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_ClearSearch) - Used to clear the search text and display all the cards again.
+* [SearchText](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchText) - Used to specify the text to search in the cards. The default value is `string.Empty`, in which case all the cards are displayed.
+* [SearchFields](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchFields) - Used to specify the card fields that take part in the search. The default value is a collection that contains `Title` and `Description`.
+* [ClearSearch](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_ClearSearch) - Used to clear the search text and display all the cards again.
 
 ## Prerequisites
 
@@ -24,9 +24,9 @@ Before using searching, create a Kanban Board with the columns and the data sour
 
 ## Enable searching
 
-To search the cards, assign the text to the [`SearchText`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchText) property. The cards are filtered each time the value changes.
+To search the cards, assign the text to the [SearchText](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchText) property. The cards are filtered each time the value changes.
 
-The [`SearchText`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchText) property is used to specify the search value.
+The [SearchText](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchText) property is used to specify the search value.
 
 {% tabs %}
 {% highlight XAML hl_lines="12 15" %}
@@ -99,7 +99,7 @@ The search can be performed, updated, and cleared from code at any time.
 
 ### Perform a search
 
-Assign a value to the [`SearchText`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchText) property to display only the cards that contain the text.
+Assign a value to the [SearchText](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchText) property to display only the cards that contain the text.
 
 {% tabs %}
 {% highlight C# hl_lines="2" %}
@@ -112,7 +112,7 @@ this.kanban.SearchText = "bug";
 
 ### Update the search text
 
-Assign a new value to the [`SearchText`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchText) property to refresh the search result. The cards are filtered again with the new text.
+Assign a new value to the [SearchText](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchText) property to refresh the search result. The cards are filtered again with the new text.
 
 {% tabs %}
 {% highlight C# hl_lines="2" %}
@@ -125,7 +125,7 @@ this.kanban.SearchText = "payment";
 
 ### Clear the search
 
-The [`ClearSearch`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_ClearSearch) method is used to clear the search text. It resets the [`SearchText`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchText) property to `string.Empty` and displays all the cards again. Assigning `string.Empty` to the [`SearchText`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchText) property gives the same result.
+The [ClearSearch](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_ClearSearch) method is used to clear the search text. It resets the [SearchText](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchText) property to `string.Empty` and displays all the cards again. Assigning `string.Empty` to the [SearchText](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchText) property gives the same result.
 
 {% tabs %}
 {% highlight C# hl_lines="2" %}
@@ -138,9 +138,9 @@ this.kanban.ClearSearch();
 
 ## Customize the search fields
 
-By default, the search is performed on the `Title` and `Description` fields. To search on other fields, such as `Assignee` or `Tags`, assign the field names to the [`SearchFields`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchFields) property. The field names must match the property names of the data model in the [ItemsSource](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_ItemsSource), and they are read from both the [KanbanModel](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.KanbanModel.html) and custom data models.
+By default, the search is performed on the `Title` and `Description` fields. To search on other fields, such as `Assignee` or `Tags`, assign the field names to the [SearchFields](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchFields) property. The field names must match the property names of the data model in the [ItemsSource](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_ItemsSource), and they are read from both the [KanbanModel](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.KanbanModel.html) and custom data models.
 
-The [`SearchFields`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchFields) property is used to specify the fields that take part in the search.
+The [SearchFields](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchFields) property is used to specify the fields that take part in the search.
 
 {% tabs %}
 {% highlight C# hl_lines="2 3" %}
@@ -152,11 +152,11 @@ this.kanban.SearchText = "nancy";
 {% endhighlight %}
 {% endtabs %}
 
-N> A card is displayed when any one of the specified fields contains the search text. When the [`SearchFields`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchFields) collection is empty, no card matches an active search.
+N> A card is displayed when any one of the specified fields contains the search text. When the [SearchFields](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchFields) collection is empty, no card matches an active search.
 
 ## Bind the search text with a view model
 
-The [`SearchText`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchText) property is a dependency property, so it can be bound to a property of the view model to follow the MVVM pattern.
+The [SearchText](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchText) property is a dependency property, so it can be bound to a property of the view model to follow the MVVM pattern.
 
 {% tabs %}
 {% highlight XAML hl_lines="2" %}
@@ -202,6 +202,6 @@ public class SearchViewModel : ViewModel, INotifyPropertyChanged
 * **Case sensitivity** - The search is not case-sensitive. The text `BUG` matches `bug` and `Bug`.
 * **Partial match** - A card matches when a search field contains the search text anywhere in its value. The text `pay` matches `Payment API`.
 * **Column behavior** - The matching cards stay in their original columns. Columns that do not contain a matching card are displayed without cards. The columns, swimlanes, and the [ItemsSource](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_ItemsSource) are not changed.
-* **Card behavior** - A card is displayed when any field in [`SearchFields`](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchFields) contains the text. For fields that hold a collection of strings, such as `Tags`, the card matches when any entry contains the text. Fields that do not exist in the data model are ignored.
+* **Card behavior** - A card is displayed when any field in [SearchFields](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchFields) contains the text. For fields that hold a collection of strings, such as `Tags`, the card matches when any entry contains the text. Fields that do not exist in the data model are ignored.
 * **Drag and drop** - A card that is moved to another column using drag and drop remains visible while the search is active.
 * **Combining with filters** - When both the search and the [filters](/gantt-sdk/wpf/kanban/filtering) are active, a card must satisfy both of them to be displayed. Clearing the search does not clear the filters.
