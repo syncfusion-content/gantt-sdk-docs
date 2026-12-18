@@ -14,7 +14,7 @@ The WPF Kanban Board control supports layout virtualization to improve scrolling
 
 Layout virtualization is enabled using the following property:
 
-* `EnableVirtualization` - Used to enable or disable layout virtualization in the Kanban Board. The default value is `false`, in which case all the cards are laid out as usual.
+* [EnableVirtualization](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_EnableVirtualization) - Used to enable or disable layout virtualization in the Kanban Board. The default value is `false`, in which case all the cards are laid out as usual.
 
 
 ## Prerequisites
@@ -23,9 +23,9 @@ Before using virtualization, create a Kanban Board with the columns and the data
 
 ## Enable virtualization
 
-To enable layout virtualization, set the `EnableVirtualization` property to `true`. The property can also be changed at runtime, and the columns switch between the virtualized and the regular layout automatically.
+To enable layout virtualization, set the [EnableVirtualization](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_EnableVirtualization) property to `true`. The property can also be changed at runtime, and the columns switch between the virtualized and the regular layout automatically.
 
-The `EnableVirtualization` property is used to enable or disable layout virtualization.
+The [EnableVirtualization](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_EnableVirtualization) property is used to enable or disable layout virtualization.
 
 
 {% tabs %}
@@ -113,8 +113,8 @@ Layout virtualization works with the following features, and their behavior is t
 
 Layout virtualization is not applied in the following scenarios.
 
-* When [swimlanes](/gantt-sdk/wpf/kanban/swimlane) are configured in the control. The cards are laid out as usual even if `EnableVirtualization` is `true`.
-* When the `EnableVirtualization` property is `false`, which is the default value.
+* When [swimlanes](/gantt-sdk/wpf/kanban/swimlane) are configured in the control. The cards are laid out as usual even if [EnableVirtualization](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_EnableVirtualization) is `true`.
+* When the [EnableVirtualization](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_EnableVirtualization) property is `false`, which is the default value.
 
 ## Performance guidelines
 
