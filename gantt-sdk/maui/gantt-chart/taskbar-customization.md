@@ -134,7 +134,7 @@ new GanttTask
 {% endhighlight %}
 {% endtabs %}
 
-To convert an existing task into a milestone with zero duration at run time, call [ConvertToMilestone](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ConvertToMilestone) with the task id. It does nothing for an unknown id or for a parent task.
+To convert an existing task into a milestone with zero duration at run time, call [ConvertToMilestone](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ConvertToMilestone_) with the task id. It does nothing for an unknown id or for a parent task.
 
 {% tabs %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
