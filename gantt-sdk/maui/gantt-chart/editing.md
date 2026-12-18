@@ -358,7 +358,7 @@ gantt.EnableItems(new List<GanttToolbarItems> { GanttToolbarItems.Delete }, fals
 {% endhighlight %}
 {% endtabs %}
 
-N> A `Syncfusion.Maui.Toolbar.SfToolbarItem` added to the `Toolbar` collection is always treated as a custom item. Tapping it raises the [OnToolbarClick](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_OnToolbarClick) event. Built-in commands run their action and do not raise this event.
+N> A `Syncfusion.Maui.Toolbar.SfToolbarItem` added to the `Toolbar` collection is always treated as a custom item. Tapping it raises the [ToolbarClicked](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_ToolbarClicked) event. Built-in commands run their action and do not raise this event.
 
 ## Editing events
 
@@ -366,17 +366,17 @@ The editing events belong to the [GanttEvents](https://help.syncfusion.com/cr/ma
 
 ### TaskbarEditing
 
-The [TaskbarEditing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskbarEditing) event is raised before a task bar interaction (drag, resize or progress change) starts, and before an update through `UpdateRecordByIDAsync`. The [TaskbarEditingEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskbarEditingEventArgs.html) provides:
+The `TaskbarEditing` event is raised before a task bar interaction (drag, resize or progress change) starts, and before an update through `UpdateRecordByIDAsync`. The [TaskbarEditingEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskbarEditingEventArgs.html) provides:
 
 * `Data` - the bound task object that is being edited.
 * `Action` - the interaction: `ParentDrag`, `ChildDrag`, `MilestoneDrag`, `LeftResizing`, `RightResizing` or `ProgressResizing`.
-* `EnablePredecessorValidation` - whether the dates are validated and updated from the predecessors. The default value is `true`.
+* [EnablePredecessorValidation](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnablePredecessorValidation) - whether the dates are validated and updated from the predecessors. The default value is `true`.
 * `EnablePredecessorOffsetValidation` - restricts dragging a task bar beyond the date allowed by its predecessor.
 * `Cancel` - set to `true` to stop the edit and keep the data unchanged.
 
 ### TaskbarEdited
 
-The [TaskbarEdited](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskbarEdited) event is raised after the edit is committed to the data source. The [TaskbarEditedEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskbarEditedEventArgs.html) provides `Data` (the task after the edit), `PreviousData` (a snapshot taken before the edit), `Action`, `ColumnName` (the edited column, when applicable) and `RecordIndex` (the index of the edited record, or -1 when unknown).
+The `TaskbarEdited` event is raised after the edit is committed to the data source. The [TaskbarEditedEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskbarEditedEventArgs.html) provides `Data` (the task after the edit), `PreviousData` (a snapshot taken before the edit), `Action`, `ColumnName` (the edited column, when applicable) and `RecordIndex` (the index of the edited record, or -1 when unknown).
 
 ### CellEditing and EndEdit
 
@@ -420,5 +420,5 @@ The dialog events [DialogOpening](https://help.syncfusion.com/cr/maui/Syncfusion
 
 ## See Also
 
-* `Dependencies` explains how editing a task bar updates its predecessors.
-* `Selection` explains how to select the task to edit.
+* [Dependencies](/gantt-sdk/maui/gantt-chart/dependencies) explains how editing a task bar updates its predecessors.
+* [Selection](/gantt-sdk/maui/gantt-chart/selection) explains how to select the task to edit.
