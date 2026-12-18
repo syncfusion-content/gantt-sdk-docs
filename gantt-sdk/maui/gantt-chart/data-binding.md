@@ -269,5 +269,5 @@ await gantt.RefreshAsync();
 
 ## See Also
 
-* `Task Mapping` explains how to map custom property names to Gantt task fields.
-* `Editing` explains how to add, update and delete tasks.
+* [Task Mapping](/gantt-sdk/maui/gantt-chart/task-mapping) explains how to map custom property names to Gantt task fields.
+* [Editing](/gantt-sdk/maui/gantt-chart/editing) explains how to add, update and delete tasks.

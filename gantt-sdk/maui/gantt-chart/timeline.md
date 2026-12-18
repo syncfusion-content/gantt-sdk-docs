@@ -172,7 +172,7 @@ gantt.ScrollToTaskbarOnClick = true;
 
 ## Timeline appearance
 
-The following properties of [GanttTimelineSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html) change how the timeline looks.
+The following properties of `GanttTimelineSettings` change how the timeline looks.
 
 | Property | Description |
 | --- | --- |
@@ -337,5 +337,5 @@ gantt.EnableTimelineVirtualization = true;
 
 ## See also
 
-* `Scheduling`
-* `Task Mapping`
+* [Scheduling](/gantt-sdk/maui/gantt-chart/scheduling)
+* [Task Mapping](/gantt-sdk/maui/gantt-chart/task-mapping)

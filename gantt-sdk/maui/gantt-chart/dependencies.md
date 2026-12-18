@@ -16,7 +16,7 @@ The samples on this page use the `GanttTask` and `GanttViewModel` classes create
 
 ## Defining predecessors
 
-Map the property that holds the predecessors of a task to the [Dependency](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Dependency) field of `GanttTaskFields`. The property is a string that contains the ids of the predecessor tasks.
+Map the property that holds the predecessors of a task to the [Dependency](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Dependency) field of [GanttTaskFields](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html). The property is a string that contains the ids of the predecessor tasks.
 
 ### Steps
 
@@ -270,7 +270,7 @@ gantt.AutoUpdatePredecessorOffset = false;
 
 ## Changing predecessors from code
 
-Use the following methods to change the predecessors of a task. The task is identified by its id. The methods do nothing when the task id is unknown, when [AllowEditing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowEditing) is `false`, when a `TaskbarEditing` handler cancels the change, or when the new predecessor text is not valid. A predecessor text is not valid when it is malformed, refers to an unknown task, is a duplicate, refers to the task itself, links a parent task, or creates a cycle.
+Use the following methods to change the predecessors of a task. The task is identified by its id. The methods do nothing when the task id is unknown, when [AllowEditing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEditSettings.html#Syncfusion_Maui_Gantt_GanttEditSettings_AllowEditing) is `false`, when a [TaskbarEditing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskbarEditing) handler cancels the change, or when the new predecessor text is not valid. A predecessor text is not valid when it is malformed, refers to an unknown task, is a duplicate, refers to the task itself, links a parent task, or creates a cycle.
 
 * [AddPredecessor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AddPredecessor) appends a predecessor to the existing ones.
 * [UpdatePredecessor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_UpdatePredecessor) replaces the predecessors of a task.
@@ -305,12 +305,12 @@ gantt.RemovePredecessor(4);
 
 ## Dependency events
 
-The `TaskConnectorChanging` and `TaskConnectorChanged` events indicate when the predecessors of a task change through an edit. Use `TaskConnectorChanging` to reject a change by setting `Cancel` to `true`.
+The [TaskConnectorChanging](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskConnectorChanging) and [TaskConnectorChanged](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskConnectorChanged) events indicate when the predecessors of a task change through an edit. Use `TaskConnectorChanging` to reject a change by setting `Cancel` to `true`.
 
 | Event | Argument type | Properties |
 | --- | --- | --- |
-| [TaskConnectorChanging](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskConnectorChanging) | [TaskConnectorChangeEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskConnectorChangeEventArgs.html) | <code>IsStartPredecessor</code>, <code>PredecessorData</code>, <code>SuccessorData</code>, <code>Cancel</code> |
-| [TaskConnectorChanged](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskConnectorChanged) | [TaskConnectorChangedEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskConnectorChangedEventArgs.html) | <code>IsStartPredecessor</code>, <code>IsStartSuccessor</code>, <code>PredecessorData</code>, <code>SuccessorData</code> |
+| `TaskConnectorChanging` | [TaskConnectorChangeEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskConnectorChangeEventArgs.html) | <code>IsStartPredecessor</code>, <code>PredecessorData</code>, <code>SuccessorData</code>, <code>Cancel</code> |
+| `TaskConnectorChanged` | [TaskConnectorChangedEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskConnectorChangedEventArgs.html) | <code>IsStartPredecessor</code>, <code>IsStartSuccessor</code>, <code>PredecessorData</code>, <code>SuccessorData</code> |
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -348,6 +348,6 @@ private void OnTaskConnectorChanged(object? sender, TaskConnectorChangedEventArg
 
 ## See also
 
-* `Task Mapping`
-* `Scheduling`
-* `Events`
+* [Task Mapping](/gantt-sdk/maui/gantt-chart/task-mapping)
+* [Scheduling](/gantt-sdk/maui/gantt-chart/scheduling)
+* [Events](/gantt-sdk/maui/gantt-chart/events)

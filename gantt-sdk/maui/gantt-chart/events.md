@@ -475,7 +475,7 @@ Occurs before a task bar is dragged, resized or its progress is changed, and bef
 
 **Event arguments**
 
-The event provides the following data in `TaskbarEditingEventArgs`.
+The event provides the following data in [TaskbarEditingEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskbarEditingEventArgs.html).
 
 | Property | Description |
 | --- | --- |
@@ -523,7 +523,7 @@ Occurs after a task bar edit is committed to the data source.
 
 **Event arguments**
 
-The event provides the following data in `TaskbarEditedEventArgs`.
+The event provides the following data in [TaskbarEditedEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskbarEditedEventArgs.html).
 
 | Property | Description |
 | --- | --- |
@@ -667,7 +667,7 @@ Occurs before the add or edit dialog opens.
 
 **Event arguments**
 
-The event provides the following data in `GanttDialogOpenEventArgs`.
+The event provides the following data in [GanttDialogOpenEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDialogOpenEventArgs.html).
 
 | Property | Description |
 | --- | --- |
@@ -713,7 +713,7 @@ Occurs after the add or edit dialog has opened.
 
 **Event arguments**
 
-The event provides the following data in `GanttDialogOpenedEventArgs`.
+The event provides the following data in [GanttDialogOpenedEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDialogOpenedEventArgs.html).
 
 | Property | Description |
 | --- | --- |
@@ -755,7 +755,7 @@ Occurs before the add or edit dialog closes.
 
 **Event arguments**
 
-The event provides the following data in `GanttDialogCloseEventArgs`.
+The event provides the following data in [GanttDialogCloseEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDialogCloseEventArgs.html).
 
 | Property | Description |
 | --- | --- |
@@ -813,7 +813,7 @@ The event provides the following data in `ToolbarTappedEventArgs`.
 
 **Usage**
 
-Use it to run a custom command from an `SfToolbarItem` in the `Toolbar` collection.
+Use it to run a custom command from an `SfToolbarItem` in the [Toolbar](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_Toolbar) collection.
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -849,7 +849,7 @@ Occurs before a change of the predecessors of a task is committed.
 
 **Event arguments**
 
-The event provides the following data in `TaskConnectorChangeEventArgs`.
+The event provides the following data in [TaskConnectorChangeEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskConnectorChangeEventArgs.html).
 
 | Property | Description |
 | --- | --- |
@@ -896,7 +896,7 @@ Occurs after a change of the predecessors of a task is committed.
 
 **Event arguments**
 
-The event provides the following data in `TaskConnectorChangedEventArgs`.
+The event provides the following data in [TaskConnectorChangedEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskConnectorChangedEventArgs.html).
 
 | Property | Description |
 | --- | --- |
@@ -946,7 +946,7 @@ Occurs before a row drag begins.
 
 **Event arguments**
 
-The event provides the following data in `RowDragStartingEventArgs`.
+The event provides the following data in [RowDragStartingEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDragStartingEventArgs.html).
 
 | Property | Description |
 | --- | --- |
@@ -991,7 +991,7 @@ Occurs before a drop is committed.
 
 **Event arguments**
 
-The event provides the following data in `RowDroppingEventArgs`.
+The event provides the following data in [RowDroppingEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDroppingEventArgs.html).
 
 | Property | Description |
 | --- | --- |
@@ -1040,7 +1040,7 @@ Occurs after the hierarchy, the grid and the chart are synchronized.
 
 **Event arguments**
 
-The event provides the following data in `RowDroppedEventArgs`.
+The event provides the following data in [RowDroppedEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDroppedEventArgs.html).
 
 | Property | Description |
 | --- | --- |
@@ -1249,6 +1249,6 @@ private void OnSplitterResized(object? sender, GridSplitterResizeEndedEventArgs 
 
 ## See also
 
-* `Properties`
-* `Selection`
-* `Editing`
+* [Properties](/gantt-sdk/maui/gantt-chart/properties)
+* [Selection](/gantt-sdk/maui/gantt-chart/selection)
+* [Editing](/gantt-sdk/maui/gantt-chart/editing)

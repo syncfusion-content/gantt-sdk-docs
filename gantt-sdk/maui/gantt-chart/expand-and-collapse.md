@@ -170,5 +170,5 @@ private void OnExpanded(object? sender, TreeGridNodeExpandedEventArgs e)
 
 ## See also
 
-* `Data Binding`
-* `Events`
+* [Data Binding](/gantt-sdk/maui/gantt-chart/data-binding)
+* [Events](/gantt-sdk/maui/gantt-chart/events)

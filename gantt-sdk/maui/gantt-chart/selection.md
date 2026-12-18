@@ -34,7 +34,7 @@ gantt.AllowSelection = false;
 
 ## Single selection
 
-Set the [SelectionMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSelectionSettings.html#Syncfusion_Maui_Gantt_GanttSelectionSettings_SelectionMode) property of `GanttSelectionSettings` to `Single` to allow one task to be selected at a time. Selecting another task clears the previous selection. This is the default value.
+Set the [SelectionMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSelectionSettings.html#Syncfusion_Maui_Gantt_GanttSelectionSettings_SelectionMode) property of [GanttSelectionSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttSelectionSettings.html) to `Single` to allow one task to be selected at a time. Selecting another task clears the previous selection. This is the default value.
 
 ### Steps
 
@@ -354,5 +354,5 @@ N> The items in `AddedRows` and `RemovedRows` are the task objects bound to the 
 
 ## See Also
 
-* `Editing` explains how to edit the selected task.
-* `Events` lists all the events of the Gantt control.
+* [Editing](/gantt-sdk/maui/gantt-chart/editing) explains how to edit the selected task.
+* [Events](/gantt-sdk/maui/gantt-chart/events) lists all the events of the Gantt control.
