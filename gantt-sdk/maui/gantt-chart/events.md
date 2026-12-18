@@ -821,7 +821,7 @@ Use it to run a custom command from an `SfToolbarItem` in the [Toolbar](https://
 <gantt:SfGantt x:Name="gantt"
                DataSource="{Binding Tasks}">
     <gantt:SfGantt.GanttEvents>
-        <gantt:GanttEvents OnToolbarClick="OnOnToolbarClick" />
+        <gantt:GanttEvents ToolbarClicked="OnToolbarClicked" />
     </gantt:SfGantt.GanttEvents>
 </gantt:SfGantt>
 
@@ -829,9 +829,9 @@ Use it to run a custom command from an `SfToolbarItem` in the [Toolbar](https://
 {% endhighlight %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
 
-gantt.GanttEvents.OnToolbarClick += OnOnToolbarClick;
+gantt.GanttEvents.ToolbarClicked += OnToolbarClicked;
 
-private void OnOnToolbarClick(object? sender, ToolbarTappedEventArgs e)
+private void OnToolbarClicked(object? sender, ToolbarTappedEventArgs e)
 {
     System.Diagnostics.Debug.WriteLine(e.NewToolbarItem?.Name);
 }
