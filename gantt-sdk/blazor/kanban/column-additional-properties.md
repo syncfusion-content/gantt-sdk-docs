@@ -15,7 +15,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 Kanban columns can be configured individually to control card operations, scrolling, dimensions, and appearance. Use the following `KanbanColumn` properties to tailor each column to its role in the workflow.
 
-### AllowColumnScroll
+## AllowColumnScroll
 
 Column scrolling lets users navigate cards inside a column when they extend beyond its visible area. Set `AllowColumnScroll` to `true` on `SfKanban` to enable scrolling.
 
@@ -33,7 +33,7 @@ Column scrolling lets users navigate cards inside a column when they extend beyo
 
 N> The `AllowColumnScroll` property is not supported when swimlane is enabled.
 
-### AllowEditing
+## AllowEditing
 
 The Syncfusion Blazor Kanban allows card editing to be enabled or disabled for each column. Set `AllowEditing` to `true` to allow editing or `false` to prevent it; this setting is independent of drag-and-drop behavior.
 
@@ -41,7 +41,7 @@ The Syncfusion Blazor Kanban allows card editing to be enabled or disabled for e
 <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" AllowEditing="false"></KanbanColumn>
 ```
 
-### AllowDeleting
+## AllowDeleting
 
 The Syncfusion Blazor Kanban allows card deletion to be enabled or disabled for each column. Set `AllowDeleting` to `true` to allow deletion or `false` to prevent it.
 
@@ -49,7 +49,7 @@ The Syncfusion Blazor Kanban allows card deletion to be enabled or disabled for 
 <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" AllowDeleting="false"></KanbanColumn>
 ```
 
-### ReadOnly
+## ReadOnly
 
 A read-only column is useful when cards should remain visible but must not be modified through Kanban interactions. When a column is marked as read-only, users cannot edit its cards and cannot drag cards into or out of the column.
 
@@ -59,7 +59,7 @@ To make a column read-only, set the `ReadOnly` property to `true` on the corresp
 <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" ReadOnly="true"></KanbanColumn>
 ```
 
-### Width
+## Width
 
 The column width feature allows you to control how much horizontal space each column occupies in the Kanban board. This helps accommodate different amounts of content and create a layout that fits your application's requirements.
 
@@ -69,7 +69,7 @@ To set the width of an individual column, use the `Width` property on the corres
 <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" Width="250px"></KanbanColumn>
 ```
 
-### MinWidth
+## MinWidth
 
 The minimum column width feature ensures that a column remains usable and readable when the Kanban board is resized. It prevents a column from shrinking below a specified width, helping maintain the visibility of its content and controls.
 
@@ -79,7 +79,7 @@ To set a minimum width for a column, use the `MinWidth` property on the correspo
 <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" MinWidth="150px"></KanbanColumn>
 ```
 
-### MaxWidth
+## MaxWidth
 
 The maximum column width feature helps maintain a balanced board layout by preventing columns from expanding beyond a specified width. This is useful when column content varies in size and you want to ensure columns do not occupy excessive horizontal space.
 
@@ -89,7 +89,7 @@ To limit how wide a column can become, use the `MaxWidth` property on the corres
 <KanbanColumn HeaderText="Open" KeyField="@(new List<string>() { "Open" })" MaxWidth="400px"></KanbanColumn>
 ```
 
-### AutoFit
+## AutoFit
 
 The auto-fit feature automatically adjusts a column's width based on its content, helping ensure that card information is displayed without unnecessary truncation. When auto-fit is enabled, the column size is determined by its content rather than a fixed width setting.
 
@@ -100,7 +100,7 @@ To automatically size a column according to its content, set the `AutoFit` prope
 ```
 N> `AutoFit` takes precedence over `Width`.
 
-### CssClass
+## CssClass
 
 The custom CSS class feature allows you to apply your own styles to individual Kanban columns. This enables you to customize the appearance of specific columns, such as changing colors, borders, spacing, or other visual elements to match your application's design requirements.
 
@@ -116,7 +116,7 @@ To apply custom styles to a column, use the `CssClass` property on the correspon
 </style>
 ```
 
-### ClipMode
+## ClipMode
 
 The clip mode feature controls how column content is displayed when it exceeds the available space. Depending on the selected mode, the content can be truncated, displayed with an ellipsis, or shown with an ellipsis and a tooltip containing the full text.
 

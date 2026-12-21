@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Column Resizing in Blazor Kanban | Syncfusion
-description: Learn how to enable and configure column resizing in Syncfusion Blazor Kanban.
+description: Learn how to enable column resizing in Syncfusion Blazor Kanban, control resizing for individual columns, and respond to resizing events.
 keywords: blazor kanban column resizing, syncfusion kanban, resize columns
 canonical: https://help.syncfusion.com/gantt-sdk/blazor/kanban/column-resizing
 platform: gantt-sdk
@@ -29,7 +29,7 @@ To enable column resizing, set the `AllowResizing` property to `true` on the `Sf
 </SfKanban>
 ```
 
-### Column resizing events
+## Column resizing events
 
 Use the `Resizing` and `Resized` events to respond before and after a column resize:
 
