@@ -161,7 +161,7 @@ public class ProjectViewModel
 
 ## Mapping the duration
 
-Map [Duration](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Duration) when the data source stores the length of a task instead of its end date. The duration is measured in days, and fractions are allowed. When a task has a start date and a duration, the Gantt calculates the end date. By default, the [AutoCalculateDateScheduling](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoCalculateDateScheduling) property is `true`, so the missing value among the start date, end date and duration is calculated from the other two.
+Map `Duration` when the data source stores the length of a task instead of its end date. The duration is measured in days, and fractions are allowed. When a task has a start date and a duration, the Gantt calculates the end date. By default, the [AutoCalculateDateScheduling](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AutoCalculateDateScheduling) property is `true`, so the missing value among the start date, end date and duration is calculated from the other two.
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -211,5 +211,5 @@ gantt.GanttTaskFields.Name = "Title";
 
 ## See Also
 
-* `Data Binding` explains hierarchical, flat and observable bindings.
-* `Taskbar Customization` explains milestones, labels and baselines.
+* [Data Binding](/gantt-sdk/maui/gantt-chart/data-binding) explains hierarchical, flat and observable bindings.
+* [Taskbar Customization](/gantt-sdk/maui/gantt-chart/taskbar-customization) explains milestones, labels and baselines.
