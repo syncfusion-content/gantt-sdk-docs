@@ -14,9 +14,9 @@ The WinUI Kanban Board control supports filtering, which displays only the cards
 
 Filtering is configured using the following members:
 
-* `Filters` - A collection of `KanbanFilterCriteria` that holds the active filter conditions. The default value is an empty collection, in which case all the cards are displayed.
-* `KanbanFilterCriteria` - Defines a single filter condition using the `Field`, `Value`, and `Match` properties.
-* `ClearFilters` - Used to remove all the filter conditions and display all the cards again.
+* [Filters](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_Filters) - A collection of [KanbanFilterCriteria](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterCriteria.html) that holds the active filter conditions. The default value is an empty collection, in which case all the cards are displayed.
+* [KanbanFilterCriteria](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterCriteria.html) - Defines a single filter condition using the [Field](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterCriteria.html#Syncfusion_UI_Xaml_Kanban_KanbanFilterCriteria_Field), [Value](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterCriteria.html#Syncfusion_UI_Xaml_Kanban_KanbanFilterCriteria_Value), and [Match](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterCriteria.html#Syncfusion_UI_Xaml_Kanban_KanbanFilterCriteria_Match) properties.
+* [ClearFilters](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_ClearFilters) - Used to remove all the filter conditions and display all the cards again.
 
 ## Prerequisites
 
@@ -24,15 +24,15 @@ Before using filtering, create a Kanban Board with the columns and the data sour
 
 ## Apply filter
 
-To filter the cards, add a `KanbanFilterCriteria` to the `Filters` collection. The `Filters` collection is read-only, so add the conditions to the existing collection instead of assigning a new collection. The cards are updated each time the collection changes.
+To filter the cards, add a [KanbanFilterCriteria](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterCriteria.html) to the [Filters](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_Filters) collection. The [Filters](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_Filters) collection is read-only, so add the conditions to the existing collection instead of assigning a new collection. The cards are updated each time the collection changes.
 
-The `KanbanFilterCriteria` class has the following properties:
+The [KanbanFilterCriteria](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterCriteria.html) class has the following properties:
 
-* `Field` - Name of the card field to filter on. The name must match a property of the data model in the [ItemsSource](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_ItemsSource), such as `Assignee` or `Tags`. The default value is `string.Empty`.
-* `Value` - Value to compare with the field value of the card. The default value is `null`.
-* `Match` - Specifies how the value is compared. The default value is `KanbanFilterMatch.Equals`.
-   * `Equals` - The field value must be equal to the `Value`. The comparison is case-sensitive.
-   * `Contains` - The field value must contain the `Value`. The comparison is not case-sensitive. For a field that holds a collection of strings, such as `Tags`, any entry that contains the `Value` is a match.
+* [Field](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterCriteria.html#Syncfusion_UI_Xaml_Kanban_KanbanFilterCriteria_Field) - Name of the card field to filter on. The name must match a property of the data model in the [ItemsSource](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_ItemsSource), such as `Assignee` or `Tags`. The default value is `string.Empty`.
+* [Value](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterCriteria.html#Syncfusion_UI_Xaml_Kanban_KanbanFilterCriteria_Value) - Value to compare with the field value of the card. The default value is `null`.
+* [Match](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterCriteria.html#Syncfusion_UI_Xaml_Kanban_KanbanFilterCriteria_Match) - Specifies how the value is compared. The default value is [KanbanFilterMatch.Equals](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterMatch.html#fields).
+   * [Equals](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterMatch.html#fields) - The field value must be equal to the [Value](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterCriteria.html#Syncfusion_UI_Xaml_Kanban_KanbanFilterCriteria_Value). The comparison is case-sensitive.
+   * [Contains](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterMatch.html#fields) - The field value must contain the [Value](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterCriteria.html#Syncfusion_UI_Xaml_Kanban_KanbanFilterCriteria_Value). The comparison is not case-sensitive. For a field that holds a collection of strings, such as `Tags`, any entry that contains the [Value](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterCriteria.html#Syncfusion_UI_Xaml_Kanban_KanbanFilterCriteria_Value) is a match.
 
 The following example filters the cards assigned to `Nancy` when the button is clicked.
 
@@ -113,13 +113,13 @@ public class ViewModel
 
 ## Multiple filters
 
-More than one condition can be added to the `Filters` collection. The conditions are combined using the following rules:
+More than one condition can be added to the [Filters](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_Filters) collection. The conditions are combined using the following rules:
 
 * Conditions on the **same field** are combined with OR. A card is displayed when it matches any one of those values.
 * Conditions on **different fields** are combined with AND. A card is displayed only when it satisfies every field.
-* A condition with an empty `Field` or a `null` `Value` never matches.
+* A condition with an empty [Field](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterCriteria.html#Syncfusion_UI_Xaml_Kanban_KanbanFilterCriteria_Field) or a `null` [Value](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterCriteria.html#Syncfusion_UI_Xaml_Kanban_KanbanFilterCriteria_Value) never matches.
 
-The `Filters` collection is not required to be cleared before adding the conditions. Any change to the collection refreshes the cards.
+The [Filters](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_Filters) collection is not required to be cleared before adding the conditions. Any change to the collection refreshes the cards.
 
 ### Filter on multiple values of a field
 
@@ -151,7 +151,7 @@ this.kanban.Filters.Add(new KanbanFilterCriteria { Field = "Tags", Value = "Bug"
 
 ### Combine filtering with searching
 
-Filters and the search are independent and work together. A card is displayed only when it matches the `SearchText` and satisfies the `Filters`. Refer to [Searching](/gantt-sdk/winui/kanban/searching) for more details.
+Filters and the search are independent and work together. A card is displayed only when it matches the [SearchText](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchText) and satisfies the [Filters](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_Filters). Refer to [Searching](/gantt-sdk/winui/kanban/searching) for more details.
 
 {% tabs %}
 {% highlight C# hl_lines="1 2" %}
@@ -162,11 +162,11 @@ this.kanban.SearchText = "login";
 {% endhighlight %}
 {% endtabs %}
 
-N> The Kanban Board does not support custom predicates or user-defined filter expressions. Use the `Field`, `Value`, and `Match` properties of the `KanbanFilterCriteria` to define the conditions.
+N> The Kanban Board does not support custom predicates or user-defined filter expressions. Use the [Field](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterCriteria.html#Syncfusion_UI_Xaml_Kanban_KanbanFilterCriteria_Field), [Value](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterCriteria.html#Syncfusion_UI_Xaml_Kanban_KanbanFilterCriteria_Value), and [Match](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterCriteria.html#Syncfusion_UI_Xaml_Kanban_KanbanFilterCriteria_Match) properties of the [KanbanFilterCriteria](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.KanbanFilterCriteria.html) to define the conditions.
 
 ## Clear filter
 
-The `ClearFilters` method is used to remove all the conditions from the `Filters` collection and display all the cards again. The active `SearchText` is not changed. To reset both, call the `ClearSearch` method also.
+The [ClearFilters](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_ClearFilters) method is used to remove all the conditions from the [Filters](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_Filters) collection and display all the cards again. The active [SearchText](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_SearchText) is not changed. To reset both, call the [ClearSearch](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Kanban.SfKanban.html#Syncfusion_UI_Xaml_Kanban_SfKanban_ClearSearch) method also.
 
 {% tabs %}
 {% highlight C# hl_lines="2 5 6" %}
