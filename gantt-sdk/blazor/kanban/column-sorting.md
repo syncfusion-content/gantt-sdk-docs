@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Column Sorting in Blazor Kanban | Syncfusion
-description: Learn how to configure sorting options for columns in Syncfusion Blazor Kanban.
+description: Learn how to configure card sorting in Syncfusion Blazor Kanban, customize available sort options, and handle column sorting events.
 keywords: blazor kanban column sorting, syncfusion kanban, sort columns
 canonical: https://help.syncfusion.com/gantt-sdk/blazor/kanban/column-sorting
 platform: gantt-sdk
@@ -15,7 +15,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 Kanban Column sorting helps users organize cards within each column by a data field, such as priority or assignee. When enabled, users can choose a sort field and direction from the column header.
 
-### Sorting cards within individual columns
+## Sorting cards within individual columns
 
 In the Blazor Kanban, enable sorting across the board by setting the `AllowSorting` property to `true` on the `SfKanban` component. Disable sorting for a specific column by setting the `AllowSorting` property to `false` on the corresponding `KanbanColumn`. Use the `Fields` property of `KanbanSortSettings` to define the data fields available for sorting. Each `KanbanSortModel` specifies a data-source field and can optionally provide a display label for the sorting option.
 

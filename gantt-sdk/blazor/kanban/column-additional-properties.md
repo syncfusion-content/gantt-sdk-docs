@@ -15,7 +15,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 Kanban columns can be configured individually to control card operations, scrolling, dimensions, and appearance. Use the following `KanbanColumn` properties to tailor each column to its role in the workflow.
 
-### AllowColumnScroll
+## AllowColumnScroll
 
 Column scrolling lets users navigate cards inside a column when they extend beyond its visible area. Set `AllowColumnScroll` to `true` on `SfKanban` to enable scrolling.
 
