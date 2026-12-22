@@ -301,5 +301,5 @@ The [ShowHolidays](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfG
 
 ## See also
 
-* `Dependencies`
-* `Timeline`
+* [Dependencies](/gantt-sdk/maui/gantt-chart/dependencies)
+* [Timeline](/gantt-sdk/maui/gantt-chart/timeline)

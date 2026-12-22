@@ -287,5 +287,5 @@ gantt.FrozenColumns = 1;
 
 ## See Also
 
-* `Task Mapping` explains how task properties are mapped to Gantt fields.
-* `Editing` explains how to edit the values shown in the columns.
+* [Task Mapping](/gantt-sdk/maui/gantt-chart/task-mapping) explains how task properties are mapped to Gantt fields.
+* [Editing](/gantt-sdk/maui/gantt-chart/editing) explains how to edit the values shown in the columns.

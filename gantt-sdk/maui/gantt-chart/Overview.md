@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Gantt SDK
 
 # About Syncfusion .NET MAUI Gantt control
 
-The Syncfusion® .NET MAUI Gantt control (`SfGantt`) visualizes project schedules by combining a hierarchical task grid with a timeline chart. Each task appears as a bar on the timeline, showing its start and end dates, completion progress, and dependencies. It helps teams plan work, track progress, and identify scheduling relationships.
+The Syncfusion® .NET MAUI Gantt control ([SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html)) visualizes project schedules by combining a hierarchical task grid with a timeline chart. Each task appears as a bar on the timeline, showing its start and end dates, completion progress, and dependencies. It helps teams plan work, track progress, and identify scheduling relationships.
 
 ## Business use cases
 
@@ -21,7 +21,7 @@ The Syncfusion® .NET MAUI Gantt control (`SfGantt`) visualizes project schedule
 
 ## Key features
 
-- **Data binding** binds a collection of business objects to the [DataSource](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_DataSource) property and maps their properties to Gantt task fields through `GanttTaskFields`.
+- **Data binding** binds a collection of business objects to the [DataSource](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_DataSource) property and maps their properties to Gantt task fields through [GanttTaskFields](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html).
 - **Hierarchical tasks** organize tasks into parent and child tasks, with expand and collapse support.
 - **Task bars with progress** display each task's schedule and completion percentage.
 - **Parent (summary) tasks** show the rolled-up schedule of their child tasks.
@@ -52,7 +52,7 @@ The .NET MAUI Gantt control is supported on the following platforms:
 
 ## See Also
 
-- `Getting Started` shows a step-by-step guide to begin using the Gantt control.
+- [Getting Started](/gantt-sdk/maui/gantt-chart/getting-started) shows a step-by-step guide to begin using the Gantt control.
 
 ## Resources
 
