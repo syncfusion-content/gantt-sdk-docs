@@ -143,7 +143,7 @@ gantt.ProjectEndDate = new DateTime(2021, 6, 30);
 {% endhighlight %}
 {% endtabs %}
 
-To change the dates at run time, call the [UpdateProjectDates](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_UpdateProjectDates) method. It sets both dates and builds the timeline again.
+To change the dates at run time, call the [UpdateProjectDates](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_UpdateProjectDates_) method. It sets both dates and builds the timeline again.
 
 {% tabs %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
@@ -155,8 +155,8 @@ gantt.UpdateProjectDates(new DateTime(2021, 4, 1), new DateTime(2021, 7, 31));
 
 ## Scrolling the timeline
 
-* [ScrollToTimelineAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTimelineAsync) scrolls the chart horizontally so that a date is in view. The vertical position is kept.
-* [ScrollToTaskbarAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTaskbarAsync) scrolls the chart so that the task bar of a task, identified by its id, is in view. Collapsed parent tasks are expanded first.
+* [ScrollToTimelineAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTimelineAsync_) scrolls the chart horizontally so that a date is in view. The vertical position is kept.
+* [ScrollToTaskbarAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTaskbarAsync_) scrolls the chart so that the task bar of a task, identified by its id, is in view. Collapsed parent tasks are expanded first.
 * [ScrollToTaskbarOnClick](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTaskbarOnClick) scrolls the chart to the task bar when a row is selected. The default is `false`.
 
 {% tabs %}
@@ -172,7 +172,7 @@ gantt.ScrollToTaskbarOnClick = true;
 
 ## Timeline appearance
 
-The following properties of [GanttTimelineSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html) change how the timeline looks.
+The following properties of `GanttTimelineSettings` change how the timeline looks.
 
 | Property | Description |
 | --- | --- |
@@ -319,7 +319,7 @@ new GanttTask
 
 ## Timeline virtualization
 
-For a long timeline, set the [EnableTimelineVirtualization](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnableTimelineVirtualization) property to `true`. Virtualization changes only how the timeline is drawn. It does not change the task hierarchy, the expand state, the selection or the visible tasks. The default is `false`.
+For a long timeline, set the `EnableTimelineVirtualization` property to `true`. Virtualization changes only how the timeline is drawn. It does not change the task hierarchy, the expand state, the selection or the visible tasks. The default is `false`.
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -337,5 +337,5 @@ gantt.EnableTimelineVirtualization = true;
 
 ## See also
 
-* `Scheduling`
-* `Task Mapping`
+* [Scheduling](/gantt-sdk/maui/gantt-chart/scheduling)
+* [Task Mapping](/gantt-sdk/maui/gantt-chart/task-mapping)

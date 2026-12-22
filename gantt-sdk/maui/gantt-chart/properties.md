@@ -36,7 +36,7 @@ This page lists the public members of the [SfGantt](https://help.syncfusion.com/
 | [EndDate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EndDate) | DateTime? | Gets or sets the explicit timeline end date, or null to derive it from the tasks. |
 | [RowHeight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_RowHeight) | double | Gets or sets the height of each task row in pixels. |
 | [DayWidth](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_DayWidth) | double | Gets or sets the pixel width of a single day on the timeline. |
-| [TaskBarBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_TaskBarBackground) | Brush | Gets or sets the brush used to fill task bars. |
+| [TaskbarBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_TaskbarBackground) | Brush | Gets or sets the brush used to fill task bars. |
 | [ProgressBarBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ProgressBarBackground) | Brush | Gets or sets the brush used to fill the progress portion of task bars. |
 | [Toolbar](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_Toolbar) | ObservableCollection&lt;object&gt; | Gets or sets the toolbar entries, rendered in collection order. |
 | [EventMarkers](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EventMarkers) | ObservableCollection&lt;GanttEventMarker&gt; | Gets or sets the event markers, drawn as vertical lines with labels at their days. |
@@ -79,44 +79,44 @@ This page lists the public members of the [SfGantt](https://help.syncfusion.com/
 | --- | --- | --- |
 | [ExpandAll](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandAll) | void () | Expands every task node in the task hierarchy. |
 | [CollapseAll](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseAll) | void () | Collapses every expandable task node in the task hierarchy. |
-| [ExpandNode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandNode) | void (object task) | Expands the task node bound to the supplied record. |
-| [CollapseNode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseNode) | void (object task) | Collapses the task node bound to the supplied record. |
+| [ExpandNode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandNode_) | void (object task) | Expands the task node bound to the supplied record. |
+| [CollapseNode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseNode_) | void (object task) | Collapses the task node bound to the supplied record. |
 | [ExpandAllAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandAllAsync) | Task () | Expands every task node. |
 | [CollapseAllAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseAllAsync) | Task () | Collapses every expandable task node. |
-| [ExpandByKeyAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandByKeyAsync) | Task (object key) | Expands the task with the given id. |
-| [CollapseByKeyAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseByKeyAsync) | Task (object key) | Collapses the task with the given id. |
+| [ExpandByKeyAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandByKeyAsync_) | Task (object key) | Expands the task with the given id. |
+| [CollapseByKeyAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseByKeyAsync_) | Task (object key) | Collapses the task with the given id. |
 | [ClearSelectionAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ClearSelectionAsync) | Task () | Clears the selection in the grid and the chart. |
-| [SelectCellAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_SelectCellAsync) | Task (object rowIndex, GanttColumn column) | Selects the cell of a task in a column. |
+| [SelectCellAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_SelectCellAsync_) | Task (object rowIndex, GanttColumn column) | Selects the cell of a task in a column. |
 | [CancelEdit](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CancelEdit) | void () | Cancels the cell edit in progress and closes an open edit dialog without saving. |
 | [GetSelectedRowCellIndexesAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GetSelectedRowCellIndexesAsync) | Task&lt;List&lt;ValueTuple&lt;int, int&gt;&gt;&gt; () | Gets the row and cell indexes of the selected cells. |
 | [GetSelectedRecordsAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GetSelectedRecordsAsync) | Task&lt;IList&lt;object&gt;&gt; () | Gets the bound records of the selected tasks. |
 | [GetCurrentViewRecords](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GetCurrentViewRecords) | IList&lt;object&gt; () | Gets the records of the tasks in view. |
-| [AddPredecessor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AddPredecessor) | void (int taskId, string predecessor) | Adds a predecessor relationship to a task. |
-| [UpdatePredecessor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_UpdatePredecessor) | void (int taskId, string predecessor) | Replaces the predecessors of a task. |
-| [RemovePredecessor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_RemovePredecessor) | void (int taskId) | Removes every predecessor of a task. |
-| [ConvertToMilestone](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ConvertToMilestone) | void (string taskId) | Converts a task into a milestone with zero duration. |
-| [AddRecordAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AddRecordAsync) | Task (object record, int? rowIndex = null, RowPosition? position = null) | Adds a task record. |
-| [DeleteRecordAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_DeleteRecordAsync) | Task (int? taskId = null) | Deletes a task with its children and the predecessor links that point to it. |
+| [AddPredecessor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AddPredecessor_) | void (int taskId, string predecessor) | Adds a predecessor relationship to a task. |
+| [UpdatePredecessor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_UpdatePredecessor_) | void (int taskId, string predecessor) | Replaces the predecessors of a task. |
+| [RemovePredecessor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_RemovePredecessor_) | void (int taskId) | Removes every predecessor of a task. |
+| [ConvertToMilestone](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ConvertToMilestone_) | void (string taskId) | Converts a task into a milestone with zero duration. |
+| [AddRecordAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AddRecordAsync_) | Task (object record, int? rowIndex = null, RowPosition? position = null) | Adds a task record. |
+| [DeleteRecordAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_DeleteRecordAsync_) | Task (int? taskId = null) | Deletes a task with its children and the predecessor links that point to it. |
 | [IndentAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_IndentAsync) | Task () | Indents the selected task under its previous sibling. |
 | [OutdentAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_OutdentAsync) | Task () | Promotes the selected task one level up. |
-| [UpdateRecordByIDAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_UpdateRecordByIDAsync) | Task (object record) | Updates the stored task that has the same id as record with the mapped values (name, dates, milestone flag, progress and predecessors) of record. |
-| [GetTaskByID](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GetTaskByID) | object (string taskId) | Gets the bound record of a task. |
-| [GetRowTaskModel](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GetRowTaskModel) | GanttRowTaskModel (object task) | Gets a snapshot of the runtime state of a task. |
+| [UpdateRecordByIDAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_UpdateRecordByIDAsync_) | Task (object record) | Updates the stored task that has the same id as record with the mapped values (name, dates, milestone flag, progress and predecessors) of record. |
+| [GetTaskByID](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GetTaskByID_) | object (string taskId) | Gets the bound record of a task. |
+| [GetRowTaskModel](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GetRowTaskModel_) | GanttRowTaskModel (object task) | Gets a snapshot of the runtime state of a task. |
 | [RefreshAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_RefreshAsync) | Task () | Re-renders the Gantt as on the initial load from the data source: every task is expanded, the selection and any edit in progress are discarded, and the chart scrolls back to the origin. |
-| [UpdateProjectDates](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_UpdateProjectDates) | void (DateTime? startDate, DateTime? endDate) | Sets the project start and end dates and regenerates the timeline. |
-| [ScrollToTimelineAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTimelineAsync) | Task (DateTime timelineDate) | Scrolls the chart horizontally so a date is in view. |
-| [ScrollToTaskbarAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTaskbarAsync) | Task (int taskId) | Scrolls the chart so the taskbar of a task is in view, expanding collapsed parents first. |
-| [SetSplitterPositionAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_SetSplitterPositionAsync) | Task (string position) | Sets the width of the grid pane as a size string, for example &quot;30%&quot; or &quot;250&quot;. |
-| [SetSplitterPositionAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_SetSplitterPositionAsync) | Task (int columnIndex) | Places the splitter at the right edge of a grid column. |
-| [SetSplitterPositionAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_SetSplitterPositionAsync) | Task (GanttSplitterView view) | Shows the grid only, the chart only, or both. |
-| [EnableItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnableItems) | void (List&lt;GanttToolbarItems&gt; items, bool isEnable) | Disables or re-enables built-in toolbar items. |
+| [UpdateProjectDates](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_UpdateProjectDates_) | void (DateTime? startDate, DateTime? endDate) | Sets the project start and end dates and regenerates the timeline. |
+| [ScrollToTimelineAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTimelineAsync_) | Task (DateTime timelineDate) | Scrolls the chart horizontally so a date is in view. |
+| [ScrollToTaskbarAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ScrollToTaskbarAsync_) | Task (int taskId) | Scrolls the chart so the taskbar of a task is in view, expanding collapsed parents first. |
+| [SetSplitterPositionAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_SetSplitterPositionAsync_) | Task (string position) | Sets the width of the grid pane as a size string, for example &quot;30%&quot; or &quot;250&quot;. |
+| `SetSplitterPositionAsync` | Task (int columnIndex) | Places the splitter at the right edge of a grid column. |
+| `SetSplitterPositionAsync` | Task (GanttSplitterView view) | Shows the grid only, the chart only, or both. |
+| [EnableItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnableItems_) | void (List&lt;GanttToolbarItems&gt; items, bool isEnable) | Disables or re-enables built-in toolbar items. |
 | [OpenAddDialogAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_OpenAddDialogAsync) | Task () | Opens the add task dialog. |
-| [OpenEditDialogAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_OpenEditDialogAsync) | Task (int? taskId = null) | Selects a task and opens the edit dialog for it. |
+| [OpenEditDialogAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_OpenEditDialogAsync_) | Task (int? taskId = null) | Selects a task and opens the edit dialog for it. |
 
 
 ## Events
 
-The events of the Gantt are grouped in the [GanttEvents](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html) class. Access them through the [GanttEvents](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_GanttEvents) property of `SfGantt`. See `Events` for details and samples.
+The events of the Gantt are grouped in the `GanttEvents` class. Access them through the `GanttEvents` property of `SfGantt`. See `Events` for details and samples.
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -137,13 +137,13 @@ The events of the Gantt are grouped in the [GanttEvents](https://help.syncfusion
 | [DialogOpening](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_DialogOpening) | EventHandler&lt;[GanttDialogOpenEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDialogOpenEventArgs.html)&gt; | Occurs before the edit dialog opens. |
 | [DialogOpened](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_DialogOpened) | EventHandler&lt;[GanttDialogOpenedEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDialogOpenedEventArgs.html)&gt; | Occurs after the edit dialog has opened. |
 | [DialogClosing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_DialogClosing) | EventHandler&lt;[GanttDialogCloseEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDialogCloseEventArgs.html)&gt; | Occurs before the edit dialog closes. |
-| [OnToolbarClick](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_OnToolbarClick) | EventHandler&lt;ToolbarTappedEventArgs&gt; | Occurs when a custom SfToolbarItem in Toolbar is tapped. |
+| [ToolbarClicked](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_ToolbarClicked) | EventHandler&lt;ToolbarTappedEventArgs&gt; | Occurs when a custom SfToolbarItem in Toolbar is tapped. |
 | [Expanding](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanding) | EventHandler&lt;TreeGridNodeExpandingEventArgs&gt; | Occurs before a task node expands. |
 | [Expanded](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Expanded) | EventHandler&lt;TreeGridNodeExpandedEventArgs&gt; | Occurs after a task node is expanded and the visible task collection has been refreshed. |
 | [Collapsing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsing) | EventHandler&lt;TreeGridNodeCollapsingEventArgs&gt; | Occurs before a task node collapses. |
 | [Collapsed](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_Collapsed) | EventHandler&lt;TreeGridNodeCollapsedEventArgs&gt; | Occurs after a task node is collapsed and the visible task collection has been refreshed. |
 | [TaskbarEditing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskbarEditing) | EventHandler&lt;[TaskbarEditingEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskbarEditingEventArgs.html)&gt; | Occurs before a taskbar interaction (drag, resize, progress edit) begins. |
-| [TaskbarEdited](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskbarEdited) | EventHandler&lt;[TaskbarEditedEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskbarEditedEventArgs.html)&gt; | Occurs after a taskbar interaction (drag, resize, progress edit) has been committed to the data source. |
+| [TaskbarEdited](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskbarEdited) | EventHandler&lt;`TaskbarEditedEventArgs`&gt; | Occurs after a taskbar interaction (drag, resize, progress edit) has been committed to the data source. |
 | [RowDragStarting](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDragStarting) | EventHandler&lt;[RowDragStartingEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDragStartingEventArgs.html)&gt; | Occurs before a row drag begins. |
 | [RowDropping](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDropping) | EventHandler&lt;[RowDroppingEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDroppingEventArgs.html)&gt; | Occurs before dragged rows are dropped on a target row. |
 | [RowDropped](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_RowDropped) | EventHandler&lt;[RowDroppedEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowDroppedEventArgs.html)&gt; | Occurs after the dragged rows were dropped and the hierarchy, grid and chart were synchronized. |
@@ -232,7 +232,7 @@ Configures the timeline. Set it to the `TimelineSettings` property.
 | Name | Type | Description |
 | --- | --- | --- |
 | [TopTier](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_TopTier) | [GanttTimelineTierSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineTierSettings.html) | Gets or sets the top (grouping) timeline tier. |
-| [BottomTier](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_BottomTier) | [GanttTimelineTierSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineTierSettings.html) | Gets or sets the bottom timeline tier. |
+| [BottomTier](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_BottomTier) | `GanttTimelineTierSettings` | Gets or sets the bottom timeline tier. |
 | [Background](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_Background) | Brush | Gets or sets the background of the timeline area. |
 | [BorderBrush](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_BorderBrush) | Brush | Gets or sets the border brush of the timeline area. |
 | [BorderThickness](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTimelineSettings.html#Syncfusion_Maui_Gantt_GanttTimelineSettings_BorderThickness) | Thickness | Gets or sets the border thickness of the timeline area. |
@@ -263,7 +263,7 @@ Configures parent task bars. Set it to the `ParentNodeSettings` property.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| [TaskBarBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttParentNodeSettings.html#Syncfusion_Maui_Gantt_GanttParentNodeSettings_TaskBarBackground) | Brush | Gets or sets the brush used to fill task bars. |
+| [TaskbarBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttParentNodeSettings.html#Syncfusion_Maui_Gantt_GanttParentNodeSettings_TaskbarBackground) | Brush | Gets or sets the brush used to fill task bars. |
 | [ProgressBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttParentNodeSettings.html#Syncfusion_Maui_Gantt_GanttParentNodeSettings_ProgressBackground) | Brush | Gets or sets the brush used to fill the progress portion of task bars. |
 | [ManualParentMarkerBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttParentNodeSettings.html#Syncfusion_Maui_Gantt_GanttParentNodeSettings_ManualParentMarkerBackground) | Brush | Gets or sets the brush used for the pin heads and line of a manually scheduled parent task. |
 
@@ -274,9 +274,9 @@ Configures child task bars. Set it to the `ChildNodeSettings` property.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| [TaskBarBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_TaskBarBackground) | Brush | Gets or sets the brush used to fill task bars. |
+| [TaskbarBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_TaskbarBackground) | Brush | Gets or sets the brush used to fill task bars. |
 | [ProgressBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_ProgressBackground) | Brush | Gets or sets the brush used to fill the progress portion of task bars. |
-| [ManualTaskBarBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_ManualTaskBarBackground) | Brush | Gets or sets the color of manually scheduled task bars; the progress uses it as is and the bar uses it at 50% opacity. |
+| [ManualTaskbarBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_ManualTaskbarBackground) | Brush | Gets or sets the color of manually scheduled task bars; the progress uses it as is and the bar uses it at 50% opacity. |
 
 
 ### GanttLabelSettings
@@ -288,9 +288,9 @@ Configures the labels around task bars. Set it to the `LabelSettings` property.
 | [LeftLabel](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_LeftLabel) | string? | Gets or sets the name of the task data property shown before the task bar. |
 | [RightLabel](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_RightLabel) | string? | Gets or sets the name of the task data property shown after the task bar. |
 | [TaskLabel](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_TaskLabel) | string? | Gets or sets the name of the task data property shown inside the task bar. |
-| [LeftLabelTextStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_LeftLabelTextStyle) | [GanttTextStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTextStyle.html) | Gets or sets the text style of the label shown before the task bar. |
-| [RightLabelTextStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_RightLabelTextStyle) | [GanttTextStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTextStyle.html) | Gets or sets the text style of the label shown after the task bar. |
-| [TaskLabelTextStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_TaskLabelTextStyle) | [GanttTextStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTextStyle.html) | Gets or sets the text style of the label shown inside the task bar. |
+| [LeftLabelTextStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_LeftLabelTextStyle) | `GanttTextStyle` | Gets or sets the text style of the label shown before the task bar. |
+| [RightLabelTextStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_RightLabelTextStyle) | `GanttTextStyle` | Gets or sets the text style of the label shown after the task bar. |
+| [TaskLabelTextStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttLabelSettings.html#Syncfusion_Maui_Gantt_GanttLabelSettings_TaskLabelTextStyle) | `GanttTextStyle` | Gets or sets the text style of the label shown inside the task bar. |
 
 
 ### GanttTextStyle
@@ -379,7 +379,7 @@ Describes one predecessor-to-successor dependency of a task, as returned in `Gan
 
 ### GanttColumn
 
-Represents a grid column. Add it to the `Columns` collection. `GanttColumn` inherits from `TreeGridColumn` and adds no members of its own. See `Columns` for the available column properties.
+Represents a grid column. Add it to the `Columns` collection. [GanttColumn](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttColumn.html) inherits from `TreeGridColumn` and adds no members of its own. See `Columns` for the available column properties.
 
 
 ## Enumerations
@@ -479,7 +479,7 @@ Defines the built-in toolbar items (`EnableItems`).
 
 ### CloseAction
 
-Defines how the task dialog was closed (`GanttDialogCloseEventArgs.CloseBy`).
+Defines how the task dialog was closed ([GanttDialogCloseEventArgs.CloseBy](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDialogCloseEventArgs.html#Syncfusion_Maui_Gantt_GanttDialogCloseEventArgs_CloseBy)).
 
 | Value | Description |
 | --- | --- |
@@ -492,7 +492,7 @@ Defines how the task dialog was closed (`GanttDialogCloseEventArgs.CloseBy`).
 
 ### DialogType
 
-Defines the type of the task dialog (`GanttDialogCloseEventArgs.DialogType`).
+Defines the type of the task dialog ([GanttDialogCloseEventArgs.DialogType](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttDialogCloseEventArgs.html#Syncfusion_Maui_Gantt_GanttDialogCloseEventArgs_DialogType)).
 
 | Value | Description |
 | --- | --- |

@@ -246,6 +246,6 @@ private void OnRowDropped(object? sender, RowDroppedEventArgs e)
 
 ## See also
 
-* `Data Binding`
-* `Expand and Collapse`
-* `Events`
+* [Data Binding](/gantt-sdk/maui/gantt-chart/data-binding)
+* [Expand and Collapse](/gantt-sdk/maui/gantt-chart/expand-and-collapse)
+* [Events](/gantt-sdk/maui/gantt-chart/events)

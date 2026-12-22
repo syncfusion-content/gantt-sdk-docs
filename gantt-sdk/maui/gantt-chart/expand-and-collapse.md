@@ -99,8 +99,8 @@ private async void OnCollapseAllClicked(object? sender, EventArgs e)
 
 ## Expanding and collapsing a task
 
-* [ExpandNode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandNode) and [CollapseNode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseNode) take the task object from the data source.
-* [ExpandByKeyAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandByKeyAsync) and [CollapseByKeyAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseByKeyAsync) take the id of the task. They do nothing for an unknown id or when the `Id` field is not mapped.
+* [ExpandNode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandNode_) and [CollapseNode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseNode_) take the task object from the data source.
+* [ExpandByKeyAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ExpandByKeyAsync_) and [CollapseByKeyAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_CollapseByKeyAsync_) take the id of the task. They do nothing for an unknown id or when the `Id` field is not mapped.
 
 {% tabs %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
@@ -170,5 +170,5 @@ private void OnExpanded(object? sender, TreeGridNodeExpandedEventArgs e)
 
 ## See also
 
-* `Data Binding`
-* `Events`
+* [Data Binding](/gantt-sdk/maui/gantt-chart/data-binding)
+* [Events](/gantt-sdk/maui/gantt-chart/events)

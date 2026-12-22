@@ -126,7 +126,7 @@ using Syncfusion.Maui.Gantt;
 
 ## Step 6: Populate .NET MAUI Gantt data
 
-Initialize the .NET MAUI [`SfGantt`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control, bind task data to it, and map the data properties to Gantt task fields.
+Initialize the .NET MAUI [SfGantt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html) control, bind task data to it, and map the data properties to Gantt task fields.
 
 ### Creating the task model and view model
 
@@ -136,28 +136,28 @@ Initialize the .NET MAUI [`SfGantt`](https://help.syncfusion.com/cr/maui/Syncfus
 
 ### Binding the data source
 
-Bind the task collection to the [`DataSource`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_DataSource) property of `SfGantt`.
+Bind the task collection to the [DataSource](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_DataSource) property of `SfGantt`.
 
 ### Mapping task fields
 
-Set the [`GanttTaskFields`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html) property to tell the Gantt which data properties supply each task field. Each value is the **name** of a property in the task class.
+Set the [GanttTaskFields](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html) property to tell the Gantt which data properties supply each task field. Each value is the **name** of a property in the task class.
 
 | GanttTaskFields property | Purpose |
 |---|---|
-| `Id` | Unique identifier of the task. Predecessors refer to this value. |
-| `Name` | Task name. |
-| `StartDate` | Start date of the task. |
-| `EndDate` | End date of the task. |
-| `Duration` | Duration of the task. |
-| `Progress` | Completion percentage of the task. |
-| `ParentId` | Identifier of the parent task. Builds the hierarchy from a flat, self-referential data source. |
-| `Child` | Collection of child tasks, used to build the hierarchy. |
-| `Dependency` | Predecessor string. For example, `"3,4"` or `"28SS"`. The relation type can be `FS`, `SS`, `FF`, or `SF` (default `FS`). |
-| `Milestone` | Boolean value that marks the task as a milestone. |
-| `Manual` | Boolean value that marks the task as manually scheduled. |
-| `BaseLineStartDate` | Baseline start date of the task. |
-| `BaseLineEndDate` | Baseline end date of the task. |
-| `Indicators` | Collection of `GanttIndicator` objects shown for the task. |
+| [Id](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Id) | Unique identifier of the task. Predecessors refer to this value. |
+| [Name](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Name) | Task name. |
+| [StartDate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_StartDate) | Start date of the task. |
+| [EndDate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_EndDate) | End date of the task. |
+| [Duration](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Duration) | Duration of the task. |
+| [Progress](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Progress) | Completion percentage of the task. |
+| [ParentId](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_ParentId) | Identifier of the parent task. Builds the hierarchy from a flat, self-referential data source. |
+| [Child](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Child) | Collection of child tasks, used to build the hierarchy. |
+| [Dependency](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Dependency) | Predecessor string. For example, `"3,4"` or `"28SS"`. The relation type can be `FS`, `SS`, `FF`, or `SF` (default `FS`). |
+| [Milestone](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Milestone) | Boolean value that marks the task as a milestone. |
+| [Manual](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Manual) | Boolean value that marks the task as manually scheduled. |
+| [BaseLineStartDate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_BaseLineStartDate) | Baseline start date of the task. |
+| [BaseLineEndDate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_BaseLineEndDate) | Baseline end date of the task. |
+| [Indicators](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttTaskFields.html#Syncfusion_Maui_Gantt_GanttTaskFields_Indicators) | Collection of [GanttIndicator](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttIndicator.html) objects shown for the task. |
 
 The following sample demonstrates this:
 

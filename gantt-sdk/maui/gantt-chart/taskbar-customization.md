@@ -23,9 +23,9 @@ Parent tasks (tasks that have child tasks) and child tasks have separate setting
 
 | Property | Available in | Description |
 | --- | --- | --- |
-| [TaskBarBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_TaskBarBackground) | Parent and child settings | Fill color of the task bar. |
+| [TaskbarBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_TaskbarBackground) | Parent and child settings | Fill color of the task bar. |
 | [ProgressBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_ProgressBackground) | Parent and child settings | Fill color of the completed part of the task bar. |
-| [ManualTaskBarBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_ManualTaskBarBackground) | Child settings | Fill color of a manually scheduled child task bar. |
+| [ManualTaskbarBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttChildNodeSettings.html#Syncfusion_Maui_Gantt_GanttChildNodeSettings_ManualTaskbarBackground) | Child settings | Fill color of a manually scheduled child task bar. |
 | [ManualParentMarkerBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttParentNodeSettings.html#Syncfusion_Maui_Gantt_GanttParentNodeSettings_ManualParentMarkerBackground) | Parent settings | Color of the marker of a manually scheduled parent task. |
 
 ### Steps
@@ -134,7 +134,7 @@ new GanttTask
 {% endhighlight %}
 {% endtabs %}
 
-To convert an existing task into a milestone with zero duration at run time, call [ConvertToMilestone](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ConvertToMilestone) with the task id. It does nothing for an unknown id or for a parent task.
+To convert an existing task into a milestone with zero duration at run time, call [ConvertToMilestone](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_ConvertToMilestone_) with the task id. It does nothing for an unknown id or for a parent task.
 
 {% tabs %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
@@ -408,5 +408,5 @@ gantt.ConnectorLineWidth = 2;
 
 ## See Also
 
-* `Task Mapping` explains the task fields used by milestones and baselines.
-* `Dependencies` explains how connector lines are created.
+* [Task Mapping](/gantt-sdk/maui/gantt-chart/task-mapping) explains the task fields used by milestones and baselines.
+* [Dependencies](/gantt-sdk/maui/gantt-chart/dependencies) explains how connector lines are created.

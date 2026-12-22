@@ -199,7 +199,7 @@ The dates and progress of the bound task object are updated when the interaction
 
 ## Adding a task
 
-When `AllowAdding` is `true`, use the [AddRecordAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AddRecordAsync) method to add a task. Pass the new task object, and optionally the index of a visible row and a [RowPosition](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowPosition.html) that says where to insert it relative to that row.
+When `AllowAdding` is `true`, use the [AddRecordAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_AddRecordAsync_) method to add a task. Pass the new task object, and optionally the index of a visible row and a [RowPosition](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.RowPosition.html) that says where to insert it relative to that row.
 
 | RowPosition | Description |
 | --- | --- |
@@ -253,7 +253,7 @@ await gantt.OpenAddDialogAsync();
 
 ## Updating a task
 
-When `AllowEditing` is `true`, call [UpdateRecordByIDAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_UpdateRecordByIDAsync) with a task object that has the id of the task to update. The name, dates, milestone flag, progress and predecessors of that object replace the values of the stored task. To open the edit dialog for a task, call [OpenEditDialogAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_OpenEditDialogAsync) with the task id, or without an id to edit the selected task.
+When `AllowEditing` is `true`, call [UpdateRecordByIDAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_UpdateRecordByIDAsync_) with a task object that has the id of the task to update. The name, dates, milestone flag, progress and predecessors of that object replace the values of the stored task. To open the edit dialog for a task, call [OpenEditDialogAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_OpenEditDialogAsync_) with the task id, or without an id to edit the selected task.
 
 {% tabs %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
@@ -275,7 +275,7 @@ await gantt.OpenEditDialogAsync(3);
 
 ## Deleting a task
 
-When `AllowDeleting` is `true`, call [DeleteRecordAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_DeleteRecordAsync) with a task id to delete that task. Without an id, the selected tasks are deleted. Deleting a task also deletes its children and the predecessor links that point to it.
+When `AllowDeleting` is `true`, call [DeleteRecordAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_DeleteRecordAsync_) with a task id to delete that task. Without an id, the selected tasks are deleted. Deleting a task also deletes its children and the predecessor links that point to it.
 
 {% tabs %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
@@ -348,7 +348,7 @@ gantt.Toolbar = new ObservableCollection<object>
 
 ![MAUI Gantt toolbar](images/maui-gantt-toolbar.gif)
 
-To disable built-in toolbar items without removing them, call [EnableItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnableItems) with the [GanttToolbarItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html) values. A disabled item stays visible but cannot be tapped.
+To disable built-in toolbar items without removing them, call [EnableItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnableItems_) with the [GanttToolbarItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttToolbarItems.html) values. A disabled item stays visible but cannot be tapped.
 
 {% tabs %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
@@ -358,7 +358,7 @@ gantt.EnableItems(new List<GanttToolbarItems> { GanttToolbarItems.Delete }, fals
 {% endhighlight %}
 {% endtabs %}
 
-N> A `Syncfusion.Maui.Toolbar.SfToolbarItem` added to the `Toolbar` collection is always treated as a custom item. Tapping it raises the [OnToolbarClick](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_OnToolbarClick) event. Built-in commands run their action and do not raise this event.
+N> A `Syncfusion.Maui.Toolbar.SfToolbarItem` added to the `Toolbar` collection is always treated as a custom item. Tapping it raises the [ToolbarClicked](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_ToolbarClicked) event. Built-in commands run their action and do not raise this event.
 
 ## Editing events
 
@@ -366,17 +366,17 @@ The editing events belong to the [GanttEvents](https://help.syncfusion.com/cr/ma
 
 ### TaskbarEditing
 
-The [TaskbarEditing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskbarEditing) event is raised before a task bar interaction (drag, resize or progress change) starts, and before an update through `UpdateRecordByIDAsync`. The [TaskbarEditingEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskbarEditingEventArgs.html) provides:
+The `TaskbarEditing` event is raised before a task bar interaction (drag, resize or progress change) starts, and before an update through `UpdateRecordByIDAsync`. The [TaskbarEditingEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskbarEditingEventArgs.html) provides:
 
 * `Data` - the bound task object that is being edited.
 * `Action` - the interaction: `ParentDrag`, `ChildDrag`, `MilestoneDrag`, `LeftResizing`, `RightResizing` or `ProgressResizing`.
-* `EnablePredecessorValidation` - whether the dates are validated and updated from the predecessors. The default value is `true`.
+* [EnablePredecessorValidation](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.SfGantt.html#Syncfusion_Maui_Gantt_SfGantt_EnablePredecessorValidation) - whether the dates are validated and updated from the predecessors. The default value is `true`.
 * `EnablePredecessorOffsetValidation` - restricts dragging a task bar beyond the date allowed by its predecessor.
 * `Cancel` - set to `true` to stop the edit and keep the data unchanged.
 
 ### TaskbarEdited
 
-The [TaskbarEdited](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.GanttEvents.html#Syncfusion_Maui_Gantt_GanttEvents_TaskbarEdited) event is raised after the edit is committed to the data source. The [TaskbarEditedEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskbarEditedEventArgs.html) provides `Data` (the task after the edit), `PreviousData` (a snapshot taken before the edit), `Action`, `ColumnName` (the edited column, when applicable) and `RecordIndex` (the index of the edited record, or -1 when unknown).
+The `TaskbarEdited` event is raised after the edit is committed to the data source. The [TaskbarEditedEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Gantt.TaskbarEditedEventArgs.html) provides `Data` (the task after the edit), `PreviousData` (a snapshot taken before the edit), `Action`, `ColumnName` (the edited column, when applicable) and `RecordIndex` (the index of the edited record, or -1 when unknown).
 
 ### CellEditing and EndEdit
 
@@ -420,5 +420,5 @@ The dialog events [DialogOpening](https://help.syncfusion.com/cr/maui/Syncfusion
 
 ## See Also
 
-* `Dependencies` explains how editing a task bar updates its predecessors.
-* `Selection` explains how to select the task to edit.
+* [Dependencies](/gantt-sdk/maui/gantt-chart/dependencies) explains how editing a task bar updates its predecessors.
+* [Selection](/gantt-sdk/maui/gantt-chart/selection) explains how to select the task to edit.
