@@ -49,7 +49,7 @@ The following code snippets show the resource collection and how it is assigned 
                      ParentID="@nameof(GanttModel.TaskData.ParentId)" Work="@nameof(GanttModel.TaskData.Work)" TaskType="@nameof(GanttModel.TaskData.TaskType)">
     </GanttTaskFields>
     <GanttResource DataSource="ResourceCollection" Id="@nameof(GanttModel.ResourceInfoModel.Id)" Name="@nameof(GanttModel.ResourceInfoModel.Name)" MaxUnits="@nameof(GanttModel.ResourceInfoModel.MaxUnit)" TValue="GanttModel.TaskData" TResources="GanttModel.ResourceInfoModel"></GanttResource>
-    <GanttAssignmentFields DataSource="AssignmentCollection" PrimaryKey="@nameof(GanttModel.AssignmentModel.PrimaryId)" TaskID="@nameof(GanttModel.AssignmentModel.TaskID)" ResourceID="@nameof(GanttModel.AssignmentModel.ResourceId)" Units="@nameof(GanttModel.AssignmentModel.Unit)" TValue="GanttModel.TaskData" TAssignment="GanttModel.AssignmentModel">
+    <GanttAssignmentFields DataSource="AssignmentCollection" PrimaryKey="@nameof(GanttModel.AssignmentModel.PrimaryId)" TaskID="@nameof(GanttModel.AssignmentModel.TaskId)" ResourceID="@nameof(GanttModel.AssignmentModel.ResourceId)" Units="@nameof(GanttModel.AssignmentModel.Unit)" TValue="GanttModel.TaskData" TAssignment="GanttModel.AssignmentModel">
     </GanttAssignmentFields>
     <GanttLabelSettings RightLabel="Resources" TValue="GanttModel.TaskData"></GanttLabelSettings>
     <GanttEditSettings AllowAdding="true" AllowEditing="true" AllowDeleting="true" AllowTaskbarEditing="true"
@@ -116,21 +116,24 @@ namespace BlazorGanttChart.Data
         public double? Unit { get; set; }
     }
 
-    public static List<ResourceInfoModel> GetResources = new List<ResourceInfoModel>()
+    public static List<ResourceInfoModel> GetResources()
     {
-        new ResourceInfoModel() { Id= 1, Name= "Martin Tamer" ,MaxUnit=70},
-        new ResourceInfoModel() { Id= 2, Name= "Rose Fuller" },
-        new ResourceInfoModel() { Id= 3, Name= "Margaret Buchanan" },
-        new ResourceInfoModel() { Id= 4, Name= "Fuller King", MaxUnit = 100},
-        new ResourceInfoModel() { Id= 5, Name= "Davolio Fuller" },
-        new ResourceInfoModel() { Id= 6, Name= "Van Jack" },
-        new ResourceInfoModel() { Id= 7, Name= "Fuller Buchanan" },
-        new ResourceInfoModel() { Id= 8, Name= "Jack Davolio" },
-        new ResourceInfoModel() { Id= 9, Name= "Tamer Vinet" },
-        new ResourceInfoModel() { Id= 10, Name= "Vinet Fuller" },
-        new ResourceInfoModel() { Id= 11, Name= "Bergs Anton" },
-        new ResourceInfoModel() { Id= 12, Name= "Construction Supervisor" }
-    };
+        return new List<ResourceInfoModel>()
+        {
+            new ResourceInfoModel() { Id= 1, Name= "Martin Tamer" ,MaxUnit=70},
+            new ResourceInfoModel() { Id= 2, Name= "Rose Fuller" },
+            new ResourceInfoModel() { Id= 3, Name= "Margaret Buchanan" },
+            new ResourceInfoModel() { Id= 4, Name= "Fuller King", MaxUnit = 100},
+            new ResourceInfoModel() { Id= 5, Name= "Davolio Fuller" },
+            new ResourceInfoModel() { Id= 6, Name= "Van Jack" },
+            new ResourceInfoModel() { Id= 7, Name= "Fuller Buchanan" },
+            new ResourceInfoModel() { Id= 8, Name= "Jack Davolio" },
+            new ResourceInfoModel() { Id= 9, Name= "Tamer Vinet" },
+            new ResourceInfoModel() { Id= 10, Name= "Vinet Fuller" },
+            new ResourceInfoModel() { Id= 11, Name= "Bergs Anton" },
+            new ResourceInfoModel() { Id= 12, Name= "Construction Supervisor" }
+        };
+    }
 
     public static List<AssignmentModel> GetAssignmentCollection()
     {
@@ -199,7 +202,7 @@ The following code snippet demonstrates how to assign resources to tasks and map
                      ParentID="@nameof(GanttModel.TaskData.ParentId)" Work="@nameof(GanttModel.TaskData.Work)" TaskType="@nameof(GanttModel.TaskData.TaskType)">
     </GanttTaskFields>
     <GanttResource DataSource="ResourceCollection" Id="@nameof(GanttModel.ResourceInfoModel.Id)" Name="@nameof(GanttModel.ResourceInfoModel.Name)" MaxUnits="@nameof(GanttModel.ResourceInfoModel.MaxUnit)" TValue="GanttModel.TaskData" TResources="GanttModel.ResourceInfoModel"></GanttResource>
-    <GanttAssignmentFields DataSource="AssignmentCollection" PrimaryKey="@nameof(GanttModel.AssignmentModel.PrimaryId)" TaskID="@nameof(GanttModel.AssignmentModel.TaskID)" ResourceID="@nameof(GanttModel.AssignmentModel.ResourceId)" Units="@nameof(GanttModel.AssignmentModel.Unit)" TValue="GanttModel.TaskData" TAssignment="GanttModel.AssignmentModel">
+    <GanttAssignmentFields DataSource="AssignmentCollection" PrimaryKey="@nameof(GanttModel.AssignmentModel.PrimaryId)" TaskID="@nameof(GanttModel.AssignmentModel.TaskId)" ResourceID="@nameof(GanttModel.AssignmentModel.ResourceId)" Units="@nameof(GanttModel.AssignmentModel.Unit)" TValue="GanttModel.TaskData" TAssignment="GanttModel.AssignmentModel">
     </GanttAssignmentFields>
     <GanttLabelSettings RightLabel="Resources" TValue="GanttModel.TaskData"></GanttLabelSettings>
     <GanttEditSettings AllowAdding="true" AllowEditing="true" AllowDeleting="true" AllowTaskbarEditing="true"
@@ -266,21 +269,24 @@ namespace BlazorGanttChart.Data
             public double? Unit { get; set; }
         }
 
-        public static List<ResourceInfoModel> GetResources = new List<ResourceInfoModel>()
+        public static List<ResourceInfoModel> GetResources()
         {
-            new ResourceInfoModel() { Id= 1, Name= "Martin Tamer" ,MaxUnit=70},
-            new ResourceInfoModel() { Id= 2, Name= "Rose Fuller" },
-            new ResourceInfoModel() { Id= 3, Name= "Margaret Buchanan" },
-            new ResourceInfoModel() { Id= 4, Name= "Fuller King", MaxUnit = 100},
-            new ResourceInfoModel() { Id= 5, Name= "Davolio Fuller" },
-            new ResourceInfoModel() { Id= 6, Name= "Van Jack" },
-            new ResourceInfoModel() { Id= 7, Name= "Fuller Buchanan" },
-            new ResourceInfoModel() { Id= 8, Name= "Jack Davolio" },
-            new ResourceInfoModel() { Id= 9, Name= "Tamer Vinet" },
-            new ResourceInfoModel() { Id= 10, Name= "Vinet Fuller" },
-            new ResourceInfoModel() { Id= 11, Name= "Bergs Anton" },
-            new ResourceInfoModel() { Id= 12, Name= "Construction Supervisor" }
-        };
+            return new List<ResourceInfoModel>()
+            {
+                new ResourceInfoModel() { Id= 1, Name= "Martin Tamer" ,MaxUnit=70},
+                new ResourceInfoModel() { Id= 2, Name= "Rose Fuller" },
+                new ResourceInfoModel() { Id= 3, Name= "Margaret Buchanan" },
+                new ResourceInfoModel() { Id= 4, Name= "Fuller King", MaxUnit = 100},
+                new ResourceInfoModel() { Id= 5, Name= "Davolio Fuller" },
+                new ResourceInfoModel() { Id= 6, Name= "Van Jack" },
+                new ResourceInfoModel() { Id= 7, Name= "Fuller Buchanan" },
+                new ResourceInfoModel() { Id= 8, Name= "Jack Davolio" },
+                new ResourceInfoModel() { Id= 9, Name= "Tamer Vinet" },
+                new ResourceInfoModel() { Id= 10, Name= "Vinet Fuller" },
+                new ResourceInfoModel() { Id= 11, Name= "Bergs Anton" },
+                new ResourceInfoModel() { Id= 12, Name= "Construction Supervisor" }
+            };
+        }
 
         public static List<AssignmentModel> GetAssignmentCollection()
         {
@@ -346,7 +352,7 @@ To edit resources directly through [cell editing](https://help.syncfusion.com/ga
                      ParentID="@nameof(GanttModel.TaskData.ParentId)" Work="@nameof(GanttModel.TaskData.Work)" TaskType="@nameof(GanttModel.TaskData.TaskType)">
     </GanttTaskFields>
     <GanttResource DataSource="ResourceCollection" Id="@nameof(GanttModel.ResourceInfoModel.Id)" Name="@nameof(GanttModel.ResourceInfoModel.Name)" MaxUnits="@nameof(GanttModel.ResourceInfoModel.MaxUnit)" TValue="GanttModel.TaskData" TResources="GanttModel.ResourceInfoModel"></GanttResource>
-    <GanttAssignmentFields DataSource="AssignmentCollection" PrimaryKey="@nameof(GanttModel.AssignmentModel.PrimaryId)" TaskID="@nameof(GanttModel.AssignmentModel.TaskID)" ResourceID="@nameof(GanttModel.AssignmentModel.ResourceId)" Units="@nameof(GanttModel.AssignmentModel.Unit)" TValue="GanttModel.TaskData" TAssignment="GanttModel.AssignmentModel">
+    <GanttAssignmentFields DataSource="AssignmentCollection" PrimaryKey="@nameof(GanttModel.AssignmentModel.PrimaryId)" TaskID="@nameof(GanttModel.AssignmentModel.TaskId)" ResourceID="@nameof(GanttModel.AssignmentModel.ResourceId)" Units="@nameof(GanttModel.AssignmentModel.Unit)" TValue="GanttModel.TaskData" TAssignment="GanttModel.AssignmentModel">
     </GanttAssignmentFields>
     <GanttLabelSettings RightLabel="Resources" TValue="GanttModel.TaskData"></GanttLabelSettings>
     <GanttEditSettings AllowAdding="true" AllowEditing="true" AllowDeleting="true" AllowTaskbarEditing="true"
@@ -412,21 +418,24 @@ namespace BlazorGanttChart.Data
             public double? Unit { get; set; }
         }
 
-        public static List<ResourceInfoModel> GetResources = new List<ResourceInfoModel>()
+        public static List<ResourceInfoModel> GetResources()
         {
-            new ResourceInfoModel() { Id= 1, Name= "Martin Tamer" ,MaxUnit=70},
-            new ResourceInfoModel() { Id= 2, Name= "Rose Fuller" },
-            new ResourceInfoModel() { Id= 3, Name= "Margaret Buchanan" },
-            new ResourceInfoModel() { Id= 4, Name= "Fuller King", MaxUnit = 100},
-            new ResourceInfoModel() { Id= 5, Name= "Davolio Fuller" },
-            new ResourceInfoModel() { Id= 6, Name= "Van Jack" },
-            new ResourceInfoModel() { Id= 7, Name= "Fuller Buchanan" },
-            new ResourceInfoModel() { Id= 8, Name= "Jack Davolio" },
-            new ResourceInfoModel() { Id= 9, Name= "Tamer Vinet" },
-            new ResourceInfoModel() { Id= 10, Name= "Vinet Fuller" },
-            new ResourceInfoModel() { Id= 11, Name= "Bergs Anton" },
-            new ResourceInfoModel() { Id= 12, Name= "Construction Supervisor" }
-        };
+            return new List<ResourceInfoModel>()
+            {
+                new ResourceInfoModel() { Id= 1, Name= "Martin Tamer" ,MaxUnit=70},
+                new ResourceInfoModel() { Id= 2, Name= "Rose Fuller" },
+                new ResourceInfoModel() { Id= 3, Name= "Margaret Buchanan" },
+                new ResourceInfoModel() { Id= 4, Name= "Fuller King", MaxUnit = 100},
+                new ResourceInfoModel() { Id= 5, Name= "Davolio Fuller" },
+                new ResourceInfoModel() { Id= 6, Name= "Van Jack" },
+                new ResourceInfoModel() { Id= 7, Name= "Fuller Buchanan" },
+                new ResourceInfoModel() { Id= 8, Name= "Jack Davolio" },
+                new ResourceInfoModel() { Id= 9, Name= "Tamer Vinet" },
+                new ResourceInfoModel() { Id= 10, Name= "Vinet Fuller" },
+                new ResourceInfoModel() { Id= 11, Name= "Bergs Anton" },
+                new ResourceInfoModel() { Id= 12, Name= "Construction Supervisor" }
+            };
+        }
 
         public static List<AssignmentModel> GetAssignmentCollection()
         {
@@ -487,7 +496,7 @@ In the resource tab of the [Add/Edit dialog box](https://help.syncfusion.com/gan
                      ParentID="@nameof(GanttModel.TaskData.ParentId)" Work="@nameof(GanttModel.TaskData.Work)" TaskType="@nameof(GanttModel.TaskData.TaskType)">
     </GanttTaskFields>
     <GanttResource DataSource="ResourceCollection" Id="@nameof(GanttModel.ResourceInfoModel.Id)" Name="@nameof(GanttModel.ResourceInfoModel.Name)" MaxUnits="@nameof(GanttModel.ResourceInfoModel.MaxUnit)" TValue="GanttModel.TaskData" TResources="GanttModel.ResourceInfoModel"></GanttResource>
-    <GanttAssignmentFields DataSource="AssignmentCollection" PrimaryKey="@nameof(GanttModel.AssignmentModel.PrimaryId)" TaskID="@nameof(GanttModel.AssignmentModel.TaskID)" ResourceID="@nameof(GanttModel.AssignmentModel.ResourceId)" Units="@nameof(GanttModel.AssignmentModel.Unit)" TValue="GanttModel.TaskData" TAssignment="GanttModel.AssignmentModel">
+    <GanttAssignmentFields DataSource="AssignmentCollection" PrimaryKey="@nameof(GanttModel.AssignmentModel.PrimaryId)" TaskID="@nameof(GanttModel.AssignmentModel.TaskId)" ResourceID="@nameof(GanttModel.AssignmentModel.ResourceId)" Units="@nameof(GanttModel.AssignmentModel.Unit)" TValue="GanttModel.TaskData" TAssignment="GanttModel.AssignmentModel">
     </GanttAssignmentFields>
     <GanttLabelSettings RightLabel="Resources" TValue="GanttModel.TaskData"></GanttLabelSettings>
     <GanttEditSettings AllowAdding="true" AllowEditing="true" AllowDeleting="true" AllowTaskbarEditing="true"
@@ -554,21 +563,24 @@ namespace BlazorGanttChart.Data
             public double? Unit { get; set; }
         }
 
-        public static List<ResourceInfoModel> GetResources = new List<ResourceInfoModel>()
+        public static List<ResourceInfoModel> GetResources()
         {
-            new ResourceInfoModel() { Id= 1, Name= "Martin Tamer" ,MaxUnit=70},
-            new ResourceInfoModel() { Id= 2, Name= "Rose Fuller" },
-            new ResourceInfoModel() { Id= 3, Name= "Margaret Buchanan" },
-            new ResourceInfoModel() { Id= 4, Name= "Fuller King", MaxUnit = 100},
-            new ResourceInfoModel() { Id= 5, Name= "Davolio Fuller" },
-            new ResourceInfoModel() { Id= 6, Name= "Van Jack" },
-            new ResourceInfoModel() { Id= 7, Name= "Fuller Buchanan" },
-            new ResourceInfoModel() { Id= 8, Name= "Jack Davolio" },
-            new ResourceInfoModel() { Id= 9, Name= "Tamer Vinet" },
-            new ResourceInfoModel() { Id= 10, Name= "Vinet Fuller" },
-            new ResourceInfoModel() { Id= 11, Name= "Bergs Anton" },
-            new ResourceInfoModel() { Id= 12, Name= "Construction Supervisor" }
-        };
+            return new List<ResourceInfoModel>()
+            {
+                new ResourceInfoModel() { Id= 1, Name= "Martin Tamer" ,MaxUnit=70},
+                new ResourceInfoModel() { Id= 2, Name= "Rose Fuller" },
+                new ResourceInfoModel() { Id= 3, Name= "Margaret Buchanan" },
+                new ResourceInfoModel() { Id= 4, Name= "Fuller King", MaxUnit = 100},
+                new ResourceInfoModel() { Id= 5, Name= "Davolio Fuller" },
+                new ResourceInfoModel() { Id= 6, Name= "Van Jack" },
+                new ResourceInfoModel() { Id= 7, Name= "Fuller Buchanan" },
+                new ResourceInfoModel() { Id= 8, Name= "Jack Davolio" },
+                new ResourceInfoModel() { Id= 9, Name= "Tamer Vinet" },
+                new ResourceInfoModel() { Id= 10, Name= "Vinet Fuller" },
+                new ResourceInfoModel() { Id= 11, Name= "Bergs Anton" },
+                new ResourceInfoModel() { Id= 12, Name= "Construction Supervisor" }
+            };
+        }
 
         public static List<AssignmentModel> GetAssignmentCollection()
         {
@@ -658,7 +670,7 @@ These methods offer a convenient way to add, remove, and update task resources i
                      ParentID="@nameof(GanttModel.TaskData.ParentId)" Work="@nameof(GanttModel.TaskData.Work)" TaskType="@nameof(GanttModel.TaskData.TaskType)">
     </GanttTaskFields>
     <GanttResource DataSource="ResourceCollection" Id="@nameof(GanttModel.ResourceInfoModel.Id)" Name="@nameof(GanttModel.ResourceInfoModel.Name)" MaxUnits="@nameof(GanttModel.ResourceInfoModel.MaxUnit)" TValue="GanttModel.TaskData" TResources="GanttModel.ResourceInfoModel"></GanttResource>
-    <GanttAssignmentFields DataSource="AssignmentCollection" PrimaryKey="@nameof(GanttModel.AssignmentModel.PrimaryId)" TaskID="@nameof(GanttModel.AssignmentModel.TaskID)" ResourceID="@nameof(GanttModel.AssignmentModel.ResourceId)" Units="@nameof(GanttModel.AssignmentModel.Unit)" TValue="GanttModel.TaskData" TAssignment="GanttModel.AssignmentModel">
+    <GanttAssignmentFields DataSource="AssignmentCollection" PrimaryKey="@nameof(GanttModel.AssignmentModel.PrimaryId)" TaskID="@nameof(GanttModel.AssignmentModel.TaskId)" ResourceID="@nameof(GanttModel.AssignmentModel.ResourceId)" Units="@nameof(GanttModel.AssignmentModel.Unit)" TValue="GanttModel.TaskData" TAssignment="GanttModel.AssignmentModel">
     </GanttAssignmentFields>
     <GanttLabelSettings RightLabel="Resources" TValue="GanttModel.TaskData"></GanttLabelSettings>
     <GanttEditSettings AllowAdding="true" AllowEditing="true" AllowDeleting="true" AllowTaskbarEditing="true"
@@ -760,21 +772,24 @@ namespace BlazorGanttChart.Data
             public double? Unit { get; set; }
         }
 
-        public static List<ResourceInfoModel> GetResources = new List<ResourceInfoModel>()
+        public static List<ResourceInfoModel> GetResources()
         {
-            new ResourceInfoModel() { Id= 1, Name= "Martin Tamer" ,MaxUnit=70},
-            new ResourceInfoModel() { Id= 2, Name= "Rose Fuller" },
-            new ResourceInfoModel() { Id= 3, Name= "Margaret Buchanan" },
-            new ResourceInfoModel() { Id= 4, Name= "Fuller King", MaxUnit = 100},
-            new ResourceInfoModel() { Id= 5, Name= "Davolio Fuller" },
-            new ResourceInfoModel() { Id= 6, Name= "Van Jack" },
-            new ResourceInfoModel() { Id= 7, Name= "Fuller Buchanan" },
-            new ResourceInfoModel() { Id= 8, Name= "Jack Davolio" },
-            new ResourceInfoModel() { Id= 9, Name= "Tamer Vinet" },
-            new ResourceInfoModel() { Id= 10, Name= "Vinet Fuller" },
-            new ResourceInfoModel() { Id= 11, Name= "Bergs Anton" },
-            new ResourceInfoModel() { Id= 12, Name= "Construction Supervisor" }
-        };
+            return new List<ResourceInfoModel>()
+            {
+                new ResourceInfoModel() { Id= 1, Name= "Martin Tamer" ,MaxUnit=70},
+                new ResourceInfoModel() { Id= 2, Name= "Rose Fuller" },
+                new ResourceInfoModel() { Id= 3, Name= "Margaret Buchanan" },
+                new ResourceInfoModel() { Id= 4, Name= "Fuller King", MaxUnit = 100},
+                new ResourceInfoModel() { Id= 5, Name= "Davolio Fuller" },
+                new ResourceInfoModel() { Id= 6, Name= "Van Jack" },
+                new ResourceInfoModel() { Id= 7, Name= "Fuller Buchanan" },
+                new ResourceInfoModel() { Id= 8, Name= "Jack Davolio" },
+                new ResourceInfoModel() { Id= 9, Name= "Tamer Vinet" },
+                new ResourceInfoModel() { Id= 10, Name= "Vinet Fuller" },
+                new ResourceInfoModel() { Id= 11, Name= "Bergs Anton" },
+                new ResourceInfoModel() { Id= 12, Name= "Construction Supervisor" }
+            };
+        }
 
         public static List<AssignmentModel> GetAssignmentCollection()
         {
@@ -841,7 +856,7 @@ In the following code snippet, the `ResourceAssignmentChanging` event is used to
                      ParentID="@nameof(GanttModel.TaskData.ParentId)" Work="@nameof(GanttModel.TaskData.Work)" TaskType="@nameof(GanttModel.TaskData.TaskType)" Progress="@nameof(GanttModel.TaskData.Progress)">
     </GanttTaskFields>
     <GanttResource DataSource="ResourceCollection" Id="@nameof(GanttModel.ResourceInfoModel.Id)" Name="@nameof(GanttModel.ResourceInfoModel.Name)" MaxUnits="@nameof(GanttModel.ResourceInfoModel.MaxUnit)" TValue="GanttModel.TaskData" TResources="GanttModel.ResourceInfoModel"></GanttResource>
-    <GanttAssignmentFields DataSource="AssignmentCollection" PrimaryKey="@nameof(GanttModel.AssignmentModel.PrimaryId)" TaskID="@nameof(GanttModel.AssignmentModel.TaskID)" ResourceID="@nameof(GanttModel.AssignmentModel.ResourceId)" Units="@nameof(GanttModel.AssignmentModel.Unit)" ResourceAssignmentChanging="AssignmentHandler" TValue="GanttModel.TaskData" TAssignment="GanttModel.AssignmentModel"></GanttAssignmentFields>
+    <GanttAssignmentFields DataSource="AssignmentCollection" PrimaryKey="@nameof(GanttModel.AssignmentModel.PrimaryId)" TaskID="@nameof(GanttModel.AssignmentModel.TaskId)" ResourceID="@nameof(GanttModel.AssignmentModel.ResourceId)" Units="@nameof(GanttModel.AssignmentModel.Unit)" ResourceAssignmentChanging="AssignmentHandler" TValue="GanttModel.TaskData" TAssignment="GanttModel.AssignmentModel"></GanttAssignmentFields>
     <GanttLabelSettings RightLabel="Resources" TValue="GanttModel.TaskData"></GanttLabelSettings>
     <GanttEditSettings AllowAdding="true" AllowEditing="true" AllowDeleting="true" AllowTaskbarEditing="true"
                        ShowDeleteConfirmDialog="true"></GanttEditSettings>
@@ -930,21 +945,24 @@ namespace BlazorGanttChart.Data
             public double? Unit { get; set; }
         }
 
-        public static List<ResourceInfoModel> GetResources = new List<ResourceInfoModel>()
+        public static List<ResourceInfoModel> GetResources()
         {
-            new ResourceInfoModel() { Id= 1, Name= "Martin Tamer" ,MaxUnit=70},
-            new ResourceInfoModel() { Id= 2, Name= "Rose Fuller" },
-            new ResourceInfoModel() { Id= 3, Name= "Margaret Buchanan" },
-            new ResourceInfoModel() { Id= 4, Name= "Fuller King", MaxUnit = 100},
-            new ResourceInfoModel() { Id= 5, Name= "Davolio Fuller" },
-            new ResourceInfoModel() { Id= 6, Name= "Van Jack" },
-            new ResourceInfoModel() { Id= 7, Name= "Fuller Buchanan" },
-            new ResourceInfoModel() { Id= 8, Name= "Jack Davolio" },
-            new ResourceInfoModel() { Id= 9, Name= "Tamer Vinet" },
-            new ResourceInfoModel() { Id= 10, Name= "Vinet Fuller" },
-            new ResourceInfoModel() { Id= 11, Name= "Bergs Anton" },
-            new ResourceInfoModel() { Id= 12, Name= "Construction Supervisor" }
-        };
+            return new List<ResourceInfoModel>()
+            {
+                new ResourceInfoModel() { Id= 1, Name= "Martin Tamer" ,MaxUnit=70},
+                new ResourceInfoModel() { Id= 2, Name= "Rose Fuller" },
+                new ResourceInfoModel() { Id= 3, Name= "Margaret Buchanan" },
+                new ResourceInfoModel() { Id= 4, Name= "Fuller King", MaxUnit = 100},
+                new ResourceInfoModel() { Id= 5, Name= "Davolio Fuller" },
+                new ResourceInfoModel() { Id= 6, Name= "Van Jack" },
+                new ResourceInfoModel() { Id= 7, Name= "Fuller Buchanan" },
+                new ResourceInfoModel() { Id= 8, Name= "Jack Davolio" },
+                new ResourceInfoModel() { Id= 9, Name= "Tamer Vinet" },
+                new ResourceInfoModel() { Id= 10, Name= "Vinet Fuller" },
+                new ResourceInfoModel() { Id= 11, Name= "Bergs Anton" },
+                new ResourceInfoModel() { Id= 12, Name= "Construction Supervisor" }
+            };
+        }
 
         public static List<AssignmentModel> GetAssignmentCollection()
         {
@@ -1004,7 +1022,7 @@ The taskbar appearance can be customized using the [TaskbarTemplate](https://hel
                      ParentID="@nameof(GanttModel.TaskData.ParentId)" Work="@nameof(GanttModel.TaskData.Work)" TaskType="@nameof(GanttModel.TaskData.TaskType)">
     </GanttTaskFields>
     <GanttResource DataSource="ResourceCollection" Id="@nameof(GanttModel.ResourceInfoModel.Id)" Name="@nameof(GanttModel.ResourceInfoModel.Name)" MaxUnits="@nameof(GanttModel.ResourceInfoModel.MaxUnit)" TValue="GanttModel.TaskData" TResources="GanttModel.ResourceInfoModel"></GanttResource>
-    <GanttAssignmentFields DataSource="AssignmentCollection" PrimaryKey="@nameof(GanttModel.AssignmentModel.PrimaryId)" TaskID="@nameof(GanttModel.AssignmentModel.TaskID)" ResourceID="@nameof(GanttModel.AssignmentModel.ResourceId)" Units="@nameof(GanttModel.AssignmentModel.Unit)" TValue="GanttModel.TaskData" TAssignment="GanttModel.AssignmentModel">
+    <GanttAssignmentFields DataSource="AssignmentCollection" PrimaryKey="@nameof(GanttModel.AssignmentModel.PrimaryId)" TaskID="@nameof(GanttModel.AssignmentModel.TaskId)" ResourceID="@nameof(GanttModel.AssignmentModel.ResourceId)" Units="@nameof(GanttModel.AssignmentModel.Unit)" TValue="GanttModel.TaskData" TAssignment="GanttModel.AssignmentModel">
     </GanttAssignmentFields>
     <GanttLabelSettings RightLabel="Resources" TValue="GanttModel.TaskData"></GanttLabelSettings>
     <GanttEditSettings AllowAdding="true" AllowEditing="true" AllowDeleting="true" AllowTaskbarEditing="true"
@@ -1063,7 +1081,7 @@ The taskbar appearance can be customized using the [TaskbarTemplate](https://hel
         if (assignment is not null && assignment.Any())
         {
             var resourceId = (assignment[0] as GanttModel.AssignmentModel).ResourceId - 1;
-            return (GanttModel.GetResources[(int)resourceId]).Name;
+            return (GanttModel.GetResources()[(int)resourceId]).Name;
         }
         return string.Empty;
     }
@@ -1129,21 +1147,24 @@ namespace BlazorGanttChart.Data
             public double? Unit { get; set; }
         }
 
-        public static List<ResourceInfoModel> GetResources = new List<ResourceInfoModel>()
+        public static List<ResourceInfoModel> GetResources()
         {
-            new ResourceInfoModel() { Id= 1, Name= "Martin Tamer" ,MaxUnit=70},
-            new ResourceInfoModel() { Id= 2, Name= "Rose Fuller" },
-            new ResourceInfoModel() { Id= 3, Name= "Margaret Buchanan" },
-            new ResourceInfoModel() { Id= 4, Name= "Fuller King", MaxUnit = 100},
-            new ResourceInfoModel() { Id= 5, Name= "Davolio Fuller" },
-            new ResourceInfoModel() { Id= 6, Name= "Van Jack" },
-            new ResourceInfoModel() { Id= 7, Name= "Fuller Buchanan" },
-            new ResourceInfoModel() { Id= 8, Name= "Jack Davolio" },
-            new ResourceInfoModel() { Id= 9, Name= "Tamer Vinet" },
-            new ResourceInfoModel() { Id= 10, Name= "Vinet Fuller" },
-            new ResourceInfoModel() { Id= 11, Name= "Bergs Anton" },
-            new ResourceInfoModel() { Id= 12, Name= "Construction Supervisor" }
-        };
+            return new List<ResourceInfoModel>()
+            {
+                new ResourceInfoModel() { Id= 1, Name= "Martin Tamer" ,MaxUnit=70},
+                new ResourceInfoModel() { Id= 2, Name= "Rose Fuller" },
+                new ResourceInfoModel() { Id= 3, Name= "Margaret Buchanan" },
+                new ResourceInfoModel() { Id= 4, Name= "Fuller King", MaxUnit = 100},
+                new ResourceInfoModel() { Id= 5, Name= "Davolio Fuller" },
+                new ResourceInfoModel() { Id= 6, Name= "Van Jack" },
+                new ResourceInfoModel() { Id= 7, Name= "Fuller Buchanan" },
+                new ResourceInfoModel() { Id= 8, Name= "Jack Davolio" },
+                new ResourceInfoModel() { Id= 9, Name= "Tamer Vinet" },
+                new ResourceInfoModel() { Id= 10, Name= "Vinet Fuller" },
+                new ResourceInfoModel() { Id= 11, Name= "Bergs Anton" },
+                new ResourceInfoModel() { Id= 12, Name= "Construction Supervisor" }
+            };
+        }
 
         public static List<AssignmentModel> GetAssignmentCollection()
         {
