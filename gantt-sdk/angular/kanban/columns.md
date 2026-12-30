@@ -142,3 +142,20 @@ In the following code, the kanban columns 'InProgress, Review' are grouped under
 {% endtabs %}
 
 {% previewsample "https://help.syncfusion.com/samples/gantt-sdk/angular/kanban/stacked-headers-cs1" %}
+
+## Enable column scrolling
+
+The Kanban component supports column-wise scrolling, allowing cards to scroll independently within each column. This feature is useful when columns contain a large number of cards, improving navigation while maintaining the Kanban board layout.
+
+To enable column-wise scrolling, set the [allowColumnScroll](https://ej2.syncfusion.com/angular/documentation/api/kanban#allowcolumnscroll) property to **true**. By default, this property is set to **false**. The following example demonstrates how to enable scrolling for all Kanban columns.
+
+{% tabs %}
+{% highlight ts tabtitle="app.component.ts" %}
+{% include code-snippet/gantt-sdk/angular/kanban/column-scrolling-cs1/src/app.component.ts %}
+{% endhighlight %}
+{% highlight ts tabtitle="main.ts" %}
+{% include code-snippet/gantt-sdk/angular/kanban/column-scrolling-cs1/src/main.ts %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/samples/gantt-sdk/angular/kanban/column-scrolling-cs1" %}

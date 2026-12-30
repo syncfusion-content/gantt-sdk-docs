@@ -1,0 +1,10 @@
+<ejs-kanban id="Kanban" keyField="Status" dataSource="@ViewBag.data" allowColumnScroll="true">
+    <e-kanban-columns>
+        <e-kanban-column headerText="Backlog" keyField="Open"></e-kanban-column>
+        <e-kanban-column headerText="In Progress" keyField="InProgress"></e-kanban-column>
+        <e-kanban-column headerText="Review" keyField="Review"></e-kanban-column>
+        <e-kanban-column headerText="Testing" keyField="Testing"></e-kanban-column>
+        <e-kanban-column headerText="Done" keyField="Close"></e-kanban-column>
+    </e-kanban-columns>
+    <e-kanban-cardsettings headerField="Id" contentField="Summary"></e-kanban-cardsettings>
+</ejs-kanban>
