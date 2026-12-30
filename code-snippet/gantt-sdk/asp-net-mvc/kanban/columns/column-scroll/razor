@@ -1,0 +1,11 @@
+@Html.EJS().Kanban("Kanban").KeyField("Status").DataSource((IEnumerable<object>)ViewBag.data).AllowColumnScroll(true).Columns(columns =>
+{
+    columns.HeaderText("Backlog").KeyField("Open").Add();
+    columns.HeaderText("In Progress").KeyField("InProgress").Add();
+    columns.HeaderText("Review").KeyField("Review").Add();
+    columns.HeaderText("Testing").KeyField("Testing").Add();
+    columns.HeaderText("Done").KeyField("Close").Add();
+}).CardSettings(card =>
+{
+    card.HeaderField("Id").ContentField("Summary");
+}).Render();

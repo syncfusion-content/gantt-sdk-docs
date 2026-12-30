@@ -143,3 +143,20 @@ In the following code, the kanban columns 'InProgress, Review' are grouped under
 {% endtabs %}
 
 {% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/vue/kanban/stacked-headers-cs1" %}
+
+## Enable column scrolling
+
+The Kanban control supports column-wise scrolling, allowing cards to scroll independently within each column. This feature is useful when columns contain a large number of cards, improving navigation while maintaining the Kanban board layout.
+
+To enable column-wise scrolling, set the [allowColumnScroll](https://ej2.syncfusion.com/javascript/documentation/api/kanban#allowcolumnscroll) property to **true**. By default, this property is set to **false**. The following example demonstrates how to enable scrolling for all Kanban columns.
+
+{% tabs %}
+{% highlight html tabtitle="Composition API (~/src/App.vue)" %}
+{% include code-snippet/gantt-sdk/vue/kanban/column-scrolling-cs1/app-composition.vue %}
+{% endhighlight %}
+{% highlight html tabtitle="Options API (~/src/App.vue)" %}
+{% include code-snippet/gantt-sdk/vue/kanban/column-scrolling-cs1/app.vue %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/vue/kanban/column-scrolling-cs1" %}

@@ -145,3 +145,23 @@ In the following code, the kanban columns 'InProgress, Review' are grouped under
 Output be like the below.
 
 ![kanban](./images/stacked-header.png)
+
+## Enable column scrolling
+
+The Kanban component supports column-wise scrolling, allowing cards to scroll independently within each column. This feature is useful when columns contain a large number of cards, improving navigation while maintaining the Kanban board layout.
+
+To enable column-wise scrolling, set the [allowColumnScroll](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Kanban.Kanban.html#Syncfusion_EJ2_Kanban_Kanban_AllowColumnScroll) property to **true**. By default, this property is set to **false**. The following example demonstrates how to enable scrolling for all Kanban columns.
+
+{% tabs %}
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/gantt-sdk/asp-net-core/kanban/columns/column-scroll/tagHelper %}
+{% endhighlight %}
+{% highlight c# tabtitle="column-scroll.cs" %}
+{% include code-snippet/gantt-sdk/asp-net-core/kanban/columns/column-scroll/column-scroll.cs %}
+{% endhighlight %}
+{% highlight c# tabtitle="Controller.cs" %}
+{% include code-snippet/gantt-sdk/asp-net-core/kanban/columns/column-scroll/controller.cs %}
+{% endhighlight %}
+{% endtabs %}
+
+![Kanban column scrolling screenshot placeholder](./images/column-scrolling.png)
