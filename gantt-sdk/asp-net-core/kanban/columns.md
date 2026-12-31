@@ -145,3 +145,67 @@ In the following code, the kanban columns 'InProgress, Review' are grouped under
 Output be like the below.
 
 ![kanban](./images/stacked-header.png)
+
+## Additional Column Properties
+
+Configure each column to control card operations, dimensions, and appearance. The example below uses `ViewBag.data` as the data source and applies the properties described in this section to the Open column.
+
+```cshtml
+@using System.Collections.Generic
+
+<ejs-kanban id="Kanban" keyField="Status" dataSource="@ViewBag.data">
+    <e-kanban-columns>
+        <e-kanban-column headerText="Open" keyField="Open" allowEditing="false"
+                         allowDeleting="false" readOnly="true" width="250px"
+                         minWidth="150px" maxWidth="400px" autoFit="true"
+                         cssClass="open-column" clipMode="Ellipsis"
+                         customAttributes="@(new Dictionary<string, object> { { "data-workflow", "open" }, { "data-testid", "open-column" } })">
+        </e-kanban-column>
+    </e-kanban-columns>
+    <e-kanban-cardsettings headerField="Id" contentField="Summary"></e-kanban-cardsettings>
+</ejs-kanban>
+
+<style>
+    .open-column { background-color: #f3f6f9; }
+</style>
+```
+
+### allowEditing
+
+Set [`allowEditing`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Kanban.KanbanColumn.html#Syncfusion_EJ2_Kanban_KanbanColumn_AllowEditing) to `false` to prevent editing cards in the column. It defaults to `true` and does not control dragging.
+
+### allowDeleting
+
+Set [`allowDeleting`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Kanban.KanbanColumn.html#Syncfusion_EJ2_Kanban_KanbanColumn_AllowDeleting) to `false` to prevent deleting cards in the column. It defaults to `true`.
+
+### readOnly
+
+Set [`readOnly`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Kanban.KanbanColumn.html#Syncfusion_EJ2_Kanban_KanbanColumn_ReadOnly) to `true` to prevent editing and deleting cards and dragging cards into or out of the column. It defaults to `false`. In the example, it also prevents editing and deleting regardless of the individual settings.
+
+### width
+
+Set [`width`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Kanban.KanbanColumn.html#Syncfusion_EJ2_Kanban_KanbanColumn_Width) to a CSS width such as `250px` to control the column width. Column width settings do not apply in adaptive mode.
+
+### minWidth
+
+Set [`minWidth`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Kanban.KanbanColumn.html#Syncfusion_EJ2_Kanban_KanbanColumn_MinWidth) to a CSS width such as `150px` to set the minimum column width. It also bounds the width calculated by `autoFit`.
+
+### maxWidth
+
+Set [`maxWidth`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Kanban.KanbanColumn.html#Syncfusion_EJ2_Kanban_KanbanColumn_MaxWidth) to a CSS width such as `400px` to set the maximum column width. It also bounds the width calculated by `autoFit`.
+
+### autoFit
+
+Set [`autoFit`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Kanban.KanbanColumn.html#Syncfusion_EJ2_Kanban_KanbanColumn_AutoFit) to `true` to size a column based on its header and card content. It takes precedence over `width` and defaults to `false`. Without explicit bounds, it uses a minimum of `150px` and a maximum of `500px`. Board-level auto-fit also enables auto-fit for the column.
+
+### cssClass
+
+Set [`cssClass`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Kanban.KanbanColumn.html#Syncfusion_EJ2_Kanban_KanbanColumn_CssClass) to one or more CSS class names to style the column. The classes are added to both header and content cells.
+
+### clipMode
+
+Use [`clipMode`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Kanban.KanbanColumn.html#Syncfusion_EJ2_Kanban_KanbanColumn_ClipMode) to control card content overflow. `Clip`, the default, clips content; `Ellipsis` displays an ellipsis for overflowing content. Ellipsis is not applied when column or board auto-fit is enabled. In the example, set `autoFit` to `false` and disable board-level auto-fit to use `Ellipsis`.
+
+### customAttributes
+
+Use [`customAttributes`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Kanban.KanbanColumn.html#Syncfusion_EJ2_Kanban_KanbanColumn_CustomAttributes) to add HTML attributes to column content cells. The example adds data attributes for workflow metadata and testing. The component reserves `data-key`, `data-role`, `role`, `aria-label`, `aria-expanded`, and `data-sf-style`; it ignores these names in custom attributes.

@@ -143,3 +143,99 @@ In the following code, the kanban columns 'InProgress, Review' are grouped under
 {% endtabs %}
 
 {% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/vue/kanban/stacked-headers-cs1" %}
+
+## Additional Column Properties
+
+Configure each column to control card operations, dimensions, and appearance. Add the following column examples inside the board’s columns collection.
+
+### allowEditing
+
+Set [allowEditing](https://ej2.syncfusion.com/vue/documentation/api/kanban/columnsModel#allowediting) to `false` to prevent editing cards in a column. It defaults to `true` and does not control dragging.
+
+```html
+<e-column headerText="Open" keyField="Open" :allowEditing="false"></e-column>
+```
+
+### allowDeleting
+
+Set [allowDeleting](https://ej2.syncfusion.com/vue/documentation/api/kanban/columnsModel#allowdeleting) to `false` to prevent deleting cards in a column. It defaults to `true`.
+
+```html
+<e-column headerText="Open" keyField="Open" :allowDeleting="false"></e-column>
+```
+
+### readOnly
+
+Set [readOnly](https://ej2.syncfusion.com/vue/documentation/api/kanban/columnsModel#readonly) to `true` to prevent editing, deleting, dragging, and dropping cards in a column. It defaults to `false` and overrides the corresponding operation settings.
+
+```html
+<e-column headerText="Open" keyField="Open" :readOnly="true"></e-column>
+```
+
+### width
+
+Set [width](https://ej2.syncfusion.com/vue/documentation/api/kanban/columnsModel#width) to a CSS length to control a column’s width. Column width settings do not apply in adaptive mode.
+
+```html
+<e-column headerText="Open" keyField="Open" width="250px"></e-column>
+```
+
+### minWidth
+
+Set [minWidth](https://ej2.syncfusion.com/vue/documentation/api/kanban/columnsModel#minwidth) to a CSS length to set a lower bound for a column. When `autoFit` is enabled, the default minimum is `150px`. Width settings do not apply in adaptive mode.
+
+```html
+<e-column headerText="Open" keyField="Open" minWidth="150px"></e-column>
+```
+
+### maxWidth
+
+Set [maxWidth](https://ej2.syncfusion.com/vue/documentation/api/kanban/columnsModel#maxwidth) to a CSS length to set an upper bound for a column. When `autoFit` is enabled, the default maximum is `500px`. Width settings do not apply in adaptive mode.
+
+```html
+<e-column headerText="Open" keyField="Open" maxWidth="400px"></e-column>
+```
+
+### autoFit
+
+Set [autoFit](https://ej2.syncfusion.com/vue/documentation/api/kanban/columnsModel#autofit) to `true` to estimate the column width from its header and card text. It defaults to `false`. Auto-fit takes precedence over `width` and uses `minWidth` and `maxWidth` as bounds. Board-level `autoFit` also enables it for every column. Width settings do not apply in adaptive mode.
+
+```html
+<e-column headerText="Open" keyField="Open" :autoFit="true"></e-column>
+```
+
+### cssClass
+
+Set [cssClass](https://ej2.syncfusion.com/vue/documentation/api/kanban/columnsModel#cssclass) to add one or more CSS classes to the column header and content cells.
+
+```html
+<e-column headerText="Open" keyField="Open" cssClass="workflow-column"></e-column>
+```
+
+Add the following styles to a global stylesheet to distinguish the column header and content cells:
+
+```css
+.e-kanban .e-header-cells.workflow-column {
+    background-color: #dbeafe;
+}
+
+.e-kanban .e-content-cells.workflow-column {
+    background-color: #eff6ff;
+}
+```
+
+### clipMode
+
+Set [clipMode](https://ej2.syncfusion.com/vue/documentation/api/kanban/columnsModel#clipmode) to `Ellipsis` to truncate card content with an ellipsis. The supported values are `Clip` (the default) and `Ellipsis`. Ellipsis is not applied when column-level or board-level `autoFit` is enabled.
+
+```html
+<e-column headerText="Open" keyField="Open" clipMode="Ellipsis"></e-column>
+```
+
+### customAttributes
+
+Use [customAttributes](https://ej2.syncfusion.com/vue/documentation/api/kanban/columnsModel#customattributes) to add HTML attributes to the column content cells. Reserved attributes, including `aria-label`, are ignored. Use a data attribute for custom metadata.
+
+```html
+<e-column headerText="Open" keyField="Open" :customAttributes="{ 'data-workflow': 'open' }"></e-column>
+```

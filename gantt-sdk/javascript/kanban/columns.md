@@ -147,3 +147,92 @@ In the following code, the kanban columns 'InProgress, Review' are grouped under
 
 {% previewsample "https://help.syncfusion.com/code-snippet/gantt-sdk/javascript/kanban/stacked-headers-cs1" %}
 
+## Additional Column Properties
+
+Configure individual Kanban columns to control card operations, dimensions, and appearance. Add these properties to an object in the `columns` array.
+
+### AllowEditing
+
+Set [`allowEditing`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/columns#allowediting) to `false` to prevent editing cards in a column. This setting does not affect dragging.
+
+```javascript
+{ headerText: 'Open', keyField: 'Open', allowEditing: false }
+```
+
+### AllowDeleting
+
+Set [`allowDeleting`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/columns#allowdeleting) to `false` to prevent deleting cards in a column.
+
+```javascript
+{ headerText: 'Open', keyField: 'Open', allowDeleting: false }
+```
+
+### ReadOnly
+
+Set [`readOnly`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/columns#readonly) to `true` to prevent editing, deleting, dragging, and dropping cards in a column.
+
+```javascript
+{ headerText: 'Open', keyField: 'Open', readOnly: true }
+```
+
+### Width
+
+Use [`width`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/columns#width) to set the horizontal space occupied by a column. Specify a valid CSS unit.
+
+```javascript
+{ headerText: 'Open', keyField: 'Open', width: '250px' }
+```
+
+### MinWidth
+
+Use [`minWidth`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/columns#minwidth) to set a minimum width for a column and keep its content readable.
+
+```javascript
+{ headerText: 'Open', keyField: 'Open', minWidth: '150px' }
+```
+
+### MaxWidth
+
+Use [`maxWidth`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/columns#maxwidth) to limit a column’s width.
+
+```javascript
+{ headerText: 'Open', keyField: 'Open', maxWidth: '400px' }
+```
+
+### AutoFit
+
+Set [`autoFit`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/columns#autofit) to `true` to size a column based on its header and card content. Auto-fit takes precedence over `width`.
+
+```javascript
+{ headerText: 'Open', keyField: 'Open', autoFit: true }
+```
+
+### CssClass
+
+Use [`cssClass`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/columns#cssclass) to apply custom styles to the header and content cells of a column.
+
+```javascript
+{ headerText: 'Open', keyField: 'Open', cssClass: 'open-column' }
+```
+
+```css
+.open-column {
+    background-color: #f3f6f9;
+}
+```
+
+### ClipMode
+
+Use [`clipMode`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/columns#clipmode) to control overflowing card content. `Clip` truncates the content, and `Ellipsis` displays an ellipsis. Ellipsis does not apply when auto-fit is enabled.
+
+```javascript
+{ headerText: 'Open', keyField: 'Open', clipMode: 'Ellipsis' }
+```
+
+### CustomAttributes
+
+Use [`customAttributes`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/columns#customattributes) to add HTML attributes to the column content cells. The component reserves attributes such as `role`, `aria-label`, and `data-key`.
+
+```javascript
+{ headerText: 'Open', keyField: 'Open', customAttributes: { 'data-workflow': 'open' } }
+```
