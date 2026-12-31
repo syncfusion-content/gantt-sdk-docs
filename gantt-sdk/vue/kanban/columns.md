@@ -198,7 +198,7 @@ Set [maxWidth](https://ej2.syncfusion.com/vue/documentation/api/kanban/columnsMo
 
 ### autoFit
 
-Set [autoFit](https://ej2.syncfusion.com/vue/documentation/api/kanban/columnsModel#autofit) to `true` to estimate the column width from its header and card text. It defaults to `false`. Auto-fit takes precedence over `width` and uses `minWidth` and `maxWidth` as bounds. Board-level `autoFit` also enables it for every column. Width settings do not apply in adaptive mode.
+Set [autoFit](https://ej2.syncfusion.com/vue/documentation/api/kanban/columnsModel#autofit) to `true` to estimate the column width from the character counts of its header text and configured card header and content fields. It defaults to `false`. Auto-fit takes precedence over `width` and uses `minWidth` and `maxWidth` as bounds. Board-level `autoFit` also enables it for every column. Width settings do not apply in adaptive mode.
 
 ```html
 <e-column headerText="Open" keyField="Open" :autoFit="true"></e-column>

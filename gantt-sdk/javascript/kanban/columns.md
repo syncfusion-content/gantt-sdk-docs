@@ -177,7 +177,7 @@ Set [`readOnly`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/
 
 ### Width
 
-Use [`width`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/columns#width) to set the horizontal space occupied by a column. Specify a valid CSS unit.
+Use [`width`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/columns#width) to set the horizontal space occupied by a column. Specify a valid CSS unit. Column width settings do not apply in adaptive mode.
 
 ```javascript
 { headerText: 'Open', keyField: 'Open', width: '250px' }
@@ -185,7 +185,7 @@ Use [`width`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/col
 
 ### MinWidth
 
-Use [`minWidth`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/columns#minwidth) to set a minimum width for a column and keep its content readable.
+Use [`minWidth`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/columns#minwidth) to set a minimum width for a column. When auto-fit is enabled, the default minimum is `150px`. Column width settings do not apply in adaptive mode.
 
 ```javascript
 { headerText: 'Open', keyField: 'Open', minWidth: '150px' }
@@ -193,7 +193,7 @@ Use [`minWidth`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/
 
 ### MaxWidth
 
-Use [`maxWidth`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/columns#maxwidth) to limit a column’s width.
+Use [`maxWidth`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/columns#maxwidth) to limit a column’s width. When auto-fit is enabled, the default maximum is `500px`. Column width settings do not apply in adaptive mode.
 
 ```javascript
 { headerText: 'Open', keyField: 'Open', maxWidth: '400px' }
@@ -201,7 +201,7 @@ Use [`maxWidth`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/
 
 ### AutoFit
 
-Set [`autoFit`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/columns#autofit) to `true` to size a column based on its header and card content. Auto-fit takes precedence over `width`.
+Set [`autoFit`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/columns#autofit) to `true` to estimate the column width from the character counts of its header text and configured card header and content fields. Auto-fit takes precedence over `width` and uses `minWidth` and `maxWidth` as bounds. Board-level `autoFit` also enables it for every column. Column width settings do not apply in adaptive mode.
 
 ```javascript
 { headerText: 'Open', keyField: 'Open', autoFit: true }
@@ -216,7 +216,8 @@ Use [`cssClass`](https://ej2.syncfusion.com/javascript/documentation/api/kanban/
 ```
 
 ```css
-.open-column {
+.e-kanban .e-header-cells.open-column,
+.e-kanban .e-content-cells.open-column {
     background-color: #f3f6f9;
 }
 ```

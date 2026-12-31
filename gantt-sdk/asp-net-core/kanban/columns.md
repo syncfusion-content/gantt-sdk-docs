@@ -157,7 +157,7 @@ Configure each column to control card operations, dimensions, and appearance. Th
     <e-kanban-columns>
         <e-kanban-column headerText="Open" keyField="Open" allowEditing="false"
                          allowDeleting="false" readOnly="true" width="250px"
-                         minWidth="150px" maxWidth="400px" autoFit="true"
+                         minWidth="150px" maxWidth="400px" autoFit="false"
                          cssClass="open-column" clipMode="Ellipsis"
                          customAttributes="@(new Dictionary<string, object> { { "data-workflow", "open" }, { "data-testid", "open-column" } })">
         </e-kanban-column>
@@ -196,7 +196,7 @@ Set [`maxWidth`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Ka
 
 ### autoFit
 
-Set [`autoFit`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Kanban.KanbanColumn.html#Syncfusion_EJ2_Kanban_KanbanColumn_AutoFit) to `true` to size a column based on its header and card content. It takes precedence over `width` and defaults to `false`. Without explicit bounds, it uses a minimum of `150px` and a maximum of `500px`. Board-level auto-fit also enables auto-fit for the column.
+Set [`autoFit`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Kanban.KanbanColumn.html#Syncfusion_EJ2_Kanban_KanbanColumn_AutoFit) to `true` to estimate the column width from the character counts of its header text and configured card header and content fields. It takes precedence over `width` and defaults to `false`. Without explicit bounds, it uses a minimum of `150px` and a maximum of `500px`. Board-level auto-fit also enables auto-fit for the column.
 
 ### cssClass
 
@@ -204,7 +204,7 @@ Set [`cssClass`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Ka
 
 ### clipMode
 
-Use [`clipMode`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Kanban.KanbanColumn.html#Syncfusion_EJ2_Kanban_KanbanColumn_ClipMode) to control card content overflow. `Clip`, the default, clips content; `Ellipsis` displays an ellipsis for overflowing content. Ellipsis is not applied when column or board auto-fit is enabled. In the example, set `autoFit` to `false` and disable board-level auto-fit to use `Ellipsis`.
+Use [`clipMode`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Kanban.KanbanColumn.html#Syncfusion_EJ2_Kanban_KanbanColumn_ClipMode) to control card content overflow. `Clip`, the default, clips content; `Ellipsis` displays an ellipsis for overflowing content. Ellipsis is not applied when column or board auto-fit is enabled. The example disables column auto-fit so the ellipsis can appear. Keep board-level auto-fit disabled as well.
 
 ### customAttributes
 
